@@ -309,17 +309,86 @@ $\mathcal{B}$, которые по-прежнему равновероятны.
 
 Из независимости в совокупности следует попарная независимость. Обратное утверждение опровергает пример Бернштейна.
 \begin{example}[\topicmark{Пример Бернштейна}Пример Бернштейна]
-Равновероятно выбирается одна из четырёх вершин тетраэдра. Первая вершина имеет красную отметку, вторая — синюю, третья — зелёную, четвёртая — все три.
+    Равновероятно выбирается одна из четырёх вершин тетраэдра.
+    \begin{center}
+        \begin{tikzpicture}[scale=1.1]
+            \coordinate (v1) at (-2,0);
+            \coordinate (v2) at (2,0);
+            \coordinate (v3) at (0,-1.5);
+            \coordinate (v4) at (0,2);
 
-\smallskip
-Пусть $A_1,A_2,A_3$ — события наличия соответствующей отметки.
-\[
- \Pr(A_i)=\tfrac12,\qquad
- \Pr(A_i\cap A_j)=\tfrac14=\Pr(A_i)\Pr(A_j)\quad(i\ne j).
-\]
-Все три отметки есть только у четвёртой вершины. Поэтому
-\[
- \Pr(A_1\cap A_2\cap A_3)=\tfrac14\ne\tfrac18=\Pr(A_1)\Pr(A_2)\Pr(A_3).
-\]
+            \draw[thick] (v1) -- (v4) -- (v2) -- (v3) -- cycle;
+            \draw[thick] (v4) -- (v3);
+            \draw[thick,dashed] (v1) -- (v2);
+
+            \fill[red] (v1) circle (3pt);
+            \fill[blue] (v2) circle (3pt);
+            \fill[green!60!black] (v3) circle (3pt);
+            \fill (v4) circle (1.5pt);
+
+            \node[left] at (v1) {$1$};
+            \node[right] at (v2) {$2$};
+            \node[below] at (v3) {$3$};
+            \node[above] at (v4) {$4$};
+
+            \fill[red] (0.35,2.05) circle (3pt);
+            \fill[blue] (0.60,2.05) circle (3pt);
+            \fill[green!60!black] (0.85,2.05) circle (3pt);
+        \end{tikzpicture}
+    \end{center}
+
+    Получаем классическую модель:
+    \[
+        \Omega = \{\omega_1,\omega_2,\omega_3,\omega_4\},
+        \qquad
+        \Pr(\{\omega_i\}) = \frac14.
+    \]
+    Рассмотрим события:
+    \[
+        \begin{aligned}
+            \mathcal{A}_1
+            &= \{\text{выбранная вершина имеет красную отметку}\}
+            = \{\omega_1,\omega_4\},\\
+            \mathcal{A}_2
+            &= \{\text{выбранная вершина имеет синюю отметку}\}
+            = \{\omega_2,\omega_4\},\\
+            \mathcal{A}_3
+            &= \{\text{выбранная вершина имеет зелёную отметку}\}
+            = \{\omega_3,\omega_4\}.
+        \end{aligned}
+    \]
+    Каждое событие содержит два исхода, поэтому
+    \[
+        \Pr(\mathcal{A}_1)
+        =
+        \Pr(\mathcal{A}_2)
+        =
+        \Pr(\mathcal{A}_3)
+        =
+        \frac12.
+    \]
+
+    \[
+        \Pr(\mathcal{A}_i \cap \mathcal{A}_j)
+        =
+        \frac14
+        =
+        \frac12 \cdot \frac12
+        =
+        \Pr(\mathcal{A}_i)\Pr(\mathcal{A}_j),
+        \qquad i \neq j.
+    \]
+    Следовательно, события попарно независимы.
+
+    \[
+        \Pr(\mathcal{A}_1 \cap \mathcal{A}_2 \cap \mathcal{A}_3)
+        =
+        \frac14
+        \neq
+        \frac18
+        =
+        \Pr(\mathcal{A}_1)\Pr(\mathcal{A}_2)\Pr(\mathcal{A}_3).
+    \]
+    Независимости в совокупности нет.
 \end{example}
 
