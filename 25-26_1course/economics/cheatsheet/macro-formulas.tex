@@ -1,0 +1,324 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{header}
+\usetikzlibrary{positioning,arrows.meta,calc,patterns}
+\pagestyle{fancy}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{nosep,leftmargin=1.3em}
+\tcbset{left=1.1mm,right=1.1mm,top=.6mm,bottom=.6mm,
+  before skip=3pt,after skip=3pt}
+\newenvironment{sheetcolumn}{\begin{minipage}[t]{.485\linewidth}\vspace{0pt}\raggedright}{\end{minipage}}
+\begin{document}
+\small
+\setlength{\abovedisplayskip}{4pt plus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\markboth{Макроэкономика}{Макроэкономика}
+{\large\bfseries Выпуск, цены и валютный курс}\par\smallskip
+\begin{sheetcolumn}
+\begin{definition}[{Кругооборот}]
+Домохозяйства: доход $Y$, потребление $C$, сбережения $S_p$. Фирмы: инвестиции $I$. Государство: налоги $T_x$, закупки $G$, трансферты $Tr$. Внешний мир: экспорт $Ex$, импорт $Im$.
+\[
+\begin{aligned}
+ T&=T_x-Tr, & NX&=Ex-Im,\\
+ Y_d&=Y-T=C+S_p, & S_p&=Y_d-C.
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=stealth,node distance=7mm,
+ sector/.style={draw=definition_frame,fill=white,rounded corners,inner sep=2pt},
+ flow/.style={->,shorten >=1pt,shorten <=1pt}]
+ \node[sector] (hh) at (0,0) {Домохозяйства};
+ \node[sector] (firm) at (4.7,0) {Фирмы};
+ \node[sector] (goods) at (2.35,.85) {Рынок благ};
+ \node[sector] (factor) at (2.35,-.85) {Рынок факторов};
+ \draw[flow] (hh)--node[above] {$C$} (goods);
+ \draw[flow] (goods)--node[pos=.65,above right,inner sep=.6pt] {выручка} (firm);
+ \draw[flow] (firm)--node[below right] {оплата} (factor);
+ \draw[flow] (factor)--node[below left] {$Y$} (hh);
+\end{tikzpicture}
+\end{center}
+Трансферты (пенсии, пособия, стипендии) не входят в $G$.
+\end{definition}
+
+\begin{definition}[{Расходы и сбережения}]
+\[
+ Y=C+I+G+NX=C+S_p+T.
+\]
+Государственные сбережения $S_g=T-G$: при $S_g>0$ бюджет профицитный, при $S_g<0$ дефицитный. Дефицит равен $G-T$. Национальные сбережения $S_n=S_p+S_g$. Сбережения внешнего сектора $S_f=Im-Ex$.
+\[
+ \underbrace{I+G+Ex}_{\text{инъекции}}
+ =\underbrace{S_p+T+Im}_{\text{утечки}}.
+\]
+\end{definition}
+
+\begin{definition}[{ВВП и его индексы}]
+$t$ --- текущий период, $0$ --- базовый; $p$ --- цена, $q$ --- количество.
+\[
+ Y_t^{\text{ном}}=\sum_i p_{it}q_{it},\qquad
+ Y_t^{\text{реал}}=\sum_i p_{i0}q_{it}.
+\]
+\[
+ D_t=100\frac{Y_t^{\text{ном}}}{Y_t^{\text{реал}}},
+ \qquad Y_t^{\text{реал}}=\frac{100Y_t^{\text{ном}}}{D_t}.
+\]
+Индекс физического объёма и темп прироста:
+\[
+ I_Q=100\frac{Y_t^{\text{реал}}}{Y_{t-1}^{\text{реал}}},\qquad g=I_Q-100
+ \quad(\%).
+\]
+ВНД = ВВП + сальдо первичных доходов из-за рубежа.\par
+Индексы к одной базе: $I_{\text{ном}}=I_{\text{реал}}D_t/100$ (все три в процентах).
+\end{definition}
+
+\begin{definition}[{Цены и инфляция}]
+ИПЦ использует корзину базового периода:
+\[
+ \text{ИПЦ}_t=100\,\frac{\sum_i p_{it}q_{i0}}{\sum_i p_{i0}q_{i0}}
+ =100\sum_i w_{i0}\frac{p_{it}}{p_{i0}}.
+\]
+$w_{i0}$ --- вес товара в базовой корзине, $\sum_i w_{i0}=1$. Темп инфляции:
+\[
+ \pi_t=\left(\frac{P_t}{P_{t-1}}-1\right)100\%.
+\]
+Дефляция: $\pi<0$. Дезинфляция: $0<\pi_t<\pi_{t-1}$. Базовый ИПЦ исключает отдельные компоненты с сезонными и административно регулируемыми ценами.
+\end{definition}
+\end{sheetcolumn}%
+\hfill
+\begin{sheetcolumn}
+\begin{definition}[{Номинальная и реальная ставки}]
+$i$ --- номинальная ставка, $r$ --- реальная, $\pi$ --- инфляция; все в долях.
+\[
+ 1+i=(1+r)(1+\pi),\qquad
+ r=\frac{i-\pi}{1+\pi}\approx i-\pi.
+\]
+При неожиданной инфляции заёмщик по фиксированной ставке выигрывает, кредитор теряет. Доход с фиксированным номиналом обесценивается.
+\end{definition}
+
+\begin{definition}[{Валютный курс и паритет цен}]
+$e$ --- рубли за единицу иностранной валюты. Рост $e$ означает ослабление рубля. $P$ --- цена корзины дома, $P^*$ --- за рубежом.
+\[
+ e_{\text{ППС}}=\frac{P}{P^*},\qquad
+ q=e\frac{P^*}{P}.
+\]
+Рост $q$ --- реальное ослабление рубля: импорт дороже относительно отечественных товаров. При абсолютном ППС $q=1$.
+\end{definition}
+
+\begin{definition}[{Деноминация и девальвация. Дефолт}]
+\textbf{Деноминация} --- пропорциональный пересчёт цен и номиналов.\par
+\textbf{Девальвация} --- официальное снижение курса национальной валюты при фиксированном курсе.\par
+\textbf{Дефолт} --- неисполнение долговых обязательств.
+\end{definition}
+
+\begin{definition}[{Платёжный баланс}]
+\textbf{Текущий счёт:} сальдо товаров и услуг, первичных доходов и текущих трансфертов. Торговое сальдо: $Ex-Im$. Поступления --- кредит $(+)$, выплаты --- дебет $(-)$.\par
+\textbf{Счёт операций с капиталом:} капитальные трансферты и непроизведённые нефинансовые активы.\par
+\textbf{Финансовый счёт:} инвестиции, займы и резервные активы. В записи по потокам приток капитала имеет знак «$+$», отток --- «$-$».
+\end{definition}
+
+\begin{definition}[{Валютный рынок и интервенции}]
+$e$ --- рубли за единицу иностранной валюты. $D$ и $S$ --- спрос и предложение иностранной валюты.\par
+$D>S$: давление на рубль, $e\uparrow$. При фиксированном курсе ЦБ продаёт валюту, покупает рубли; резервы сокращаются.\par
+$S>D$: давление на снижение $e$. Для удержания курса ЦБ покупает валюту, продаёт рубли; резервы растут.\par
+\textbf{Трилемма:} одновременно совместимы только два условия из трёх: свободное движение капитала, фиксированный курс, независимая денежно-кредитная политика.
+\end{definition}
+\end{sheetcolumn}%
+\newpage
+\markboth{Макроэкономика}{Макроэкономика}
+{\large\bfseries Занятость, распределение и деловой цикл}\par\smallskip
+\begin{sheetcolumn}
+\begin{definition}[{Безработица и закон Оукена}]
+$L=E+U$: занятые $E$ и безработные $U$. Экономически неактивные в $L$ не входят.
+\[
+ u=100\frac{U}{L},\qquad
+ u^*=u_{\text{фрикц}}+u_{\text{структ}},\quad
+ u_{\text{цикл}}=u-u^*.
+\]
+Фрикционная --- поиск работы, структурная --- несоответствие профессий и вакансий, циклическая --- спад выпуска.
+\[
+ \frac{Y-Y^*}{Y^*}\,100\%=-\beta(u-u^*).
+\]
+$Y^*$ --- выпуск при полной занятости, $u-u^*$ --- разрыв в п.п., $\beta>0$.
+\end{definition}
+
+\begin{definition}[{Спрос на труд и реальная зарплата}]
+$W$ --- номинальная зарплата, $W/P$ --- реальная. При фиксированной $W$:
+\[
+ P_2>P_0\;\Rightarrow\;
+ \frac{W}{P_2}<\frac{W}{P_0}\;\Rightarrow\; L_2>L_0 .
+\]
+\centering
+\begin{tikzpicture}[x=.8cm,y=.55cm,font=\scriptsize]
+\draw[->] (0,0)--(5,0) node[right] {$L$};
+\draw[->] (0,0)--(0,3.3) node[above] {$W/P$};
+\draw[thick] (.45,2.9)--(4.65,.38) node[right] {$L^d$};
+\foreach \x/\y/\lab in {1.45/2.3/0,3.45/1.1/2}{
+  \draw[dashed] (0,\y) node[left] {$W/P_{\lab}$} -| (\x,0) node[below] {$L_{\lab}$};
+  \fill (\x,\y) circle (1.35pt);
+}
+\end{tikzpicture}
+\end{definition}
+
+\begin{definition}[{Производительность труда}]
+Выпуск на единицу труда. Факторы: физический капитал, человеческий капитал (образование, навыки), информация и технологии.
+\end{definition}
+
+\begin{definition}[{Кривая Лоренца и коэффициент Джини}]
+По горизонтали — накопленная доля населения от бедных к богатым. По вертикали — накопленная доля дохода.
+\begin{center}
+\begin{tikzpicture}[x=3.7cm,y=2.4cm,font=\scriptsize]
+\fill[definition_frame!30] (0,0)--(1,1) .. controls (.75,.45) and (.4,.12) .. (0,0);
+\draw[->] (0,0)--(1.13,0) node[right]{население};
+\draw[->] (0,0)--(0,1.12) node[above]{доход};
+\draw (0,0)--(1,1);
+\draw[thick] (0,0) .. controls (.4,.12) and (.75,.45) .. (1,1);
+\draw[densely dashed] (0,1)--(1,1)--(1,0);
+\node[below left] at (0,0){0}; \node[below] at (1,0){100\%};
+\node[left] at (0,1){100\%};
+\node at (.54,.44){$S_1$}; \node at (.76,.24){$S_2$};
+\end{tikzpicture}
+\end{center}
+Диагональ — полное равенство. $G=S_1/(S_1+S_2)$. При равенстве $G=0$, при предельной концентрации дохода $G=1$.
+\end{definition}
+\end{sheetcolumn}%
+\hfill
+\begin{sheetcolumn}
+\begin{definition}[{Деловой цикл}]
+Подъём $\to$ пик $\to$ спад $\to$ дно. На спаде выпуск и доходы снижаются, безработица растёт. При перегреве $Y>Y^*$, при рецессионном разрыве $Y<Y^*$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\scriptsize]
+ \draw[->] (0,0)--(5.75,0) node[right] {$t$};
+ \draw[->] (0,0)--(0,1.65) node[above] {$Y$};
+ \draw[dashed] (0,.32)--(5.45,1.18) node[right] {$Y^*$};
+ \draw[thick] plot[smooth] coordinates {(0,.32)(.65,.73)(1.1,.91)(1.75,.49)(2.2,.33)(2.75,.87)(3.5,1.48)(4.15,.95)(4.55,.75)(5.4,1.46)};
+ \node[above] at (1.1,.91) {пик}; \node[below] at (2.2,.33) {дно};
+\end{tikzpicture}
+\end{center}
+\textbf{Индикаторы.} Опережающие --- фондовый индекс (РТС), новые заказы. Совпадающий --- промышленное производство. Запаздывающий --- средняя длительность безработицы.
+\end{definition}
+
+\begin{definition}[{Индикаторы делового цикла}]
+\textbf{Проциклические:} ВВП, доходы, прибыль, розничные продажи.\par
+\textbf{Контрциклические:} безработица, выплаты пособий по безработице.\par
+\textbf{Ациклические:} демографические показатели. Для экспорта связь с внутренним циклом зависит от внешнего спроса.
+\end{definition}
+
+\begin{definition}[{AD--AS и шоки}]
+$AD$ --- совокупный спрос; $SRAS$ --- краткосрочное предложение; $LRAS$ вертикальна при $Y^*$.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.75cm,>=stealth,font=\scriptsize]
+ \draw[->] (0,0)--(5.8,0) node[right] {$Y$};
+ \draw[->] (0,0)--(0,2.15) node[above] {$P$};
+ \draw[thick] (.4,1.9)--(4.8,.3) node[right] {$AD$};
+ \draw[thick] (.4,.3)--(4.8,1.9) node[right] {$SRAS$};
+ \draw[dashed] (2.6,0)--(2.6,2.05) node[above] {$LRAS$};
+ \fill (2.6,1.1) circle (1.3pt);
+ \node[below] at (2.6,0) {$Y^*$};
+\end{tikzpicture}
+\end{center}
+Спрос вправо: $P\uparrow$, $Y\uparrow$; спрос влево: $P\downarrow$, $Y\downarrow$.\par
+Рост издержек: $SRAS$ влево, $P\uparrow$, $Y\downarrow$ (стагфляция). Рост производительности: $SRAS$ вправо, $P\downarrow$, $Y\uparrow$. Стагнация --- длительный слабый рост выпуска.\par При $Y<Y^*$ безработица выше естественной: со временем давление на зарплаты и издержки ослабевает. При $Y>Y^*$ --- наоборот.
+\end{definition}
+
+\begin{definition}[{Сдвиги спроса и предложения}]
+\textbf{AD вправо:} рост потребления, инвестиций, госзакупок или чистого экспорта. Оптимистичные ожидания поддерживают потребление и инвестиции.\par
+\textbf{SRAS вправо:} снижение цен ресурсов и налогов на производство, рост производительности. В кратком периоде часть цен и зарплат фиксирована.\par
+\textbf{LRAS вправо:} больше труда и капитала, выше производительность, лучше технологии.
+\end{definition}
+\end{sheetcolumn}%
+\newpage
+\markboth{Макроэкономика}{Макроэкономика}
+{\large\bfseries Экономическая политика и деньги}\par\smallskip
+\begin{sheetcolumn}
+\begin{definition}[{Правительство и ЦБ}]
+\textbf{Правительство:} регулирование экономической активности, перераспределение доходов и ресурсов, снижение неравенства.\par
+\textbf{ЦБ:} воздействие на экономическую активность, контроль инфляции, стабилизация валютного рынка.
+\end{definition}
+
+\begin{definition}[{Фискальная политика}]
+\textbf{Правительство:} госзакупки $G$, налоги $T$, трансферты $Tr$.\par
+\textbf{Дискреционные меры} требуют отдельного решения: изменить $G$, ставки налогов или выплаты.\par
+\textbf{Автоматические стабилизаторы:} в спад налоговые поступления падают, пособия растут; в подъём --- наоборот.
+\end{definition}
+
+\begin{definition}[{Предельные склонности и мультипликаторы}]
+$Y_d$ — располагаемый доход, $C$ — потребление, $S$ — сбережения.
+\[
+ MPC=\frac{\Delta C}{\Delta Y_d},\;
+ MPS=\frac{\Delta S}{\Delta Y_d},\; MPC+MPS=1.
+\]
+При фиксированных ценах и аккордных налогах:
+\[
+\begin{aligned}
+ k_E=k_G&=\frac{\Delta Y}{\Delta G}
+             =\frac{1}{1-MPC}=\frac{1}{MPS},\\
+ k_{Tr}&=\frac{\Delta Y}{\Delta Tr}=\frac{MPC}{1-MPC},\\
+ k_{Tx}&=\frac{\Delta Y}{\Delta Tx}=-\frac{MPC}{1-MPC}.
+\end{aligned}
+\]
+Если налоги снижают на $x$, то $\Delta Y=-x k_{Tx}$.
+\end{definition}
+
+\begin{definition}[{Денежно-кредитная политика}]
+\textbf{Стимул:} $i\downarrow\Rightarrow I,C\uparrow\Rightarrow AD$ вправо. Ослабление валюты может увеличить $NX$.\par
+\textbf{Ограничение:} $i\uparrow\Rightarrow I,C\downarrow\Rightarrow AD$ влево.\par
+\textbf{Инвестиционная ловушка:} инвестиции слабо реагируют на ставку. \textbf{Ликвидная ловушка:} при ставке вблизи нуля дополнительные деньги удерживают в ликвидной форме.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.8cm,>=stealth,font=\scriptsize]
+ \foreach \x/\name/\start/\stop in {0/Стимул/.85/1.65,3.45/Ограничение/1.65/.85}{
+   \begin{scope}[xshift=\x cm]
+    \draw[->] (0,0)--(2.5,0) node[right] {$M$};
+    \draw[->] (0,0)--(0,2.2) node[above] {$i$};
+    \draw (.27,1.85)--(2.25,.35) node[right] {$D_m$};
+    \draw[dashed] (\start,.08)--(\start,1.98);
+    \draw (\stop,.08)--(\stop,1.98);
+    \draw[->,thick] (\start,1.8)--(\stop,1.8);
+    \node[below] at (1.32,-.05) {\name};
+   \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+\end{definition}
+\end{sheetcolumn}%
+\hfill
+\begin{sheetcolumn}
+\begin{definition}[{Инструменты центрального банка}]
+\textbf{Открытый рынок.} Покупка бумаг у банков увеличивает резервы, продажа уменьшает.\par
+\textbf{Ключевая ставка.} Ставка $\downarrow$ $\Rightarrow$ кредиты дешевле $\Rightarrow$ спрос на кредиты $\uparrow$.\par
+\textbf{Норма резервов.} $rr\uparrow$ $\Rightarrow$ $m\downarrow$. При фиксированной базе возможности кредитования сокращаются.\par
+
+\end{definition}
+
+\begin{definition}[{Деньги и денежные агрегаты}]
+\textbf{Функции денег:} средство обращения и платежа, мера стоимости, средство накопления.
+\[
+ MV=PT,\qquad MV=PY.
+\]
+$M$ — денежная масса, $V$ — скорость обращения (по сделкам или доходу), $T$ — объём сделок, $P$ — уровень цен, $Y$ — реальный ВВП. $PY$ — номинальный ВВП.
+
+$M_0$ — наличные в обращении вне банков. $M_1=M_0+{}$ средства до востребования. $M_2=M_1+{}$ срочные вклады в национальной валюте.
+\end{definition}
+
+\begin{definition}[{Банковские резервы и денежная база}]
+$C$ — наличные вне банков, $D$ — депозиты, $R_o$ — обязательные резервы, $R_e$ — избыточные.
+\[
+\begin{gathered}
+ R=R_o+R_e,\quad M=C+D,\quad B=C+R,\\
+ cr=\frac{C}{D},\qquad rr=\frac{R_o}{D},\qquad er=\frac{R_e}{D}.
+\end{gathered}
+\]
+В простой модели $K=D-R$ — кредиты банков, $B=M-K$. $cr$ — отношение наличных к депозитам, $rr$ и $er$ — нормы резервов.
+\end{definition}
+
+\begin{definition}[{Денежный мультипликатор}]
+При постоянных $cr$, $rr$, $er$:
+\[
+ m=\frac{M}{B}=\frac{\Delta M}{\Delta B}
+   =\frac{C+D}{C+R_o+R_e}
+   =\frac{1+cr}{cr+rr+er}.
+\]
+Если $er=0$, то $m=(1+cr)/(cr+rr)$.
+\end{definition}
+\end{sheetcolumn}%
+\end{document}
