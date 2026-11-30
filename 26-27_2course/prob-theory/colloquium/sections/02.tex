@@ -8,6 +8,17 @@
     Обозначение: $\mathcal{B}(A)$.
 \end{definition}
 
+\begin{remark}[Открытое множество]
+Множество $U\subseteq\R$ открыто, если вокруг каждой его точки можно взять
+интервал, который целиком лежит в $U$:
+\[
+  \forall x\in U\quad\exists r>0\quad (x-r,x+r)\subseteq U.
+\]
+Для $U\subseteq A\subseteq\R$ открытость относительно $A$ задаётся тем же
+условием с $(x-r,x+r)\cap A\subseteq U$.
+Например, $[0;1/2)$ открыто в $A=[0;1]$, поскольку $[0;1/2)=A\cap(-1;1/2)$.
+\end{remark}
+
 Пусть $(\Omega,\mathcal{F},\Pr)$ --- вероятностное пространство.
 Идея: случайная величина --- числовая характеристика
 случайного эксперимента.
@@ -106,6 +117,7 @@
 \end{theorem}
 
 \begin{Proof}
+    
     \[
         \begin{aligned}
             \Pr\{\xi_n=k\}
@@ -119,12 +131,19 @@
               {\underbrace{(1-p_n)^k}_{\longrightarrow\,1}}.
         \end{aligned}
     \]
-    При этом
+    возьмём $p_n=\lambda/n$.
+    Положим $t=-\lambda/n$. Тогда $t\to0$ и $n=-\lambda/t$, откуда
     \[
-        (1-p_n)^n
-        =\left(\underbrace{(1-p_n)^{-1/p_n}}
-        _{\longrightarrow\,e}\right)^{-np_n}
+        \left(1-\frac{\lambda}{n}\right)^n
+        =(1+t)^{-\lambda/t}
+        =\left(\underbrace{(1+t)^{1/t}}_{\longrightarrow\,e}\right)^{-\lambda}
         \longrightarrow e^{-\lambda}.
+    \]
+    положим $t=-p_n$. Снова $t\to0$,
+    $nt=-np_n\to-\lambda$
+    \[
+        (1-p_n)^n=(1+t)^n
+        =\left((1+t)^{1/t}\right)^{nt}\longrightarrow e^{-\lambda}.
     \]
     Следовательно,
     \[
@@ -170,12 +189,31 @@
 При $x\leq y$ вложение $\{\xi\leq x\}\subseteq\{\xi\leq y\}$ даёт $F_\xi(x)\leq F_\xi(y)$.
 
 \smallskip
-Поскольку $\xi$ принимает конечные вещественные значения, при $n\to\infty$
+Стрелка $\uparrow$ означает возрастание событий до их объединения,
+а $\downarrow$ — убывание до их пересечения:
 \[
-  \{\xi\leq n\}\uparrow\Omega,\qquad
-  \{\xi\leq -n\}\downarrow\varnothing.
+\begin{aligned}
+ A_n\uparrow A &\quad\Longleftrightarrow\quad
+ A_1\subseteq A_2\subseteq\cdots,\quad \bigcup_{n\ge1} A_n=A,\\
+ B_n\downarrow B &\quad\Longleftrightarrow\quad
+ B_1\supseteq B_2\supseteq\cdots,\quad \bigcap_{n\ge1} B_n=B.
+\end{aligned}
 \]
-По непрерывности вероятности снизу и сверху $F_\xi(n)\to 1$ и $F_\xi(-n)\to 0$.
+
+\smallskip
+Пусть $n\to+\infty$. Для каждого исхода $\omega$ значение $\xi(\omega)$ конечно,
+поэтому при достаточно большом $n$ выполнено $-n<\xi(\omega)\leq n$.
+По непрерывности вероятности снизу и сверху получаем
+\[
+\begin{aligned}
+  \{\xi\leq n\}\uparrow\Omega
+  &\quad\Longrightarrow\quad F_\xi(n)=\Pr\{\xi\leq n\}
+    \xrightarrow[n\to+\infty]{}\Pr(\Omega)=1,\\
+  \{\xi\leq -n\}\downarrow\varnothing
+  &\quad\Longrightarrow\quad F_\xi(-n)=\Pr\{\xi\leq -n\}
+    \xrightarrow[n\to+\infty]{}\Pr(\varnothing)=0.
+\end{aligned}
+\]
 Монотонность даёт те же пределы при $x\to+\infty$ и $x\to-\infty$ соответственно.
 \end{Proof}
 
