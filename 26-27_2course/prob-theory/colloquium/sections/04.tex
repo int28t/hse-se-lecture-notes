@@ -24,8 +24,8 @@ $\Pr\{\omega_i\}$.
 $\EE\xi=\int_\Omega \xi(\omega)\,\diff\Pr(\omega)$ при $\int_\Omega|\xi|\,\diff\Pr<\infty$.
 
 \begin{theorem}[\topicmark{Вычисление по распределению}Вычисление по распределению]
-    Если в конечной модели $\xi$ принимает различные значения
-    $x_1,\ldots,x_k$ с вероятностями $p_i=\Pr\{\xi=x_i\}$, то
+    В конечной модели $\xi$ принимает различные значения
+    $x_1,\ldots,x_k$ с вероятностями $p_i=\Pr\{\xi=x_i\}$
     \[
         \EE\xi=\sum_{i=1}^{k}x_i p_i.
     \]
@@ -51,11 +51,11 @@ $\EE\xi=\int_\Omega \xi(\omega)\,\diff\Pr(\omega)$ при $\int_\Omega|\xi|\,\di
 \end{definition}
 
 \begin{definition}[\topicmark{Абсолютно непрерывный случай}Абсолютно непрерывное распределение]
-    Если $\xi$ имеет плотность $p_\xi$, то
+    Если $\xi$ имеет плотность $\density_\xi$, то
     \[
-        \EE\xi=\int_{-\infty}^{+\infty}x p_\xi(x)\,\diff x,
+        \EE\xi=\int_{-\infty}^{+\infty}x \density_\xi(x)\,\diff x,
         \qquad\text{если}\quad
-        \int_{-\infty}^{+\infty}|x|p_\xi(x)\,\diff x<\infty.
+        \int_{-\infty}^{+\infty}|x|\density_\xi(x)\,\diff x<\infty.
     \]
     Если интеграл записан как несобственный интеграл Римана,
     требуется его абсолютная сходимость.
@@ -64,10 +64,10 @@ $\EE\xi=\int_\Omega \xi(\omega)\,\diff\Pr(\omega)$ при $\int_\Omega|\xi|\,\di
 Для малого промежутка $\Delta_i$ около точки $x_i$, в которой плотность
 непрерывна,
 \[
-    \Pr\{\xi\in\Delta_i\}\approx p_\xi(x_i)|\Delta_i|.
+    \Pr\{\xi\in\Delta_i\}\approx \density_\xi(x_i)|\Delta_i|.
 \]
 Поэтому суммам $\sum_i x_i\Pr\{\xi\in\Delta_i\}$ соответствуют
-интегральные суммы $\sum_i x_i p_\xi(x_i)|\Delta_i|$.
+интегральные суммы $\sum_i x_i \density_\xi(x_i)|\Delta_i|$.
 
 % Тервер(Лекция)68.pdf, с. 3.
 \begin{example}[Математическое ожидание пуассоновского распределения]
@@ -199,19 +199,50 @@ $\EE\xi=\int_\Omega \xi(\omega)\,\diff\Pr(\omega)$ при $\int_\Omega|\xi|\,\di
 \end{theorem}
 
 \begin{Proof}
-    Для любого $x_0\in\R$ существует число $\ell(x_0)$, такое что
+    \textbf{Опорная прямая.} Для выпуклой вниз функции $g$ в каждой точке
+    $x_0\in\R$ можно выбрать наклон $m=\ell(x_0)$ так, что
     \[
-        g(x)\geq g(x_0)+(x-x_0)\ell(x_0),\qquad x\in\R.
+        g(x)\geq \underbrace{g(x_0)+m(x-x_0)}_{L(x)},\qquad x\in\R.
     \]
-    Положим $x_0=\EE\xi$ и $x=\xi$:
+    Прямая $y=L(x)$ проходит через точку $(x_0,g(x_0))$. Весь график $g$
+    лежит на этой прямой или выше неё. Если $g$ дифференцируема в $x_0$,
+    это касательная и $m=g'(x_0)$
+
+    \smallskip
+    \noindent\begin{minipage}{0.46\linewidth}
+    \centering
+    \begin{tikzpicture}[x=1.65cm,y=0.76cm,font=\footnotesize,>=Stealth]
+        \draw[->,gray] (-1.05,0) -- (2.12,0) node[right,black] {$x$};
+        \draw[->,gray] (0,-0.52) -- (0,3.8) node[above,black] {$y$};
+        \draw[gray,densely dotted] (1,0) node[below,black] {$1$} -- (1,1);
+        \draw[thick,blue!65!black,domain=-1:1.9,samples=70]
+            plot (\x,{\x*\x}) node[above left] {$g(x)$};
+        \draw[thick,dashed,theorem_frame!85!black]
+            (0.25,-0.5) -- (2,3) node[below right] {$L(x)$};
+        \fill (1,1) circle (1.5pt) node[above left] {$(1,1)$};
+    \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}{0.51\linewidth}
+    
+    \end{minipage}\par
+
+    \smallskip
+    \textbf{Подстановка.} Возьмём $x_0=\EE\xi$ \\
+    Неравенство верно для каждого $x\in\R$, поэтому для любого исхода
+    $\omega$ можно подставить число $x=\xi(\omega)$. Получаем
     \[
-        g(\xi)\geq g(\EE\xi)+(\xi-\EE\xi)\ell(\EE\xi).
+        g(\xi(\omega))\geq g(x_0)+m\bigl(\xi(\omega)-x_0\bigr).
     \]
-    По монотонности и линейности математического ожидания
+
+    \textbf{Переход к ожиданиям.}
     \[
-        \EE g(\xi)\geq g(\EE\xi)
-        +\ell(\EE\xi)\underbrace{\EE(\xi-\EE\xi)}_{=\,0}
-        =g(\EE\xi).
+        \begin{aligned}
+        \EE g(\xi)
+          &\geq \EE\bigl[g(x_0)+m(\xi-x_0)\bigr]\\
+          &= \EE[g(x_0)]+m\,\EE(\xi-x_0)\\
+          &= g(x_0)+m\underbrace{(\EE\xi-x_0)}_{=\,0}
+           = g(\EE\xi).
+        \end{aligned}
     \]
 \end{Proof}
 
@@ -224,17 +255,42 @@ $\EE\xi=\int_\Omega \xi(\omega)\,\diff\Pr(\omega)$ при $\int_\Omega|\xi|\,\di
 \end{theorem}
 
 \begin{Proof}
-    Из $|\xi|^s\leq1+|\xi|^t$ следует $\EE|\xi|^s<\infty$.
-
+    При $|\xi|\leq1$ имеем $|\xi|^s\leq1$, а при $|\xi|>1$ имеем
+    $|\xi|^s\leq|\xi|^t$, поскольку $s<t$. Поэтому $|\xi|^s\leq1+|\xi|^t$.
+    По монотонности математического ожидания
+    \[
+        0\leq\EE|\xi|^s\leq\EE(1+|\xi|^t)=1+\EE|\xi|^t<\infty.
+    \]
+    \\
+    \\
     \smallskip
-    Функция $g(x)=|x|^{t/s}$ выпукла, поскольку $t/s>1$.
-    Применяя неравенство Йенсена к $\xi'=|\xi|^s$, получаем
+    Положим $p=t/s>1$ и $g(x)=|x|^p$. При $x\ne0$ имеем
+    \[
+        g'(x)=
+        \begin{cases}
+            -p(-x)^{p-1}, & x<0,\\
+            px^{p-1}, & x>0,
+        \end{cases}
+        \qquad g''(x)=p(p-1)|x|^{p-2}>0.
+    \]
+    В нуле $g'(0)=\lim_{h\to0}|h|^p/h=0$. Таким образом, слева $g'$ возрастает
+    до нуля, а справа возрастает от нуля. Значит, $g$ выпукла вниз на $\R$.
+    \\
+    \\
+    \\
+    
+    \smallskip
+    Применим неравенство Йенсена к $\hat{\xi}=|\xi|^s$. Поскольку $\hat{\xi}\geq0$,
     \[
         \bigl(\EE|\xi|^s\bigr)^{t/s}
-        =g(\EE\xi')\leq\EE g(\xi')
+        =g(\EE\hat{\xi})\leq\EE g(\hat{\xi})
         =\EE\bigl(|\xi|^s\bigr)^{t/s}=\EE|\xi|^t.
     \]
-    Возводя обе части в степень $1/t$, получаем требуемое неравенство.
+    Возводя обе части в степень $1/t$, получаем
+    \[
+        \bigl(\EE|\xi|^s\bigr)^{1/s}
+        \leq\bigl(\EE|\xi|^t\bigr)^{1/t}.
+    \]
 \end{Proof}
 
 % 21. Источник: lecture_17_expectation.tex: 66–84, 88–106. Страницы лекционного PDF: 61.
@@ -369,15 +425,31 @@ $(\xi-\EE\xi)^2$. Его ожидание равно $\DD\xi$.
 \]
 \end{theorem}
 \begin{Proof}[Линейность по каждому аргументу\editorialmark]
-Обозначим $U^\circ=U-\EE U$. По линейности ожидания
-$(a\xi+b\eta)^\circ=a\xi^\circ+b\eta^\circ$. Поэтому
-\[
+\textbf{Первый аргумент.} В формулу
+$\operatorname{cov}(X,Y)=\EE(XY)-(\EE X)(\EE Y)$
+подставим $X=a\xi+b\eta$ и $Y=\zeta$. Получаем
+ \begin{align*}
  \operatorname{cov}(a\xi+b\eta,\zeta)
- =\EE[(a\xi^\circ+b\eta^\circ)\zeta^\circ]
- =a\EE(\xi^\circ\zeta^\circ)+b\EE(\eta^\circ\zeta^\circ).
+ &=\EE[(a\xi+b\eta)\zeta]-\EE(a\xi+b\eta)\,\EE\zeta
+ \shortintertext{Применим линейность $\EE$}
+ &=a\EE(\xi\zeta)+b\EE(\eta\zeta)-(a\EE\xi+b\EE\eta)\EE\zeta
+ \shortintertext{}
+ &=a\EE(\xi\zeta)+b\EE(\eta\zeta)-a(\EE\xi)(\EE\zeta)-b(\EE\eta)(\EE\zeta)
+ \shortintertext{}
+ &=a\underbrace{\bigl[\EE(\xi\zeta)-(\EE\xi)(\EE\zeta)\bigr]}_{\operatorname{cov}(\xi,\zeta)}
+   +b\underbrace{\bigl[\EE(\eta\zeta)-(\EE\eta)(\EE\zeta)\bigr]}_{\operatorname{cov}(\eta,\zeta)}\\
+ &=a\operatorname{cov}(\xi,\zeta)+b\operatorname{cov}(\eta,\zeta).
+ \end{align*}
+
+\textbf{Второй аргумент.} Ковариация симметрична
+\[
+ \begin{aligned}
+ \operatorname{cov}(\zeta,a\xi+b\eta)
+ &=\operatorname{cov}(a\xi+b\eta,\zeta)\\
+ &=a\operatorname{cov}(\xi,\zeta)+b\operatorname{cov}(\eta,\zeta)\\
+ &=a\operatorname{cov}(\zeta,\xi)+b\operatorname{cov}(\zeta,\eta).
+ \end{aligned}
 \]
-Это первое равенство. Второе следует из симметрии ковариации:
-$\EE(U^\circ V^\circ)=\EE(V^\circ U^\circ)$.
 \end{Proof}
 
 \begin{theorem}[Независимость и ковариация]
@@ -389,14 +461,43 @@ $\EE(U^\circ V^\circ)=\EE(V^\circ U^\circ)$.
 $\EE(\xi\eta)=\EE\xi\cdot\EE\eta$. Подстановка в формулу для ковариации даёт нуль.
 \end{Proof}
 \begin{example}[Зависимые величины с нулевой ковариацией\editorialmark]
-Пусть $\xi$ принимает значения $-1,0,1$ с вероятностями $1/3$,
-а $\eta=\xi^2$. По симметрии $\EE\xi=\EE\xi^3=0$.
-Поскольку $\xi\eta=\xi^3$, имеем $\operatorname{cov}(\xi,\eta)=0$.
+Пусть $\xi$ принимает значения $-1,0,1$ с вероятностью $1/3$ каждое,
+а $\eta=\xi^2$
+
 
 \smallskip
-События $\{\xi=0\}$ и $\{\eta=0\}$ совпадают. Вероятность их пересечения
-равна $1/3$, а произведение вероятностей равно $(1/3)^2=1/9$. Следовательно,
-$\xi$ и $\eta$ зависимы.
+
+\[
+ \renewcommand{\arraystretch}{1.2}
+ \begin{array}{c|cc|c}
+ \xi\backslash \eta & 0 & 1 & \Pr\{\xi=x\}\\ \hline
+ -1 & 0   & 1/3 & 1/3\\
+  0 & 1/3 & 0   & 1/3\\
+  1 & 0   & 1/3 & 1/3\\ \hline
+ \Pr\{\eta=y\} & 1/3 & 2/3 & 1
+ \end{array}
+\]
+
+\[
+ \EE\xi=(-1)\cdot\tfrac13+0\cdot\tfrac13+1\cdot\tfrac13=0,
+ \qquad
+ \EE\eta=0\cdot\tfrac13+1\cdot\tfrac23=\tfrac23.
+\]
+
+\[
+ \EE(\xi\eta)=(-1)\cdot1\cdot\tfrac13+0\cdot0\cdot\tfrac13
+              +1\cdot1\cdot\tfrac13=0.
+\]
+Значит, $\operatorname{cov}(\xi,\eta)=\EE(\xi\eta)-(\EE\xi)(\EE\eta)
+=0-0\cdot\tfrac23=0$
+
+\smallskip
+События $\{\xi=0\}$ и $\{\eta=0\}$ совпадают, для клетки $(0,0)$ получаем
+\[
+ \Pr\{\xi=0,\eta=0\}=\tfrac13\ne\tfrac19
+ =\Pr\{\xi=0\}\Pr\{\eta=0\}.
+\]
+Следовательно, $\xi$ и $\eta$ зависимы
 \end{example}
 
 \begin{theorem}[\topicmark{Дисперсия суммы}Дисперсия суммы]

@@ -94,7 +94,7 @@
 \end{Proof}
 \begin{Proof}[$\Leftarrow$\editorialmark]
 Пусть $p_{ij}=p_iq_j$ для всех $i,j$. Для любых борелевских множеств
-$A,B\subseteq\R$ событие $\{\xi\in A,\eta\in B\}$ объединяет попарно
+$A,B\subseteq\R$ событие $\{\xi\in A,\eta\in B\}=\{\omega\in\Omega:\xi(\omega)\in A,\ \eta(\omega)\in B\}$ объединяет попарно
 несовместные исходы таблицы с $x_i\in A$ и $y_j\in B$. Поэтому
 \[
  \begin{aligned}
@@ -120,12 +120,6 @@ $\xi$ и $\eta$ независимы $\Leftrightarrow \rk P=1$.
 \[
  \Pr\{\xi+\eta=z\}=\sum_{(i,j):\,x_i+y_j=z}p_iq_j.
 \]
-Для целочисленных величин стоит зафиксировать первое слагаемое $k$.
-Тогда второе должно равняться $m-k$, и при $m\in\Z$
-\[
- \Pr\{\xi+\eta=m\}
- =\sum_{k\in\Z}\Pr\{\xi=k\}\Pr\{\eta=m-k\}.
-\]
 \end{theorem}
 
 % 17. Источник: lecture_15_joint_distributions.tex: 156–205. Страницы лекционного PDF: 40.
@@ -133,17 +127,17 @@ $\xi$ и $\eta$ независимы $\Leftrightarrow \rk P=1$.
 
 \begin{definition}[\topicmark{Совместная плотность}Определение]
     Распределение пары $(\xi,\eta)$ называется \textbf{абсолютно непрерывным},
-    если существует неотрицательная измеримая функция $p_{\xi,\eta}$,
+    если существует неотрицательная измеримая функция $\density_{\xi,\eta}$,
     для которой
     \[
         F_{\xi,\eta}(x,y)
         =\int_{-\infty}^{y}\int_{-\infty}^{x}
-            p_{\xi,\eta}(u,v)\,\diff u\,\diff v.
+            \density_{\xi,\eta}(u,v)\,\diff u\,\diff v.
     \]
-    Функция $p_{\xi,\eta}$ называется \textbf{совместной плотностью}.
+    Функция $\density_{\xi,\eta}$ называется \textbf{совместной плотностью}.
     Она удовлетворяет условию
     \[
-        \iint_{\R^2}p_{\xi,\eta}(u,v)\,\diff u\,\diff v=1.
+        \iint_{\R^2}\density_{\xi,\eta}(u,v)\,\diff u\,\diff v=1.
     \]
 \end{definition}
 
@@ -152,7 +146,7 @@ $\xi$ и $\eta$ независимы $\Leftrightarrow \rk P=1$.
     \[
         \xi\text{ и }\eta\text{ независимы}
         \quad\Longleftrightarrow\quad
-        p_{\xi,\eta}(x,y)=p_\xi(x)p_\eta(y)
+        \density_{\xi,\eta}(x,y)=\density_\xi(x)\density_\eta(y)
         \ \text{почти всюду}.
     \]
     Здесь почти всюду понимается относительно меры Лебега на $\R^2$.
@@ -162,31 +156,31 @@ $\xi$ и $\eta$ независимы $\Leftrightarrow \rk P=1$.
     При независимости $F_{\xi,\eta}(x,y)=F_\xi(x)F_\eta(y)$.
     Дифференцируя по обеим переменным, получаем почти всюду
     \[
-        p_{\xi,\eta}(x,y)
+        \density_{\xi,\eta}(x,y)
         =\frac{\partial^2F_{\xi,\eta}}{\partial x\,\partial y}(x,y)
-        =F_\xi'(x)F_\eta'(y)=p_\xi(x)p_\eta(y).
+        =F_\xi'(x)F_\eta'(y)=\density_\xi(x)\density_\eta(y).
     \]
 \end{Proof}
 
 \begin{Proof}[\topicmark{\texorpdfstring{$\Leftarrow$}{⇐}}$\Leftarrow$]
-    Если $p_{\xi,\eta}(u,v)=p_\xi(u)p_\eta(v)$ почти всюду, то
+    Если $\density_{\xi,\eta}(u,v)=\density_\xi(u)\density_\eta(v)$ почти всюду, то
     \[
         \begin{aligned}
             F_{\xi,\eta}(x,y)
             &=\int_{-\infty}^{y}\int_{-\infty}^{x}
-                p_\xi(u)p_\eta(v)\,\diff u\,\diff v\\
-            &=\left(\int_{-\infty}^{x}p_\xi(u)\,\diff u\right)
-              \left(\int_{-\infty}^{y}p_\eta(v)\,\diff v\right)\\
+                \density_\xi(u)\density_\eta(v)\,\diff u\,\diff v\\
+            &=\left(\int_{-\infty}^{x}\density_\xi(u)\,\diff u\right)
+              \left(\int_{-\infty}^{y}\density_\eta(v)\,\diff v\right)\\
             &=F_\xi(x)F_\eta(y).
         \end{aligned}
     \]
 \end{Proof}
 
 \begin{theorem}[\topicmark{Свёртка}Свёртка плотностей\editorialmark]
-Пусть $\xi$ и $\eta$ независимы и имеют плотности $p_\xi$ и $p_\eta$.
+Пусть $\xi$ и $\eta$ независимы и имеют плотности $\density_\xi$ и $\density_\eta$.
 Тогда $S=\xi+\eta$ имеет плотность, которая почти всюду равна
 \[
-    p_S(z)=\int_{\R}p_\xi(u)\,p_\eta(z-u)\,\diff u.
+    \density_S(z)=\int_{\R}\density_\xi(u)\,\density_\eta(z-u)\,\diff u.
 \]
 При фиксированном $z$ вклад дают те $u$, для которых обе плотности
 в подынтегральном произведении отличны от нуля.

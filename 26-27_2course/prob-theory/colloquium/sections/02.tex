@@ -276,21 +276,21 @@
 \begin{definition}[\topicmark{Плотность}Определение]
     Распределение называется \textbf{абсолютно непрерывным},
     если существует неотрицательная измеримая функция
-    $p_\xi\colon\R\to[0;+\infty)$, называемая
+    $\density_\xi\colon\R\to[0;+\infty)$, называемая
     \textbf{плотностью распределения}, такая что
     \[
-        p_\xi(x)\geq0,\qquad
-        F_\xi(x)=\int_{-\infty}^{x}p_\xi(t)\,\diff t.
+        \density_\xi(x)\geq0,\qquad
+        F_\xi(x)=\int_{-\infty}^{x}\density_\xi(t)\,\diff t.
     \]
     При этом
     \[
-        \int_{-\infty}^{+\infty}p_\xi(t)\,\diff t=1.
+        \int_{-\infty}^{+\infty}\density_\xi(t)\,\diff t=1.
     \]
-    Эквивалентно, \textbf{плотность распределения} $p_\xi$ задаёт
+    Эквивалентно, \textbf{плотность распределения} $\density_\xi$ задаёт
     вероятности попадания в борелевские множества:
     \[
         \Pr\{\omega\in\Omega:\xi(\omega)\in B\}
-        =\int_B p_\xi(x)\,\diff x,
+        =\int_B \density_\xi(x)\,\diff x,
         \qquad B\in\mathcal{B}(\R).
     \]
 \end{definition}
@@ -316,7 +316,7 @@
     \smallskip
     Для абсолютно непрерывной функции распределения
     \[
-        F_\xi'(x)=p_\xi(x)
+        F_\xi'(x)=\density_\xi(x)
         \qquad\text{почти всюду относительно меры Лебега}.
     \]
 \end{remark}
@@ -328,7 +328,7 @@
     Случайная величина $\xi$ имеет \textbf{равномерное распределение}
     на отрезке $[a;b]$, где $a<b$, если её плотность имеет вид
     \[
-        p_\xi(t)=\frac{1}{b-a}\,I_{[a;b]}(t)
+        \density_\xi(t)=\frac{1}{b-a}\,I_{[a;b]}(t)
         =\begin{cases}
             \dfrac{1}{b-a},&a\leq t\leq b,\\
             0,&t\notin[a;b].
@@ -342,7 +342,7 @@
     Случайная величина $\xi$ имеет \textbf{экспоненциальное распределение}
     с параметром $\lambda>0$, если её плотность имеет вид
     \[
-        p_\xi(t)=\lambda e^{-\lambda t}I_{[0;+\infty)}(t)
+        \density_\xi(t)=\lambda e^{-\lambda t}I_{[0;+\infty)}(t)
         =\begin{cases}
             \lambda e^{-\lambda t},&t\geq0,\\
             0,&t<0.
@@ -355,7 +355,7 @@
     Случайная величина $\xi$ имеет \textbf{нормальное распределение}
     с параметрами $a\in\R$ и $\sigma^2>0$, если её плотность равна
     \[
-        p_\xi(t)=\frac{1}{\sqrt{2\pi}\,\sigma}
+        \density_\xi(t)=\frac{1}{\sqrt{2\pi}\,\sigma}
         \exp\left(-\frac{(t-a)^2}{2\sigma^2}\right),
         \qquad t\in\R,\quad\sigma>0.
     \]
@@ -363,7 +363,7 @@
     Распределение $N(0;1)$ называется \textbf{стандартным нормальным};
     его плотность равна
     \[
-        p_\xi(t)=\frac{1}{\sqrt{2\pi}}e^{-t^2/2}.
+        \density_\xi(t)=\frac{1}{\sqrt{2\pi}}e^{-t^2/2}.
     \]
 \end{definition}
 
@@ -421,7 +421,7 @@
     $\diff t=\sqrt2\,\sigma\,\diff y$. Следовательно,
     \[
         \begin{aligned}
-            \int_{-\infty}^{+\infty}p_\xi(t)\,\diff t
+            \int_{-\infty}^{+\infty}\density_\xi(t)\,\diff t
             &=\frac{1}{\sqrt{2\pi}\,\sigma}
               \int_{-\infty}^{+\infty}
               e^{-(t-a)^2/(2\sigma^2)}\,\diff t\\
