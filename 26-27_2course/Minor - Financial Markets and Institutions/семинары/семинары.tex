@@ -1,0 +1,28 @@
+\documentclass[a4paper,12pt]{article}
+\input{../lectures notes/оформление.tex}
+\newcommand{\FMlecturelink}[2]{\hyperref{../lectures notes/main.pdf}{section}{#1}{#2}}
+\newcounter{seminartask}
+\newenvironment{seminartask}[1]{%
+  \par\Needspace{5\baselineskip}%
+  \refstepcounter{seminartask}%
+  \addcontentsline{toc}{subsection}{Задача \theseminartask. #1}%
+  \begin{task}[{{Задача \theseminartask. #1}}]%
+}{\end{task}}
+\title{Финансовые рынки: семинарские задачи (2 курс, 26-27)}
+\author{github.com/int28t/hse-se-lecture-notes}
+\date{}
+
+\begin{document}
+    \pagestyle{empty}
+	\maketitle
+    \begin{flushright}
+		лектор - Лысёнок Никита Ильич
+    \\
+    семинарист - Сорокин Илья Анатольевич
+	\end{flushright}
+	\begingroup\renewcommand{\baselinestretch}{0.83}\footnotesize\setlength{\parskip}{0pt}\hypertarget{fm:contents}{}\tableofcontents{}\endgroup
+    \newpage
+    \pagestyle{plain}
+    \clearpage
+\input{блок.tex}
+\end{document}
