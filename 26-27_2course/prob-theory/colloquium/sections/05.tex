@@ -9,13 +9,31 @@
 \]
 \end{theorem}
 \begin{Proof}
-Положим $A=\{\xi\geq\eps\}$. Разложим ожидание по событиям $A$ и $\overline A$.
-Оба слагаемых неотрицательны, а на $A$ величина $\xi$ не меньше $\eps$. Поэтому
+Положим $A=\{\omega\in\Omega:\xi(\omega)\geq\eps\}$.
+Индикатор события $A$ показывает, достигла ли $\xi$ порога $\eps$:
+\[
+ I_A(\omega)=
+ \begin{cases}
+  1, & \omega\in A,\\
+  0, & \omega\notin A.
+ \end{cases}
+\]
+Значение $1$ он принимает с вероятностью $\Pr(A)$, а значение $0$~--- с вероятностью
+$\Pr(\overline A)$. Поэтому
+\[
+ \EE I_A=1\cdot\Pr(A)+0\cdot\Pr(\overline A)=\Pr(A).
+\]
+
+\smallskip
+Разложим $\xi=\xi I_A+\xi I_{\overline A}$. Оба слагаемых неотрицательны почти
+наверное. На $A$ имеем $\xi\geq\eps$, а вне $A$ индикатор равен нулю,
+поэтому $\xi I_A\geq\eps I_A$. Берём ожидания и выносим константу $\eps$:
 \[
  \EE\xi=\EE(\xi I_A)+\EE(\xi I_{\overline A})
- \geq\EE(\xi I_A)\geq\eps\,\EE I_A=\eps\,\Pr(A).
+ \geq\EE(\xi I_A)\geq\EE(\eps I_A)
+ =\eps\,\EE I_A=\eps\,\Pr(A).
 \]
-Делим на $\eps>0$.
+Делим на $\eps>0$ и получаем $\Pr\{\xi\geq\eps\}=\Pr(A)\leq\EE\xi/\eps$.
 \end{Proof}
 
 \begin{theorem}[\topicmark{Неравенство Чебышева}Неравенство Чебышева]
@@ -47,7 +65,20 @@
 \Needspace{16\baselineskip}
 \begin{theorem}[\topicmark{Закон больших чисел}Закон больших чисел]
 Пусть $\xi_1,\xi_2,\ldots$ независимы, одинаково распределены,
-$\EE\xi_1=a$ и $\DD\xi_1=\sigma^2<\infty$. Тогда их среднее
+$\EE\xi_1=a$ и $\DD\xi_1=\sigma^2<\infty$.
+
+\smallskip
+{\itshape
+«Одинаково распределены» означает, что у всех $\xi_i$ одна и та же функция
+распределения. Для любого порога $x$ вероятность не превысить его одинакова:
+\[
+ \Pr\{\xi_i\le x\}=\Pr\{\xi_j\le x\}
+ \qquad \forall\,i,j\ge 1,\quad \forall\,x\in\R.
+\]
+В частности, $\EE\xi_i=a$ и $\DD\xi_i=\sigma^2$ для каждого $i$.\par}
+
+\smallskip
+Тогда их среднее
 $\overline\xi_n=(\xi_1+\cdots+\xi_n)/n$ сходится по вероятности к $a$:
 \[
  \overline\xi_n\xrightarrow{\Pr}a,\qquad
@@ -80,6 +111,18 @@ $F_\eta$ непрерывна, выполнено
  F_{\eta_n}(x)\xrightarrow[n\to\infty]{}F_\eta(x).
 \]
 \end{definition}
+
+\begin{remark}[Как читать запись]
+Запись $\eta_n\xrightarrow{d}\eta$ читается «$\eta_n$ сходится по распределению к~$\eta$».
+$d$ — от английского \textit{distribution} («распределение»)
+
+\smallskip
+\[
+ \underbrace{\Pr(\eta_n\le x)}_{F_{\eta_n}(x)}
+ \;\xrightarrow[n\to\infty]{}\;
+ \underbrace{\Pr(\eta\le x)}_{F_\eta(x)}.
+\]
+\end{remark}
 
 % ТВ 3.pdf, с. 6: пример, в котором предел имеет скачок в нуле.
 \begin{example}[Что происходит в точке разрыва]
