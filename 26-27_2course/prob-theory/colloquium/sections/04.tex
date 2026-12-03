@@ -590,25 +590,76 @@ $\EE(\xi\eta)=\EE\xi\cdot\EE\eta$. Подстановка в формулу дл
 \begin{Proof}[$\Rightarrow$ Знак линейной связи\editorialmark]
 Пусть $\rho=s$, где $s\in\{-1,1\}$. Выше установлено, что
 $|X|=|Y|$ почти наверное и $\EE|XY|=1$. При этом $\EE(XY)=s$.
-Величина $|XY|-sXY$ неотрицательна, а её ожидание равно $1-s^2=0$.
-Следовательно, $sXY=|XY|$ почти наверное.
 
+
+\smallskip
+
+Величина $|XY|-sXY$ неотрицательна, а её ожидание равно
+$\EE|XY|-s\EE(XY)=1-s^2=0$. Следовательно, $sXY=|XY|$ почти наверное.
+\\
 \smallskip
 При $s=1$ знаки $X$ и $Y$ совпадают там, где они ненулевые,
 а при $s=-1$ они противоположны. Вместе с $|X|=|Y|$ это даёт
-$X=sY$ почти наверное. Возвращаясь к исходным величинам, получаем
+$X=sY$ почти наверное.
+
+\smallskip
+Вернёмся к исходным величинам. Все следующие равенства выполняются почти наверное.
+\begin{enumerate}[leftmargin=2em,topsep=0.4em,itemsep=0.4em]
+ \item Подставим в $X=sY$ определения $X$ и $Y$:
+ \[
+  \frac{\xi-\EE\xi}{\sigma_\xi}
+  =s\,\frac{\eta-\EE\eta}{\sigma_\eta}.
+ \]
+ \item Умножим обе части на $\sigma_\xi$:
+ \[
+  \xi-\EE\xi=s\,\frac{\sigma_\xi}{\sigma_\eta}(\eta-\EE\eta).
+ \]
+ \item Раскроем скобки и прибавим $\EE\xi$ к обеим частям:
+ \[
+  \xi=s\,\frac{\sigma_\xi}{\sigma_\eta}\eta
+      +\EE\xi-s\,\frac{\sigma_\xi}{\sigma_\eta}\EE\eta.
+ \]
+\end{enumerate}
+
+Обозначим коэффициент при $\eta$ и свободный член через
 \[
- \xi=a\eta+b,\qquad
  a=s\,\frac{\sigma_\xi}{\sigma_\eta},\qquad b=\EE\xi-a\EE\eta.
 \]
-Оба стандартных отклонения положительны, так что знак $a$ равен $s$.
+Тогда $\boxed{\xi=a\eta+b}$ почти наверное. Оба стандартных отклонения
+положительны, поэтому при $s=1$ имеем $a>0$, а при $s=-1$ имеем $a<0$.
 \end{Proof}
 \begin{Proof}[$\Leftarrow$ От линейной связи к корреляции\editorialmark]
-Пусть $\xi=a\eta+b$ почти наверное и $a\ne0$. Тогда
-$\xi-\EE\xi=a(\eta-\EE\eta)$ и $\sigma_\xi=|a|\sigma_\eta$.
-Поэтому $X=(a/|a|)Y$. Так как $\EE Y^2=1$, имеем
-\[
- \rho=\EE(XY)=\frac{a}{|a|}\EE Y^2
- =\begin{cases}1,&a>0,\\-1,&a<0.\end{cases}
-\]
+Пусть $\xi=a\eta+b$ почти наверное, где $a,b$~--- постоянные и $a\ne0$.
+\begin{enumerate}[leftmargin=2em,topsep=0.4em,itemsep=0.4em]
+ \item По линейности ожидания $\EE\xi=a\EE\eta+b$. Вычтем это число из $\xi$:
+ \[
+  \xi-\EE\xi=(a\eta+b)-(a\EE\eta+b)=a(\eta-\EE\eta)
+  \quad\text{почти наверное}.
+ \]
+ \item Возведём обе части в квадрат и возьмём ожидание. По определению дисперсии
+ \[
+  \DD\xi=\EE[(\xi-\EE\xi)^2]
+        =a^2\EE[(\eta-\EE\eta)^2]=a^2\DD\eta.
+ \]
+ Извлекаем неотрицательный квадратный корень. Поскольку $\sqrt{a^2}=|a|$,
+ \[
+  \sigma_\xi=\sqrt{\DD\xi}=\sqrt{a^2\DD\eta}=|a|\sigma_\eta.
+ \]
+ \item Подставим полученные выражения в числитель и знаменатель $X$:
+ \[
+  X=\frac{\xi-\EE\xi}{\sigma_\xi}
+   =\frac{a(\eta-\EE\eta)}{|a|\sigma_\eta}
+   =\frac{a}{|a|}\underbrace{\frac{\eta-\EE\eta}{\sigma_\eta}}_{Y}
+   =\frac{a}{|a|}Y \quad\text{почти наверное}.
+ \]
+ \item Умножим это равенство на $Y$ и возьмём ожидание. Число $a/|a|$
+ выносится за знак ожидания, а $\EE Y^2=\DD\eta/\sigma_\eta^2=1$. Поэтому
+ \[
+  \rho=\EE(XY)
+      =\EE\!\left(\frac{a}{|a|}Y\cdot Y\right)
+      =\frac{a}{|a|}\EE Y^2
+      =\frac{a}{|a|}
+      =\begin{cases}1,&a>0,\\-1,&a<0.\end{cases}
+ \]
+\end{enumerate}
 \end{Proof}
