@@ -186,11 +186,33 @@ $\varphi_{\xi+\eta}(t)=\varphi_\xi(t)\varphi_\eta(t)$ для всех $t\in\R$.
 
 % ТВ 3.pdf, с. 6–7.
 \begin{example}[Сумма независимых пуассоновских величин]
-Для $\xi\sim\operatorname{Poiss}(\lambda)$ по определению ожидания
+Пусть $\xi\sim\operatorname{Poiss}(\lambda)$. Зафиксируем $t\in\R$.
+При $\xi=k$ величина $e^{it\xi}$ принимает значение $e^{itk}$.
+Умножаем каждое такое значение на вероятность соответствующего $k$ и складываем:
 \[
- \varphi_\xi(t)=e^{-\lambda}\sum_{k=0}^\infty\frac{(\lambda e^{it})^k}{k!}
- =e^{\lambda(e^{it}-1)}.
+ \varphi_\xi(t)=\EE[e^{it\xi}]
+ =\sum_{k=0}^{\infty}\;
+   \underbrace{e^{itk}}_{\text{значение при }\xi=k}\,
+   \underbrace{e^{-\lambda}\frac{\lambda^k}{k!}}_{\Pr\{\xi=k\}}.
 \]
+Множитель $e^{-\lambda}$ выносим за сумму, поскольку он не зависит от $k$.
+Так как $e^{itk}=(e^{it})^k$, получаем $\lambda^k e^{itk}=(\lambda e^{it})^k$. Значит,
+\[
+ \varphi_\xi(t)=e^{-\lambda}\sum_{k=0}^{\infty}\frac{(\lambda e^{it})^k}{k!}.
+\]
+
+\smallskip
+Для любого комплексного $z$ справедливо разложение экспоненты в ряд:
+\[
+ \sum_{k=0}^{\infty}\frac{z^k}{k!}=e^z.
+\]
+Подставим $z=\lambda e^{it}$ в эту формулу и сложим показатели степеней:
+\[
+ \varphi_\xi(t)=e^{-\lambda}\cdot e^{\lambda e^{it}}
+ =e^{-\lambda+\lambda e^{it}}=\boxed{e^{\lambda(e^{it}-1)}}.
+\]
+
+\smallskip
 У независимых пуассоновских величин с параметрами $\lambda_1,\lambda_2$
 произведение характеристических функций равно $e^{(\lambda_1+\lambda_2)(e^{it}-1)}$.
 По теореме единственности их сумма имеет распределение $\operatorname{Poiss}(\lambda_1+\lambda_2)$.
@@ -211,19 +233,83 @@ $\varphi_\eta(t)=e^{itb}\varphi_\xi(at)$.
 
 % ТВ 3.pdf, с. 7: вычисление для N(0;1), затем применение линейного преобразования.
 \begin{example}[Характеристическая функция нормального распределения]
-Пусть $Z\sim N(0;1)$. В интеграле для $\varphi_Z(t)$ слагаемое с $\sin(tx)$
-обращается в нуль по нечётности.
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+Пусть $Z\sim N(0;1)$. Запишем плотность:
+\[
+ \density_Z(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+\]
+По определению
+\[
+ \varphi_Z(t)=\EE[e^{itZ}]
+ =\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{itx}e^{-x^2/2}\,\diff x.
+\]
+По формуле Эйлера $e^{itx}=\cos(tx)+i\sin(tx)$, поэтому
+\[
+ \varphi_Z(t)
+ =\frac{1}{\sqrt{2\pi}}\int_{\R}\cos(tx)e^{-x^2/2}\,\diff x
+ +\frac{i}{\sqrt{2\pi}}\int_{\R}\sin(tx)e^{-x^2/2}\,\diff x.
+\]
+Интеграл с синусом равен нулю по нечётности подынтегральной функции. Получаем
+\[
+ \boxed{\varphi_Z(t)=\frac{1}{\sqrt{2\pi}}\int_{\R}\cos(tx)e^{-x^2/2}\,\diff x}.
+\]
 
 \smallskip
-Дифференцируя оставшийся интеграл и
-интегрируя по частям, получаем
+\textbf{1. Производная по $t$.} Так как $\partial_t\cos(tx)=-x\sin(tx)$, положим
 \[
- \varphi_Z'(t)=-\frac1{\sqrt{2\pi}}\int_{\R} x\sin(tx)e^{-x^2/2}\,\diff x
- =-\frac{t}{\sqrt{2\pi}}\int_{\R}\cos(tx)e^{-x^2/2}\,\diff x
- =-t\varphi_Z(t).
+ I=\int_{-\infty}^{+\infty}\sin(tx)\,x e^{-x^2/2}\,\diff x,
+ \qquad \varphi'_Z(t)=-\frac{I}{\sqrt{2\pi}}.
 \]
-Из $\varphi_Z(0)=1$ следует $\varphi_Z(t)=e^{-t^2/2}$.
-Поэтому для $\eta=\sigma Z+a$ имеем
+
+\smallskip
+\textbf{2. Выбор $u$ и $\diff v$.} Интегрируем по $x$, фиксируя $t$:
+\[
+ I=\int_{\R}\underbrace{\sin(tx)}_{u}\,
+             \underbrace{x e^{-x^2/2}\,\diff x}_{\diff v}.
+\]
+\[
+ \begin{aligned}
+ \diff u &= \cos(tx)\,\underbrace{\tfrac{\partial}{\partial x}(tx)}_{t}\,\diff x
+           =t\cos(tx)\,\diff x,\\
+ v &= \int x e^{-x^2/2}\,\diff x
+      \overset{w=-x^2/2}{=}-\int e^w\,\diff w=-e^{-x^2/2}.
+ \end{aligned}
+\]
+
+\smallskip
+\textbf{3. По частям на $[-R,R]$.} По формуле $\int u\,\diff v=uv-\int v\,\diff u$
+\[
+ \begin{aligned}
+ \int_{-R}^{R}\sin(tx)\,x e^{-x^2/2}\,\diff x
+ &=\bigl[-\sin(tx)e^{-x^2/2}\bigr]_{-R}^{R}
+   -\int_{-R}^{R}\underbrace{(-e^{-x^2/2})}_{v}\,
+                 \underbrace{t\cos(tx)\,\diff x}_{\diff u}\\
+ &=\bigl[-\sin(tx)e^{-x^2/2}\bigr]_{-R}^{R}
+   +t\int_{-R}^{R}\cos(tx)e^{-x^2/2}\,\diff x.
+ \end{aligned}
+\]
+
+\smallskip
+\textbf{4. Предел при $R\to\infty$.} Граничный член равен
+$-2\sin(tR)e^{-R^2/2}\to0$, поскольку $|\sin(tR)|\leq1$. Следовательно,
+\[
+ I=t\int_{\R}\cos(tx)e^{-x^2/2}\,\diff x,\qquad
+ \varphi'_Z(t)=-\frac{I}{\sqrt{2\pi}}=-t\varphi_Z(t).
+\]
+\[
+ \begin{gathered}
+ e^{t^2/2}\varphi'_Z(t)+te^{t^2/2}\varphi_Z(t)=0,\\
+ \bigl(e^{t^2/2}\varphi_Z(t)\bigr)'=0.
+ \end{gathered}
+\]
+Производная равна нулю при всех $t$, поэтому произведение постоянно и равно своему значению в нуле:
+\[
+ e^{t^2/2}\varphi_Z(t)=\underbrace{e^{0^2/2}}_{1}\cdot
+                        \underbrace{\varphi_Z(0)}_{1}=1.
+\]
+Условие $\varphi_Z(0)=1$ определяет константу. Отсюда $\varphi_Z(t)=e^{-t^2/2}$.
+Для $\eta=\sigma Z+a$ получаем
 $\varphi_\eta(t)=e^{ita}\varphi_Z(\sigma t)=e^{ita-\sigma^2t^2/2}$.
 \end{example}
 
