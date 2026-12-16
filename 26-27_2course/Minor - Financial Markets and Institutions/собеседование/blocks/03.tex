@@ -1,0 +1,613 @@
+\clearpage\section{БЛОК 3. Риск и доходность}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.1. Волатильность как мера риска. Принцип расчета}
+
+\begin{definition}[{{3.1. Волатильность как мера риска. Принцип расчета}}]
+
+\textbf{Волатильность} — показатель того, насколько сильно доходность актива колеблется относительно своего среднего значения.
+
+Рассмотрим две акции.
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Год} & \textbf{Акция А} & \textbf{Акция Б}\\\midrule
+
+1 & 9\% & \ensuremath{-}10\%\\
+
+2 & 10\% & 10\%\\
+
+3 & 11\% & 30\%\\
+
+Среднее & 10\% & 10\%\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+Средняя доходность одинаковая, но результаты акции Б значительно менее предсказуемы.
+
+Следовательно, ее волатильность выше.
+
+\end{definition}
+
+\begin{example}[{{Шаг 1. Считаем среднюю доходность}}]
+
+\[
+\bar r=\frac{\sum_{i=1}^{n}r_i}{n}
+\]
+
+\begin{itemize}
+\item \(r_i\) — доходность в отдельном периоде.
+\item \(n\) — количество наблюдений.
+\item \(\bar r\) — средняя доходность.
+\end{itemize}
+
+Для акции А:
+
+\[
+\bar r=\frac{9+10+11}{3}=10\%
+\]
+
+\end{example}
+
+\begin{example}[{{Шаг 2. Считаем отклонения от среднего}}]
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.39\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Доходность} & \textbf{Отклонение} & \textbf{Квадрат отклонения}\\\midrule
+
+9\% & \ensuremath{-}1 & 1\\
+
+10\% & 0 & 0\\
+
+11\% & 1 & 1\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+\end{example}
+
+\begin{example}[{{Шаг 3. Считаем дисперсию}}]
+
+\[
+\sigma^2=\frac{\sum_{i=1}^{n}(r_i-\bar r)^2}{n}
+\]
+
+\[
+\sigma^2=\frac{1+0+1}{3}=0{,}667
+\]
+
+\end{example}
+
+\begin{example}[{{Шаг 4. Извлекаем корень}}]
+
+\[
+\sigma=\sqrt{\sigma^2}
+\]
+
+\[
+\sigma=\sqrt{0{,}667}=0{,}816\text{ п.п.}
+\]
+
+Аналогично для акции Б:
+
+\[
+\sigma_B=
+\sqrt{\frac{(-20)^2+0^2+20^2}{3}}
+=16{,}33\text{ п.п.}
+\]
+
+Чем выше стандартное отклонение, тем сильнее разброс доходности.
+
+В семинарской формуле делим на \(n\). При оценке дисперсии генеральной совокупности по выборке часто используют \(n-1\).
+
+\end{example}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.2. Понятие чистого и спекулятивного риска}
+
+\begin{definition}[{{3.2. Понятие чистого и спекулятивного риска}}]
+
+\textbf{Чистый риск} — ситуация, в которой существует возможность потерять деньги либо сохранить первоначальное положение.
+
+Например, пожар на складе.
+
+\begin{itemize}
+\item Пожара нет — ничего не потеряли.
+\item Пожар произошел — понесли убытки.
+\end{itemize}
+
+\textbf{Спекулятивный риск} — ситуация, в которой можно получить как прибыль, так и убыток.
+
+Например, покупка акции.
+
+\begin{itemize}
+\item Цена выросла — заработали.
+\item Цена упала — потеряли.
+\item Цена не изменилась — результат нулевой без учета дополнительных выплат и расходов.
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.37\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{} & \textbf{Чистый риск} & \textbf{Спекулятивный риск}\\\midrule
+
+Возможность убытка & Есть & Есть\\
+
+Возможность прибыли от самого события & Нет & Есть\\
+
+Пример & Пожар, авария & Инвестиции в акции\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+\end{definition}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.3. Зависимость между риском и доходностью. Премия за риск}
+
+\begin{definition}[{{3.3. Зависимость между риском и доходностью. Премия за риск}}]
+
+Инвестор обычно хочет получить дополнительный доход за принятие дополнительного риска.
+
+Допустим, существуют два варианта.
+
+\begin{itemize}
+\item Государственные облигации — 10\% годовых.
+\item Корпоративные облигации — 15\% годовых.
+\end{itemize}
+
+Зачем покупать более рискованные корпоративные облигации?
+
+Ради дополнительных 5 процентных пунктов доходности.
+
+\end{definition}
+
+\begin{definition}[{{Формула премии за риск}}]
+
+\[
+RP=E(R)-r_f
+\]
+
+\begin{itemize}
+\item \(RP\) — премия за риск.
+\item \(E(R)\) — ожидаемая доходность рискованного актива.
+\item \(r_f\) — безрисковая ставка.
+\end{itemize}
+
+\[
+RP=15\%-10\%=5\text{ п.п.}
+\]
+
+\end{definition}
+
+\begin{definition}[{{Безрисковая ставка и ожидаемая доходность рынка}}]
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.31\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.69\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Показатель} & \textbf{Смысл}\\\midrule
+
+\(r_f\) & Доходность условно безрискового вложения\\
+
+\(E(R_m)\) & Ожидаемая доходность широкого рынка\\
+
+\(E(R_m)-r_f\) & Рыночная премия за риск\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+\textbf{Важно:} высокий риск означает, что инвесторы требуют большую ожидаемую доходность. Фактически они могут получить и убыток.
+
+\end{definition}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.4. Коэффициент Шарпа и принцип его расчета}
+
+\begin{definition}[{{3.4. Коэффициент Шарпа и принцип его расчета}}]
+
+Коэффициент Шарпа показывает, сколько дополнительной доходности сверх безрисковой ставки приходится на единицу общего риска.
+
+\[
+S=\frac{E(R_A)-r_f}{\sigma_A}
+\]
+
+\begin{itemize}
+\item \(S\) — коэффициент Шарпа.
+\item \(E(R_A)\) — ожидаемая доходность рассматриваемого актива или его историческая средняя доходность.
+\item \(r_f\) — безрисковая ставка.
+\item \(\sigma_A\) — стандартное отклонение доходности актива при постоянной безрисковой ставке.
+\end{itemize}
+
+\end{definition}
+
+\begin{example}[{{Пример}}]
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.46\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{} & \textbf{Акция А} & \textbf{Акция Б}\\\midrule
+
+Доходность & 20\% & 30\%\\
+
+Безрисковая ставка & 5\% & 5\%\\
+
+Волатильность & 10\% & 25\%\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+Для акции А:
+
+\[
+S_A=\frac{20-5}{10}=1{,}5
+\]
+
+Для акции Б:
+
+\[
+S_B=\frac{30-5}{25}=1
+\]
+
+Хотя акция Б имеет большую ожидаемую доходность, акция А эффективнее по соотношению дополнительной доходности и риска.
+
+\end{example}
+
+\begin{remark}[{{Как интерпретировать?}}]
+
+\begin{itemize}
+\item \(S<0\) — доходность ниже безрисковой ставки.
+\item \(S=0\) — доходность равна безрисковой ставке.
+\item \(S=1\) — дополнительная доходность численно равна стандартному отклонению.
+\item \(S=2\) — на единицу стандартного отклонения приходится две единицы дополнительной доходности.
+\end{itemize}
+
+\textbf{Чем выше положительный коэффициент Шарпа, тем лучше соотношение доходности и риска при сопоставимых условиях.}
+
+Шарп выше единицы не означает, что вложение безопасно.
+
+\end{remark}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.5. Эффект диверсификации. Диверсифицируемый и рыночный риск}
+
+\begin{definition}[{{3.5. Эффект диверсификации. Диверсифицируемый и рыночный риск}}]
+
+\textbf{Диверсификация} — распределение капитала между различными активами для снижения общего риска портфеля.
+
+Представьте, что вы вложили все деньги в одну авиакомпанию.
+
+Если конкретно эта компания обанкротится, вы можете потерять практически все вложения.
+
+Если распределить деньги между десятью компаниями из разных отраслей, последствия банкротства одной из них будут значительно меньше.
+
+\end{definition}
+
+\begin{definition}[{{Несистематический риск}}]
+
+Риск, связанный с конкретной компанией или отдельной отраслью.
+
+Например:
+
+\begin{itemize}
+\item увольнение директора;
+\item пожар на заводе;
+\item неудачный запуск продукта;
+\item банкротство компании.
+\end{itemize}
+
+Его можно значительно уменьшить диверсификацией.
+
+\end{definition}
+
+\begin{definition}[{{Систематический риск}}]
+
+Риск, который воздействует на рынок в целом.
+
+Например:
+
+\begin{itemize}
+\item мировой финансовый кризис;
+\item рост процентных ставок;
+\item экономический спад;
+\item масштабная инфляция.
+\end{itemize}
+
+Его нельзя полностью устранить простым увеличением количества акций в портфеле.
+
+\end{definition}
+
+\begin{definition}[{{Корреляция}}]
+
+Корреляция показывает, насколько согласованно меняются доходности двух активов.
+
+\[
+-1\leq\rho\leq1
+\]
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.68\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Корреляция} & \textbf{Смысл}\\\midrule
+
+\(+1\) & Идеальная прямая линейная зависимость\\
+
+\(0\) & Нет линейной зависимости\\
+
+\(-1\) & Идеальная обратная линейная зависимость\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+Если две акции за год выросли на 20\%, это еще не означает, что их корреляция равна единице. Важно, как их доходности изменялись внутри рассматриваемого периода.
+
+\end{definition}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.6. Способы диверсификации портфеля}
+
+\begin{definition}[{{3.6. Способы диверсификации портфеля}}]
+
+Диверсифицировать портфель можно по нескольким направлениям.
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.38\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.62\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Способ} & \textbf{Пример}\\\midrule
+
+По компаниям & Купить акции десяти компаний\\
+
+По отраслям & Банки, нефтяные компании, IT\\
+
+По странам & Активы разных экономик\\
+
+По валютам & Рубли, доллары, юани\\
+
+По классам активов & Акции, облигации, золото\\
+
+По срокам погашения & Облигации на 1, 3 и 5 лет\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+Главное — учитывать взаимосвязь активов.
+
+Покупка десяти нефтяных компаний не обеспечивает такую же диверсификацию, как распределение между разными отраслями.
+
+\end{definition}
+
+\begin{definition}[{{Формула доходности портфеля}}]
+
+\[
+E(R_p)=w_AE(R_A)+w_BE(R_B)
+\]
+
+\begin{itemize}
+\item \(w_A,w_B\) — доли активов.
+\item \(E(R_A),E(R_B)\) — ожидаемые доходности активов.
+\end{itemize}
+
+Если половина портфеля приносит 10\%, а вторая половина 20\%:
+
+\[
+E(R_p)=0{,}5\times10\%+0{,}5\times20\%=15\%
+\]
+
+\end{definition}
+
+\begin{definition}[{{Формула риска портфеля}}]
+
+\[
+\sigma_p=
+\sqrt{
+w_A^2\sigma_A^2+
+w_B^2\sigma_B^2+
+2w_Aw_B\sigma_A\sigma_B\rho_{AB}
+}
+\]
+
+\begin{itemize}
+\item \(\sigma_p\) — риск портфеля.
+\item \(\sigma_A,\sigma_B\) — волатильности активов.
+\item \(\rho_{AB}\) — корреляция доходностей.
+\end{itemize}
+
+Чем ниже корреляция при прочих равных, тем сильнее эффект диверсификации.
+
+\end{definition}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.7. Бета как мера систематического риска}
+
+\begin{definition}[{{3.7. Бета как мера систематического риска}}]
+
+\textbf{Бета} показывает чувствительность доходности актива к изменению доходности рынка.
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.75\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Бета} & \textbf{Интерпретация}\\\midrule
+
+\(\beta=1\) & Чувствительность на уровне рынка\\
+
+\(\beta>1\) & Повышенная чувствительность\\
+
+\(0<\beta<1\) & Пониженная чувствительность\\
+
+\(\beta=0\) & Нет линейной чувствительности к рынку\\
+
+\(\beta<0\) & Обратная чувствительность\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+Например, если бета акции равна 1,5, то изменение рыночной доходности на 10 процентных пунктов связано в модели с изменением доходности акции приблизительно на 15 пунктов.
+
+Это статистическая зависимость, она не обязана выполняться каждый день.
+
+\end{definition}
+
+\begin{definition}[{{Первая формула}}]
+
+\[
+\beta_A=
+\frac{Cov(R_A,R_M)}{Var(R_M)}
+\]
+
+\begin{itemize}
+\item \(Cov\) — ковариация доходности акции и рынка.
+\item \(Var(R_M)\) — дисперсия рыночной доходности.
+\end{itemize}
+
+\end{definition}
+
+\begin{definition}[{{Вторая формула}}]
+
+\[
+\beta_A=\rho_{AM}\frac{\sigma_A}{\sigma_M}
+\]
+
+\begin{itemize}
+\item \(\rho_{AM}\) — корреляция акции с рынком.
+\item \(\sigma_A\) — стандартное отклонение акции.
+\item \(\sigma_M\) — стандартное отклонение рынка.
+\end{itemize}
+
+\end{definition}
+
+\begin{example}[{{Пример}}]
+
+\[
+\sigma_A=20\%,\quad \sigma_M=15\%,\quad \rho=0{,}6
+\]
+
+\[
+\beta_A=0{,}6\times\frac{20}{15}=0{,}8
+\]
+
+Акция менее чувствительна к движениям рынка, хотя ее собственная волатильность выше рыночной.
+
+\textbf{Главное различие:} стандартное отклонение измеряет общий разброс доходности, а бета — чувствительность к рыночному риску.
+
+\end{example}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.8. Суть модели CAPM}
+
+\begin{definition}[{{3.8. Суть модели CAPM}}]
+
+\textbf{CAPM} — модель, позволяющая определить требуемую ожидаемую доходность актива с учетом его систематического риска.
+
+По сути, мы отвечаем на вопрос, какую доходность должен ожидать инвестор за принятие определенного рыночного риска.
+
+\end{definition}
+
+\begin{definition}[{{Формула}}]
+
+\[
+E(R_A)=r_f+\beta_A(E(R_M)-r_f)
+\]
+
+\begin{itemize}
+\item \(E(R_A)\) — ожидаемая доходность актива по CAPM.
+\item \(r_f\) — безрисковая ставка.
+\item \(\beta_A\) — бета актива.
+\item \(E(R_M)\) — ожидаемая доходность рынка.
+\end{itemize}
+
+\end{definition}
+
+\begin{example}[{{Продолжим предыдущий пример}}]
+
+\begin{itemize}
+\item Бета — 0,8.
+\item Безрисковая ставка — 5\%.
+\item Доходность рынка — 11\%.
+\end{itemize}
+
+Сначала считаем рыночную премию:
+
+\[
+11\%-5\%=6\%
+\]
+
+Учитываем бету:
+
+\[
+0{,}8\times6\%=4{,}8\%
+\]
+
+Добавляем безрисковую ставку:
+
+\[
+E(R_A)=5\%+4{,}8\%=9{,}8\%
+\]
+
+Теперь можно посчитать ожидаемый коэффициент Шарпа, если используем оценку CAPM:
+
+\[
+S_A=\frac{9{,}8-5}{20}=0{,}24
+\]
+
+\end{example}
+
+\begin{remark}[{{Что такое альфа?}}]
+
+Альфа показывает, насколько результат актива превышает или недотягивает до результата, объясняемого моделью CAPM.
+
+\[
+\alpha_A=
+R_A-[r_f+\beta_A(R_M-r_f)]
+\]
+
+Если фактическая доходность акции составила 15\%, а соответствующий ориентир CAPM — 9,8\%:
+
+\[
+\alpha_A=15\%-9{,}8\%=5{,}2\text{ п.п.}
+\]
+
+Положительная альфа означает превышение модельного ориентира за рассматриваемый период.
+
+\end{remark}
+
+\Needspace{8\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{3.9. Линия рынка ценных бумаг. Факторы сдвига и наклона}
+
+\begin{definition}[{{3.9. Линия рынка ценных бумаг. Факторы сдвига и наклона}}]
+
+\textbf{SML (Security Market Line)} — графическое представление модели CAPM.
+
+По горизонтали располагается бета, по вертикали — требуемая доходность.
+
+Допустим:
+
+\[
+r_f=5\%,\qquad E(R_M)=11\%
+\]
+
+\par\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.65\linewidth-2\tabcolsep\relax}}\toprule
+
+\textbf{Бета} & \textbf{Требуемая доходность}\\\midrule
+
+0 & 5\%\\
+
+0,5 & 8\%\\
+
+1 & 11\%\\
+
+1,5 & 14\%\\
+
+2 & 17\%\\
+
+\bottomrule\end{tabular}\end{minipage}\par
+
+Чем выше систематический риск, тем выше требуемая доходность при положительной рыночной премии.
+
+\end{definition}
+
+\begin{remark}[{{Что влияет на сдвиг линии?}}]
+
+Безрисковая ставка.
+
+Если она увеличивается при неизменной рыночной премии, линия параллельно сдвигается вверх.
+
+\end{remark}
+
+\begin{remark}[{{Что влияет на наклон линии?}}]
+
+Рыночная премия за риск.
+
+\[
+E(R_M)-r_f
+\]
+
+Если инвесторы требуют больше дополнительной доходности за риск, линия становится круче.
+
+\end{remark}
+
+\begin{remark}[{{Что означает положение акции относительно линии?}}]
+
+\begin{itemize}
+\item Выше SML — ожидаемая доходность выше требуемой, актив потенциально недооценен.
+\item На SML — ожидаемая доходность соответствует модели.
+\item Ниже SML — ожидаемая доходность ниже требуемой, актив потенциально переоценен.
+\end{itemize}
+
+\end{remark}
