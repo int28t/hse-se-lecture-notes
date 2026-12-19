@@ -29,7 +29,7 @@
 
 | Предмет | Готовые PDF | Все материалы |
 | :--- | :--- | :--- |
-| **Алгоритмы и структуры данных** | [Семинары · БПИ252 · PDF](26-27_2course/algo/seminars/algorithms-seminars_26-27.pdf) | [Семинары](26-27_2course/algo/seminars) |
+| **Алгоритмы и структуры данных** | [Семинары · БПИ252 · PDF](26-27_2course/algo/seminars/algorithms-seminars_26-27.pdf) · [Экзамен · PDF](26-27_2course/algo/exam/algorithms-exam_26-27.pdf) | [Семинары](26-27_2course/algo/seminars) · [Экзамен](26-27_2course/algo/exam) |
 | **Теория вероятностей и математическая статистика** | [Лекции · PDF](26-27_2course/prob-theory/lecture%20notes/probability-theory-lectures_26-27.pdf) · [Семинары · БПИ258 · PDF](26-27_2course/prob-theory/seminars/probability-theory-seminars_26-27.pdf) | [Лекции](26-27_2course/prob-theory/lecture%20notes) · [Семинары](26-27_2course/prob-theory/seminars) · [Условия семинаров](26-27_2course/prob-theory/seminars/conditions) |
 
 # Наша команда
