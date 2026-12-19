@@ -1,0 +1,24 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{header}
+\everymath{\textstyle}
+\tcbset{myboxstyle/.append style={breakable=false}}
+\tcbset{before upper={\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \fancyfoot[L]{\hyperlink{contents}{\fcolorbox{remark_frame}{remark_back}{\strut\footnotesize Вернуться к содержанию}}}
+  \fancyfoot[C]{\thepage}
+}
+\title{Теория вероятностей\\Домашнее задание 5-7}
+\author{Бакшинский Павел Петрович БПИ252}
+\begin{document}
+\date{10 ноября 2026}
+\maketitle
+\thispagestyle{empty}
+\hypertarget{contents}{}
+\tableofcontents
+\clearpage
+\pagestyle{plain}
+\input{solutions.tex}
+\end{document}

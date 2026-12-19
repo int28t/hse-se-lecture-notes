@@ -1,0 +1,255 @@
+\section{Нормировка дискретного распределения}
+\begin{solution}
+\textbf{а)} По нормировке
+\[
+\begin{aligned}
+1&=C\sum_{k=1}^\infty\frac1{k(k+1)(k+2)}\\
+&=\frac C2\lim_{m\to\infty}\sum_{k=1}^m
+\left(\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\right)=\frac C4.
+\end{aligned}
+\]
+Значит, $\boxed{C=4}$.
+\[
+\text{б) }\Pr\{\xi\geq3\}=1-\Pr\{\xi=1\}-\Pr\{\xi=2\}
+=1-\frac46-\frac4{24}=\boxed{\frac16}.
+\]
+\end{solution}
+
+\section{Функция распределения на отрезке}
+\begin{solution}
+Вероятность здесь равна длине множества исходов.
+
+\textbf{а)} При $0\leq x\leq1$ имеем $F_\xi(x)=\Pr\{\omega\leq x\}=x$.
+
+\textbf{б)} Для $0\leq x\leq1$ решаем неравенство на обеих половинах отрезка:
+\[
+2\omega\leq x\ \Longrightarrow\ \omega\leq x/2,
+\qquad
+2(1-\omega)\leq x\ \Longrightarrow\ \omega\geq1-x/2.
+\]
+Поэтому
+\[
+F_\xi(x)=\Pr\{\omega\in[0,x/2]\cup[1-x/2,1]\}=\frac x2+\frac x2=x.
+\]
+В обоих пунктах получаем
+\[
+\boxed{F_\xi(x)=\begin{cases}0,&x<0,\\x,&0\leq x\leq1,\\1,&x>1.\end{cases}}
+\]
+\end{solution}
+
+\clearpage
+\section{Длина третьей стороны треугольника}
+\begin{solution}
+Меньший угол между векторами $\Phi$ равномерен на $[0,\pi]$: углам от $0$ до $t$ соответствуют две дуги общей длины $2t$, поэтому $\Pr\{\Phi\leq t\}=2t/(2\pi)$.
+По теореме косинусов
+\[
+\xi=\sqrt{2-2\cos\Phi}=2\sin\frac\Phi2.
+\]
+При $0\leq x\leq2$
+\[
+F_\xi(x)=\Pr\left\{\Phi\leq2\arcsin\frac x2\right\}
+=\frac2\pi\arcsin\frac x2.
+\]
+\[
+\boxed{F_\xi(x)=\begin{cases}0,&x<0,\\\dfrac2\pi\arcsin\dfrac x2,&0\leq x\leq2,\\1,&x>2.\end{cases}}
+\]
+\end{solution}
+
+\section{Преобразования равномерной величины}
+\begin{solution}
+\textbf{а)} При $1\leq x\leq3$
+\[
+F_{\eta_1}(x)=\Pr\{2\xi+1\leq x\}
+=\Pr\{\xi\leq(x-1)/2\}=\frac{x-1}2.
+\]
+\[
+F_{\eta_1}(x)=\begin{cases}0,&x<1,\\(x-1)/2,&1\leq x\leq3,\\1,&x>3,\end{cases}
+\quad
+\boxed{p_{\eta_1}(x)=\begin{cases}1/2,&1<x<3,\\0,&\text{иначе}.\end{cases}}
+\]
+\textbf{б)} При $x\geq0$
+\[
+F_{\eta_2}(x)=\Pr\{-\ln(1-\xi)\leq x\}
+=\Pr\{\xi\leq1-e^{-x}\}=1-e^{-x}.
+\]
+\[
+F_{\eta_2}(x)=\begin{cases}0,&x<0,\\1-e^{-x},&x\geq0,\end{cases}
+\quad
+\boxed{p_{\eta_2}(x)=\begin{cases}e^{-x},&x>0,\\0,&\text{иначе}.\end{cases}}
+\]
+Плотности получены дифференцированием. На событии $\xi=1$ нулевой вероятности значение $\eta_2$ можно задать произвольно.
+\end{solution}
+
+\clearpage
+\section{Разложение смешанного распределения}
+\begin{solution}
+Скачки в точках $1,3,5$ равны
+\[
+\frac38-\frac18=\frac14,\qquad
+\frac34-\frac58=\frac18,\qquad
+1-\frac78=\frac18.
+\]
+Их сумма $\alpha=1/2$. Делим скачки на $\alpha$ и накапливаем вероятности:
+\[
+F_{\text{д}}(x)=\begin{cases}0,&x<1,\\1/2,&1\leq x<3,\\3/4,&3\leq x<5,\\1,&x\geq5.\end{cases}
+\]
+После вычитания скачков остаётся рост с наклоном $1/8$ на $(0,4)$. Нормируем остаток:
+\[
+F_{\text{а.н.}}(x)=2\left(F(x)-\tfrac12F_{\text{д}}(x)\right)
+=\begin{cases}0,&x<0,\\x/4,&0\leq x<4,\\1,&x\geq4.\end{cases}
+\]
+\[
+\boxed{F=\tfrac12F_{\text{д}}+\tfrac12F_{\text{а.н.}}.}
+\]
+\end{solution}
+
+\section{Плотность монотонного преобразования}
+\begin{solution}
+Положим $h=g^{-1}$. Если $g$ возрастает, то
+\[
+F_\eta(y)=\Pr\{\xi\leq h(y)\}=F_\xi(h(y)),\qquad
+f_\eta(y)=f_\xi(h(y))h'(y).
+\]
+Если $g$ убывает, то, поскольку $\Pr\{\xi=h(y)\}=0$,
+\[
+F_\eta(y)=\Pr\{\xi\geq h(y)\}=1-F_\xi(h(y)),\qquad
+f_\eta(y)=-f_\xi(h(y))h'(y).
+\]
+В обоих случаях $f_\eta(y)=f_\xi(h(y))|h'(y)|$. Из $g(h(y))=y$ получаем $g'(h(y))h'(y)=1$, откуда
+\[
+\boxed{f_\eta(y)=f_\xi(g^{-1}(y))|(g^{-1})'(y)|
+=\frac{f_\xi(g^{-1}(y))}{|g'(g^{-1}(y))|}.}
+\]
+Равенство выполняется почти всюду в области значений $\eta$; вне неё плотность равна нулю.
+\end{solution}
+
+\clearpage
+\section{Распределение Коши из случайного направления}
+\begin{solution}
+Противоположные радиусы задают одну прямую, поэтому её угол $\Theta$ с вертикалью равномерен на $(-\pi/2,\pi/2)$. Из уравнения прямой
+\[
+(x,y)=(0,a)+t(\sin\Theta,-\cos\Theta)
+\]
+при $y=0$ получаем $t=a/\cos\Theta$ и $\xi=a\tan\Theta$.
+Горизонтальное направление имеет вероятность ноль.
+
+При $a\ne0$ положим $b=|a|$. По симметрии $a\tan\Theta$ и $b\tan\Theta$ распределены одинаково, поэтому
+\[
+F_\xi(x)=\Pr\{\Theta\leq\arctan(x/b)\}
+=\frac{\arctan(x/b)+\pi/2}{\pi}.
+\]
+\[
+\boxed{F_\xi(x)=\frac12+\frac1\pi\arctan\frac{x}{|a|},\qquad
+p_\xi(x)=F_\xi'(x)=\frac{|a|}{\pi(a^2+x^2)}.}
+\]
+При $a=0$ имеем $\xi=0$ почти наверное: $F_\xi(x)=\mathbf1_{\{x\geq0\}}$, плотности нет.
+\end{solution}
+
+\section{Преобразование величины Коши}
+\begin{solution}
+\[
+F_\xi(t)=\int_{-\infty}^t\frac{\diff u}{\pi(1+u^2)}
+=\frac12+\frac1\pi\arctan t.
+\]
+При $0\leq x<1$
+\[
+\frac{\xi^2}{1+\xi^2}\leq x
+\ \Longleftrightarrow\ |\xi|\leq\sqrt{\frac{x}{1-x}}.
+\]
+Обозначив $s=\sqrt{x/(1-x)}$, получаем $F_\eta(x)=F_\xi(s)-F_\xi(-s)$, то есть
+\[
+F_\eta(x)=\begin{cases}0,&x<0,\\\dfrac2\pi\arctan\sqrt{\dfrac{x}{1-x}},&0\leq x<1,\\1,&x\geq1.\end{cases}
+\]
+На $(0,1)$ дифференцируем:
+\[
+F_\eta'(x)=\frac2\pi\cdot\frac1{1+x/(1-x)}
+\cdot\frac1{2\sqrt{x/(1-x)}(1-x)^2}.
+\]
+\[
+\boxed{p_\eta(x)=\begin{cases}\dfrac1{\pi\sqrt{x(1-x)}},&0<x<1,\\0,&\text{иначе}.\end{cases}}
+\]
+\end{solution}
+
+\clearpage
+\section{Моменты распределения Пуассона}
+\begin{solution}
+Сокращаем $k$ с факториалом и заменяем индекс $j=k-1$:
+\[
+\EE\xi=e^{-\lambda}\sum_{k=1}^\infty\frac{k\lambda^k}{k!}
+=\lambda e^{-\lambda}\sum_{j=0}^\infty\frac{\lambda^j}{j!}=\lambda.
+\]
+Аналогично для второго момента:
+\[
+\begin{aligned}
+\EE\xi^2
+&=e^{-\lambda}\sum_{k=1}^\infty\frac{k^2\lambda^k}{k!}
+=\lambda e^{-\lambda}\sum_{j=0}^\infty\frac{(j+1)\lambda^j}{j!}\\
+&=\lambda\left(e^{-\lambda}\sum_{j=0}^\infty\frac{j\lambda^j}{j!}
++e^{-\lambda}\sum_{j=0}^\infty\frac{\lambda^j}{j!}\right)
+=\lambda(\lambda+1).
+\end{aligned}
+\]
+\[
+\boxed{\EE\xi=\lambda,\qquad \DD\xi=\lambda^2+\lambda-\lambda^2=\lambda.}
+\]
+\end{solution}
+
+\section{Моменты экспоненциального распределения}
+\begin{solution}
+Интегрируем по частям: $u=x$, $u'=1$, $v'=\lambda e^{-\lambda x}$, $v=-e^{-\lambda x}$.
+\[
+\EE\xi=\int_0^\infty x\lambda e^{-\lambda x}\diff x
+=\left[-xe^{-\lambda x}\right]_0^\infty+\int_0^\infty e^{-\lambda x}\diff x
+=\frac1\lambda.
+\]
+Для второго момента берём $u=x^2$, $u'=2x$, а $v',v$ те же:
+\[
+\EE\xi^2=\left[-x^2e^{-\lambda x}\right]_0^\infty
++2\int_0^\infty xe^{-\lambda x}\diff x.
+\]
+Ещё раз по частям: $u=x$, $u'=1$, $v'=e^{-\lambda x}$, $v=-e^{-\lambda x}/\lambda$.
+\[
+\int_0^\infty xe^{-\lambda x}\diff x
+=\left[-\frac{x e^{-\lambda x}}\lambda\right]_0^\infty
++\frac1\lambda\int_0^\infty e^{-\lambda x}\diff x=\frac1{\lambda^2}.
+\]
+Граничные члены равны нулю, так как $x^m e^{-\lambda x}\to0$ при $x\to\infty$.
+\[
+\boxed{\EE\xi=\frac1\lambda,\qquad
+\DD\xi=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}.}
+\]
+\end{solution}
+
+\clearpage
+\section{Существование моментов распределения Коши}
+\begin{solution}
+Для стандартного распределения Коши
+\[
+\int_0^R\frac{x}{\pi(1+x^2)}\diff x
+=\frac1{2\pi}\ln(1+R^2)\xrightarrow[R\to\infty]{}+\infty.
+\]
+Интеграл по $(-\infty,0]$ равен $-\infty$. Значит, $\EE\xi$ не существует: складывать $+\infty$ и $-\infty$ нельзя. Симметричный интеграл равен нулю, но это лишь главное значение.
+\[
+\EE\xi^2=\lim_{R\to\infty}\frac2\pi\int_0^R
+\left(1-\frac1{1+x^2}\right)\diff x
+=\lim_{R\to\infty}\frac2\pi(R-\arctan R)=+\infty.
+\]
+\[
+\boxed{\EE\xi\text{ не существует},\qquad \DD\xi\text{ не определена}.}
+\]
+Для Коши со сдвигом и положительным масштабом вывод тот же.
+\end{solution}
+
+\section{Случайная раскладка писем}
+\begin{solution}
+Пусть $I_i=1$, если $i$-е письмо попало в свой конверт, и $I_i=0$ иначе. Тогда число правильно доставленных писем $X=\sum_{i=1}^n I_i$.
+Каждое письмо равновероятно попадает в любой из $n$ конвертов, поэтому
+\[
+\Pr\{I_i=1\}=\frac1n,\qquad \EE I_i=\frac1n.
+\]
+По линейности ожидания
+\[
+\boxed{\EE X=\sum_{i=1}^n\EE I_i=n\cdot\frac1n=1.}
+\]
+Независимость $I_i$ для этого не нужна.
+\end{solution}

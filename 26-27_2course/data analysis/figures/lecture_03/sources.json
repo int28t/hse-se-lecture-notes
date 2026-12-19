@@ -1,0 +1,50 @@
+[
+  {
+    "file": "group_percent.png",
+    "source": "Лекция3_Исследование взаимосвязей.pdf",
+    "slide": 9,
+    "crop_preview_width": 1200,
+    "crop": [
+      282,
+      198,
+      920,
+      663
+    ]
+  },
+  {
+    "file": "qq_build.png",
+    "source": "Лекция3_Исследование взаимосвязей.pdf",
+    "slide": 38,
+    "crop_preview_width": 1200,
+    "crop": [
+      27,
+      382,
+      1155,
+      659
+    ]
+  },
+  {
+    "file": "correlation_shapes.png",
+    "source": "Лекция3_Исследование взаимосвязей.pdf",
+    "slide": 47,
+    "crop_preview_width": 1200,
+    "crop": [
+      172,
+      210,
+      1030,
+      636
+    ]
+  },
+  {
+    "file": "pair_matrix.png",
+    "source": "Лекция3_Исследование взаимосвязей.pdf",
+    "slide": 43,
+    "crop_preview_width": 1200,
+    "crop": [
+      428,
+      29,
+      1077,
+      649
+    ]
+  }
+]

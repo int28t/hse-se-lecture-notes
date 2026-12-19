@@ -1,0 +1,101 @@
+% Семинар 8, 20.11.2026.
+% Только решения из рукописи «Тервер(Семинар)_202611221854_20824.pdf», стр. 4--5.
+% Условия вынесены в conditions/sem_08.pdf.
+\section{Совместные распределения}
+
+\noindent Условия:
+\href{run:conditions/sem_08.pdf}{семинар 8 (PDF)}.
+
+\begingroup
+\everymath{\textstyle}
+\tcbset{myboxstyle/.append style={breakable=false}}
+\subsection{Задача 1(a)}
+
+\begin{solution}
+Суммируя вероятности по строкам и столбцам, получаем:
+\[
+ \Pr\{\xi_1=-1\}=\frac12,\qquad
+ \Pr\{\xi_1=1\}=\frac12;
+\]
+\[
+ \Pr\{\xi_2=-1\}=\frac13,\qquad
+ \Pr\{\xi_2=0\}=\frac14,\qquad
+ \Pr\{\xi_2=1\}=\frac5{12}.
+\]
+При этом
+\[
+ \Pr\{\xi_1=-1,\xi_2=-1\}=\frac18
+ \ne\Pr\{\xi_1=-1\}\Pr\{\xi_2=-1\}
+ =\frac12\cdot\frac13=\frac16.
+\]
+Следовательно, $\xi_1$ и $\xi_2$ зависимы.
+\end{solution}
+
+\subsection{Задача 3}
+
+\begin{solution}
+При $x<1$ имеем $F_\eta(x)=0$. Для $x\geq1$:
+\[
+ \begin{aligned}
+ F_\eta(x)&=\Pr\{\eta\leq x\}
+ =\Pr\{\xi_1^2+\xi_2^2\leq x^2\}\\
+ &=\iint\limits_{1\leq u^2+v^2\leq x^2}
+ \frac2{\pi(u^2+v^2)^3}\,\diff u\,\diff v.
+ \end{aligned}
+\]
+Переходим к полярным координатам:
+\[
+ u=r\cos\varphi,\qquad v=r\sin\varphi,\qquad |J|=r,
+\]
+\[
+ 1\leq r\leq x,\qquad 0\leq\varphi<2\pi.
+\]
+Тогда
+\[
+ F_\eta(x)=\int_0^{2\pi}\int_1^x
+ \frac2{\pi r^6}\,r\,\diff r\,\diff\varphi
+ =\int_1^x\frac4{r^5}\,\diff r.
+\]
+Следовательно,
+\[
+ \boxed{p_\eta(x)=\begin{cases}
+ 4/x^5,&x\geq1,\\
+ 0,&x<1.
+ \end{cases}}
+\]
+\end{solution}
+
+\clearpage
+\subsection{Задача 4}
+
+\begin{solution}
+По формуле свёртки
+\[
+ \begin{aligned}
+ p_{\xi+\eta}(z)
+ &=\int_{-\infty}^{+\infty}p_\xi(x)p_\eta(z-x)\,\diff x\\
+ &=\int_{-\infty}^{+\infty}
+ \frac{e^{-x^2/2}}{\sqrt{2\pi}}
+ \frac{e^{-(z-x)^2/2}}{\sqrt{2\pi}}\,\diff x\\
+ &=\frac1{2\pi}\int_{-\infty}^{+\infty}
+ \exp\left(-\frac{2x^2+z^2-2xz}{2}\right)\diff x.
+ \end{aligned}
+\]
+Выделяем полный квадрат:
+\[
+ x^2-zx+\frac{z^2}{2}
+ =\left(x-\frac z2\right)^2+\frac{z^2}{4}.
+\]
+Поэтому
+\[
+ \begin{aligned}
+ p_{\xi+\eta}(z)
+ &=\frac{e^{-z^2/4}}{2\pi}\int_{-\infty}^{+\infty}
+ e^{-(x-z/2)^2}\,\diff x\\
+ &=\frac{e^{-z^2/4}}{2\pi}\sqrt\pi
+ =\boxed{\frac1{\sqrt{4\pi}}e^{-z^2/4}},\qquad z\in\R.
+ \end{aligned}
+\]
+Таким образом, $\boxed{\xi+\eta\sim N(0;2).}$
+\end{solution}
+\endgroup

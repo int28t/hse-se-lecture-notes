@@ -1,0 +1,50 @@
+[
+  {
+    "file": "exchange_scheme.png",
+    "source": "Семинар 1 2026.pptx",
+    "slide": 11,
+    "crop_in_1000px_preview": [
+      135,
+      50,
+      875,
+      557
+    ],
+    "method": "PPTX to PDF via bundled LibreOffice; PDF region rasterized with Poppler; no content redrawn"
+  },
+  {
+    "file": "order_book.png",
+    "source": "Семинар 1 2026.pptx",
+    "slide": 16,
+    "crop_in_1000px_preview": [
+      150,
+      68,
+      872,
+      399
+    ],
+    "method": "PPTX to PDF via bundled LibreOffice; PDF region rasterized with Poppler; no content redrawn"
+  },
+  {
+    "file": "indices_comparison.png",
+    "source": "Семинар 1 2026.pptx",
+    "slide": 37,
+    "crop_in_1000px_preview": [
+      220,
+      112,
+      810,
+      492
+    ],
+    "method": "PPTX to PDF via bundled LibreOffice; PDF region rasterized with Poppler; no content redrawn"
+  },
+  {
+    "file": "risk_return.png",
+    "source": "Семинар 1 2026.pptx",
+    "slide": 40,
+    "crop_in_1000px_preview": [
+      195,
+      135,
+      792,
+      478
+    ],
+    "method": "PPTX to PDF via bundled LibreOffice; PDF region rasterized with Poppler; no content redrawn"
+  }
+]
