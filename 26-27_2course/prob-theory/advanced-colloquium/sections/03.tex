@@ -1,0 +1,411 @@
+
+\question{Внешняя мера Лебега}
+
+% lecture_16_outer_measure.tex, 7-14
+Пусть $S$ --- полуалгебра подмножеств $\Omega$, то есть полукольцо,
+содержащее $\Omega$, а $m$ --- конечная $\sigma$-аддитивная мера на $S$.
+Обозначим через $\gamma$ её продолжение на $R(S)$:
+\[
+    \gamma\left(\bigsqcup_{i=1}^{n}A_i\right)
+    =\sum_{i=1}^{n}m(A_i),\qquad A_i\in S.
+\]
+Поскольку $\Omega\in S$, кольцо $R(S)$ является алгеброй.
+
+% lecture_16_outer_measure.tex, 22-62
+\begin{definition}[\topicmark{Определение}Определение]
+    Для любого $A\subseteq\Omega$ положим
+    \[
+        \mu^*(A)=\inf\left\{
+            \sum_{i=1}^{\infty}m(A_i):\
+            A\subseteq\bigcup_{i=1}^{\infty}A_i,\quad A_i\in S
+        \right\}.
+    \]
+    Функция $\mu^*\colon2^\Omega\to[0;+\infty)$ называется
+    \textbf{внешней мерой Лебега}, порождённой $m$.
+    Инфимум берётся по всем счётным покрытиям $A$ элементами $S$.
+\end{definition}
+
+\begin{remark}[\topicmark{Конечность внешней меры}Конечность внешней меры]
+    Любое $A\subseteq\Omega$ покрывается множеством $\Omega\in S$, поэтому
+    \[
+        0\leq\mu^*(A)\leq m(\Omega)<\infty.
+    \]
+    Конечное покрытие можно дополнить пустыми множествами.
+    В частности, $\mu^*(\varnothing)=0$.
+\end{remark}
+
+\begin{theorem}[\topicmark{Совпадение с мерой на алгебре}Совпадение с мерой на алгебре]
+    Для любого $A\in R(S)$ справедливо равенство $\mu^*(A)=\gamma(A)$.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Пусть $A=\bigsqcup_{i=1}^{n}A_i$, $A_i\in S$.
+    Это покрытие $A$, поэтому
+    \[
+        \mu^*(A)\leq\sum_{i=1}^{n}m(A_i)=\gamma(A).
+    \]
+    С другой стороны, для любого покрытия $A\subseteq\bigcup_{j=1}^{\infty}B_j$,
+    $B_j\in S$, по $\sigma$-субаддитивности $\gamma$
+    \[
+        \gamma(A)\leq\sum_{j=1}^{\infty}\gamma(B_j)
+        =\sum_{j=1}^{\infty}m(B_j).
+    \]
+    Переходя к инфимуму по покрытиям, получаем $\gamma(A)\leq\mu^*(A)$.
+\end{Proof}
+
+\question{Свойства внешней меры}
+
+% lecture_16_outer_measure.tex, 66-139
+\begin{example}[\topicmark{Контрпример}Внешняя мера не обязана быть аддитивной]
+    Пусть
+    \[
+        \Omega=\{1,2,3\},\qquad
+        S=\{\varnothing,\{1,2\},\{3\},\Omega\},
+    \]
+    а мера на $S$ задана значениями
+    \[
+        m(\varnothing)=0,\quad m(\{1,2\})=2,\quad
+        m(\{3\})=0,\quad m(\Omega)=2.
+    \]
+    Тогда $\mu^*(\{1\})=\mu^*(\{2\})=2$ и $\mu^*(\{1,2\})=2$.
+    Следовательно,
+    \[
+        \mu^*(\{1\}\sqcup\{2\})=2
+        \ne\mu^*(\{1\})+\mu^*(\{2\})=4.
+    \]
+\end{example}
+
+\begin{theorem}[\topicmark{Счётная субаддитивность}Счётная субаддитивность]
+    Для любых $A,A_1,A_2,\ldots\subseteq\Omega$
+    \[
+        A\subseteq\bigcup_{i=1}^{\infty}A_i
+        \quad\Longrightarrow\quad
+        \mu^*(A)\leq\sum_{i=1}^{\infty}\mu^*(A_i).
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Если сумма справа бесконечна, утверждение очевидно.
+    Пусть она конечна. Зафиксируем $\eps>0$. По определению инфимума
+    для каждого $i$ выберем покрытие
+    \[
+        A_i\subseteq\bigcup_{j=1}^{\infty}B_{ij},\qquad B_{ij}\in S,
+        \qquad
+        \sum_{j=1}^{\infty}m(B_{ij})<\mu^*(A_i)+\frac{\eps}{2^i}.
+    \]
+    Счётное семейство всех $B_{ij}$ покрывает $A$. Поэтому
+    \[
+        \begin{aligned}
+            \mu^*(A)
+            &\leq\sum_{i=1}^{\infty}\sum_{j=1}^{\infty}m(B_{ij})\\
+            &\leq\sum_{i=1}^{\infty}\mu^*(A_i)
+                 +\sum_{i=1}^{\infty}\frac{\eps}{2^i}
+             =\sum_{i=1}^{\infty}\mu^*(A_i)+\eps.
+        \end{aligned}
+    \]
+    Устремляя $\eps$ к нулю, получаем требуемое неравенство.
+\end{Proof}
+
+\begin{theorem}[\topicmark{Оценка через симметрическую разность}Оценка через симметрическую разность]
+    Для любых $A,B\subseteq\Omega$
+    \[
+        |\mu^*(A)-\mu^*(B)|\leq\mu^*(A\mathbin{\triangle}B).
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Из включений
+    \[
+        A\subseteq B\cup(A\mathbin{\triangle}B),\qquad
+        B\subseteq A\cup(A\mathbin{\triangle}B)
+    \]
+    и субаддитивности следует
+    \[
+        \begin{aligned}
+            \mu^*(A)&\leq\mu^*(B)+\mu^*(A\mathbin{\triangle}B),\\
+            \mu^*(B)&\leq\mu^*(A)+\mu^*(A\mathbin{\triangle}B).
+        \end{aligned}
+    \]
+    Все величины конечны, поэтому эти два неравенства дают требуемую оценку.
+\end{Proof}
+
+\question{Измеримые по Лебегу множества}
+
+% lecture_16_outer_measure.tex, 142-219
+\begin{definition}[\topicmark{Определение}Определение]
+    Множество $A\subseteq\Omega$ называется \textbf{измеримым по Лебегу}
+    относительно построенной внешней меры, если
+    \[
+        \forall\eps>0\quad\exists A_\eps\in R(S):\quad
+        \mu^*(A\mathbin{\triangle}A_\eps)<\eps.
+    \]
+    Обозначим систему всех таких множеств через $M$.
+\end{definition}
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    $R(S)\subseteq M$.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Для $A\in R(S)$ и любого $\eps>0$ выберем $A_\eps=A$.
+    Тогда $\mu^*(A\mathbin{\triangle}A_\eps)=\mu^*(\varnothing)=0<\eps$.
+\end{Proof}
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Система $M$ измеримых по Лебегу множеств является алгеброй.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Пересечение}Замкнутость относительно пересечения]
+    Пусть $A,B\in M$ и $\eps>0$. Выберем
+    $A_{\eps/2},B_{\eps/2}\in R(S)$ так, чтобы
+    \[
+        \mu^*(A\mathbin{\triangle}A_{\eps/2})<\frac\eps2,
+        \qquad
+        \mu^*(B\mathbin{\triangle}B_{\eps/2})<\frac\eps2.
+    \]
+    Тогда $A_{\eps/2}\cap B_{\eps/2}\in R(S)$ и
+    \[
+        (A\cap B)\mathbin{\triangle}(A_{\eps/2}\cap B_{\eps/2})
+        \subseteq
+        (A\mathbin{\triangle}A_{\eps/2})
+        \cup(B\mathbin{\triangle}B_{\eps/2}).
+    \]
+    По субаддитивности
+    \[
+        \begin{aligned}
+            &\mu^*\bigl((A\cap B)\mathbin{\triangle}
+                           (A_{\eps/2}\cap B_{\eps/2})\bigr)\\
+            &\qquad\leq\mu^*(A\mathbin{\triangle}A_{\eps/2})
+                      +\mu^*(B\mathbin{\triangle}B_{\eps/2})<\eps.
+        \end{aligned}
+    \]
+    Следовательно, $A\cap B\in M$.
+\end{Proof}
+
+\begin{Proof}[\topicmark{Симметрическая разность}Замкнутость относительно симметрической разности]
+    Для тех же приближений
+    $A_{\eps/2}\mathbin{\triangle}B_{\eps/2}\in R(S)$ и
+    \[
+        \begin{aligned}
+            &(A\mathbin{\triangle}B)\mathbin{\triangle}
+                (A_{\eps/2}\mathbin{\triangle}B_{\eps/2})\\
+            &\qquad\subseteq
+                (A\mathbin{\triangle}A_{\eps/2})
+                \cup(B\mathbin{\triangle}B_{\eps/2}).
+        \end{aligned}
+    \]
+    Поэтому
+    \[
+        \begin{aligned}
+            &\mu^*\bigl((A\mathbin{\triangle}B)\mathbin{\triangle}
+                (A_{\eps/2}\mathbin{\triangle}B_{\eps/2})\bigr)\\
+            &\qquad\leq\mu^*(A\mathbin{\triangle}A_{\eps/2})
+                      +\mu^*(B\mathbin{\triangle}B_{\eps/2})<\eps.
+        \end{aligned}
+    \]
+    Следовательно, $A\mathbin{\triangle}B\in M$.
+    Замкнутость относительно пересечения и симметрической разности
+    означает, что $M$ --- кольцо. Так как $\Omega\in R(S)\subseteq M$,
+    это кольцо является алгеброй.
+\end{Proof}
+
+\question{Мера Лебега. Аддитивность}
+
+% Теорвер V2, с. 59–62
+
+\begin{definition}[\topicmark{Мера Лебега}Мера Лебега]
+Ограничение внешней меры $\mu^*$ на систему $M$ измеримых по Лебегу множеств называется \textbf{мерой Лебега} и обозначается через $\mu$:
+\[
+ \mu=\mu^*|_M,\qquad \mu(A)=\mu^*(A),\quad A\in M.
+\]
+\end{definition}
+
+\begin{theorem}[\topicmark{Аддитивность}Аддитивность]
+Пусть $A,B\in M$, $A\cap B=\varnothing$. Тогда
+\[
+ \mu(A\sqcup B)=\mu(A)+\mu(B).
+\]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+Положим $C=A\sqcup B$. Так как $M$ есть алгебра, $C\in M$. Из субаддитивности внешней меры следует
+\[
+ \mu(C)=\mu^*(C)\leq\mu^*(A)+\mu^*(B)=\mu(A)+\mu(B).
+\]
+Докажем обратное неравенство. Возьмём $\eps>0$. По определению измеримости существуют $A_\eps,B_\eps\in R(S)$, для которых
+\[
+ \mu^*(A\triangle A_\eps)<\eps,\qquad
+ \mu^*(B\triangle B_\eps)<\eps.
+\]
+Так как $C\triangle(A_\eps\cup B_\eps)\subseteq
+(A\triangle A_\eps)\cup(B\triangle B_\eps)$, получаем
+\[
+ \mu^*\bigl(C\triangle(A_\eps\cup B_\eps)\bigr)<2\eps.
+\]
+По оценке из \gotoq{3b} и совпадению $\mu^*$ с $\gamma$ на $R(S)$
+\[
+\begin{aligned}
+ \mu(C)&\geq\mu^*(A_\eps\cup B_\eps)-2\eps\\
+ &=\gamma(A_\eps)+\gamma(B_\eps)-\gamma(A_\eps\cap B_\eps)-2\eps\\
+ &\geq\mu^*(A)+\mu^*(B)-4\eps-\gamma(A_\eps\cap B_\eps).
+\end{aligned}
+\]
+\end{Proof}
+
+\begin{Proof}[\topicmark{Окончание доказательства}Окончание доказательства\editorialmark]
+
+\end{Proof}
+
+\question{Измеримые множества. Счётная аддитивность меры Лебега}
+
+\begin{theorem}[\topicmark{Теорема}Теорема\editorialmark]
+
+\end{theorem}
+
+\begin{Proof}[\topicmark{Счётные объединения}Счётные объединения\editorialmark]
+
+\end{Proof}
+
+\begin{Proof}[\topicmark{Счётная аддитивность}Счётная аддитивность\editorialmark]
+
+\end{Proof}
+
+\question{Меры Бореля, Лебега--Стилтьеса и Лебега. Множество Витали}
+
+% Теорвер V2, с. 63–70
+
+\begin{definition}[\topicmark{Мера Бореля}Мера Бореля]
+\textbf{Мерой Бореля} называется $\sigma$-аддитивная мера на борелевской $\sigma$-алгебре $\mathcal B(\R^k)$.
+\end{definition}
+
+\begin{definition}[\topicmark{Мера Лебега--Стилтьеса}Мера Лебега--Стилтьеса]
+Пусть $F$ не убывает, непрерывна справа и ограничена. На полуалгебре промежутков из \gotoq{2b} положим
+\[
+ m((a;b])=F(b)-F(a).
+\]
+Лебегово продолжение этой меры называется \textbf{мерой Лебега--Стилтьеса}. Её ограничение на $\mathcal B(\R)$ есть борелевская мера.
+\end{definition}
+
+\begin{definition}[\topicmark{Полнота меры}Полнота меры]
+Мера $\mu$ на $\sigma$-алгебре $\mathcal A$ называется \textbf{полной}, если
+\[
+ A\in\mathcal A,\quad \mu(A)=0,\quad B\subseteq A
+ \quad\Longrightarrow\quad B\in\mathcal A.
+\]
+\end{definition}
+
+\begin{Proof}[\topicmark{Полнота лебегова продолжения}Полнота лебегова продолжения]
+Если $A\in M$, $\mu(A)=0$ и $B\subseteq A$, то
+\[
+ \mu^*(B\triangle\varnothing)=\mu^*(B)\leq\mu^*(A)=\mu(A)=0.
+\]
+Так как $\varnothing\in R(S)$, по определению измеримости $B\in M$.
+\end{Proof}
+
+\begin{definition}[\topicmark{Классическая мера Лебега}Классическая мера Лебега]
+На полукольце промежутков отрезка $[0;1]$ положим $m(I)$ равной длине промежутка $I$. Лебегово продолжение этой меры есть \textbf{классическая мера Лебега} $\lambda$ на $[0;1]$.
+\end{definition}
+
+\begin{remark}[\topicmark{Инвариантность длины}Инвариантность длины\editorialmark]
+
+\end{remark}
+
+\begin{theorem}[\topicmark{Множество Витали}Множество Витали]
+Существует множество $V\subseteq[0;1]$, неизмеримое по классической мере Лебега.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Построение множества Витали}Построение множества Витали]
+На $[0;1]$ введём отношение эквивалентности
+\[
+ x\sim y\quad\Longleftrightarrow\quad x-y\in\Q.
+\]
+Выберем по одному представителю из каждого класса эквивалентности. Множество выбранных представителей обозначим через $V$.
+
+Пусть $\{q_n\}_{n\geq1}$ есть перечисление $\Q\cap[-1;1]$ без повторений. Положим
+\[
+ V_n=V+q_n=\{v+q_n\colon v\in V\}.
+\]
+Если $v+q_n=w+q_m$, то $v-w=q_m-q_n\in\Q$. Поэтому $v\sim w$, откуда $v=w$ и $n=m$. Следовательно, $V_n\cap V_m=\varnothing$ при $n\ne m$.
+
+Для каждого $x\in[0;1]$ найдётся $v\in V$, эквивалентный $x$. Тогда $x-v\in\Q\cap[-1;1]$, то есть $x=v+q_n$ для некоторого $n$. Получаем
+\[
+ [0;1]\subseteq\bigsqcup_{n=1}^\infty V_n\subseteq[-1;2].
+\]
+\end{Proof}
+
+\begin{Proof}[\topicmark{Неизмеримость}Неизмеримость]
+Предположим, что $V$ измеримо. Тогда все $V_n$ измеримы и $\lambda(V_n)=\lambda(V)$. По монотонности и счётной аддитивности
+\[
+ 1\leq\lambda\left(\bigsqcup_{n=1}^\infty V_n\right)
+ =\sum_{n=1}^\infty\lambda(V)\leq3.
+\]
+При $\lambda(V)=0$ сумма равна нулю. При $\lambda(V)>0$ сумма бесконечна. В обоих случаях получаем противоречие.
+\end{Proof}
+
+\clearpage
+\question{Теорема Каратеодори. Следствия}
+
+\begin{theorem}[\topicmark{Теорема Каратеодори}Теорема Каратеодори\editorialmark]
+
+\end{theorem}
+
+\begin{Proof}[\topicmark{Существование}Существование\editorialmark]
+
+\end{Proof}
+
+\begin{Proof}[\topicmark{Единственность}Единственность\editorialmark]
+
+\end{Proof}
+
+% Основной коллоквиум, вопросы о распределении и функции распределения
+
+\begin{definition}[\topicmark{Определение}Определение]
+    \textbf{Распределением случайной величины} $\xi$ называется
+    вероятностная мера на $\mathcal{B}(\R)$, определённая равенством
+    \[
+        \Pr_\xi(B)=\Pr\{\omega\in\Omega\colon\xi(\omega)\in B\},
+        \qquad B\in\mathcal{B}(\R).
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{Функция распределения}Функция распределения]
+    \textbf{Функцией распределения случайной величины} $\xi$
+    называется функция
+    \[
+        F_\xi(x)=\Pr\{\xi(\omega)\leq x\}
+        =\Pr_\xi\bigl((-\infty;x]\bigr),\qquad x\in\R.
+    \]
+\end{definition}
+
+\begin{theorem}[\topicmark{Первое следствие}Первое следствие]
+    Существует взаимно однозначное соответствие:
+    \[
+        \text{вероятностные меры на }\mathcal{B}(\R)
+        \quad\longleftrightarrow\quad
+        \text{функции распределения}.
+    \]
+\end{theorem}
+
+% ТВ 3.pdf, с. 5; Тервер(Лекция)68.pdf, с. 12–13.
+На полукольце мера задана равенством $\Pr_\xi((a;b])=F_\xi(b)-F_\xi(a)$.
+По теореме Каратеодори её продолжение на $\mathcal B(\R)$ единственно.
+
+\begin{Proof}[\topicmark{Обратное соответствие}Обратное соответствие\editorialmark]
+
+\end{Proof}
+
+\begin{consequence}[\topicmark{Второе следствие}Второе следствие\editorialmark]
+
+\end{consequence}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+Положим $F(x)=\nu((-\infty;x])$. Функция $F$ не убывает и ограничена числом $\nu(\R)$. Если $x_n\downarrow x$, то $(-\infty;x_n]\downarrow(-\infty;x]$, поэтому по непрерывности сверху $F(x_n)\to F(x)$. Далее,
+\[
+ \nu((a;b])=\nu((-\infty;b])-\nu((-\infty;a])=F(b)-F(a).
+\]
+По непрерывности меры $F(-\infty)=0$, $F(+\infty)=\nu(\R)$. Меры совпадают на полуалгебре промежутков, а значит, по единственности продолжения совпадают на $\mathcal B(\R)$.
+\end{Proof}
+
+\begin{remark}[\topicmark{Условие конечности}Условие конечности\editorialmark]
+
+\end{remark}
