@@ -254,22 +254,22 @@
 \[
     R_0' = \{A \in R_0 \colon A \subset \Omega\}.
 \]
-Тогда $\chi \subset R_0'$. Если $A,B \in R_0'$, то
+Тогда $\chi \subset R_0'$. Кроме того, $\varnothing\in R_0'$, так как $\varnothing\in R_0$ и $\varnothing\subseteq\Omega$.
 \[
-    A=A_0,\quad B=B_0,\qquad
-    A_0,B_0\in R_0,\quad A_0,B_0\subset\Omega.
+    A,B\in R_0'
+    \implies
+    \begin{cases}
+        A,B\in R_0,\\
+        A,B\subseteq\Omega
+    \end{cases}
+    \implies
+    \begin{cases}
+        A\cap B\in R_0,\\
+        A\cap B\subseteq\Omega
+    \end{cases}
+    \implies A\cap B\in R_0'.
 \]
-Поэтому
-\[
-    A\cap B=(A_0\cap B_0)\cap\Omega\in R_0',
-\]
-\[
-    A\triangle B
-    =(A_0\cap\Omega)\triangle(B_0\cap\Omega)
-    =(A_0\triangle B_0)\cap\Omega\in R_0',
-\]
-так как $A_0\triangle B_0\in R_0$ и
-$A_0\triangle B_0\subset\Omega$.
+Аналогично для симметрической разности получаем $A\triangle B\in R_0'$.
 Следовательно, $R_0'$ --- кольцо подмножеств $\Omega$,
 содержащее $\chi$, то есть
 \[
@@ -309,10 +309,49 @@ $A_0\triangle B_0\subset\Omega$.
     \]
     Поскольку $S \subset R(S)$ (по определению наименьшего кольца), каждый $A_i \in R(S)$. Так как $R(S)$ --- кольцо, оно замкнуто относительно конечных объединений, следовательно, $x \in R(S)$. Включение доказано.
 
-    \textbf{2. Включение $R(S) \subset K$.} \\
-    Чтобы доказать это включение, достаточно показать, что $K$ само является кольцом. Так как $K$ содержит $S$ (достаточно взять $n=1$), а $R(S)$ --- \textit{наименьшее} кольцо, содержащее $S$, из того, что $K$ --- кольцо, мгновенно последует $R(S) \subset K$.
-    
-    Для доказательства того, что $K$ --- кольцо, нам понадобится вспомогательная лемма.
+    \textbf{2. Докажем включение $R(S)\subseteq K$}\par
+    \medskip
+    \textbf{Шаг 1. Докажем, что $S\subseteq K$}\par
+    Возьмём произвольное множество $A\in S$.\par
+    По определению
+    \[
+        K=\left\{\bigsqcup_{i=1}^{n}A_i
+        \;\middle|\; A_i\in S,\ n\in\mathbb N\right\}.
+    \]
+    Положив $n=1$ и $A_1=A$, получаем
+    \[
+        A=\bigsqcup_{i=1}^{1}A_i\in K.
+    \]
+    В силу произвольности $A$ имеем
+    \[
+        \boxed{S\subseteq K.}
+    \]
+    \textbf{Шаг 2. Вспомним определение наименьшего кольца}\par
+    $R(S)$ --- наименьшее кольцо, содержащее $S$.\par
+    Это означает, что для любого кольца $R$ выполняется
+    \[
+        S\subseteq R\implies R(S)\subseteq R.
+    \]
+    \textbf{Шаг 3. Применим это свойство к $K$}\par
+    Мы уже доказали, что $S\subseteq K$.\par
+    Если мы дополнительно докажем, что $K$ является кольцом, то сможем подставить $K$ вместо $R$ в предыдущее утверждение.\par
+    Тогда
+    \[
+        \begin{cases}
+            S\subseteq K,\\
+            K\text{ --- кольцо}
+        \end{cases}
+        \implies
+        \boxed{R(S)\subseteq K.}
+    \]
+    \textbf{Таким образом, нам осталось доказать, что $K$ является кольцом.}\par
+    То есть проверить следующие свойства:
+    \begin{enumerate}
+        \item $\varnothing\in K$
+        \item $A,B\in K\implies A\cap B\in K$
+        \item $A,B\in K\implies A\triangle B\in K$
+    \end{enumerate}
+    Именно для проверки этих свойств нам дальше понадобится вспомогательная лемма из конспекта.
 \end{Proof}
 
 \begin{lemma}[\topicmark{Лемма}Лемма]
@@ -400,7 +439,7 @@ $A_0\triangle B_0\subset\Omega$.
 \end{exercise}
 
 \begin{Proof}[\topicmark{Доказательство}Доказательство]
-    Пусть $R$ --- $\sigma$-кольцо и $A_1, A_2, \dots \in R$. Рассмотрим их счетное пересечение. Воспользуемся законами де Моргана:
+    Пусть $R$ --- $\sigma$-кольцо и $A_1, A_2, \dots \in R$. Рассмотрим их счетное пересечение. Воспользуемся законами Декстера Моргана:
     \[
         \bigcap_{i=1}^{\infty} A_i = \bigcap_{i=1}^{\infty} (A_1 \cap A_i) = A_1 \setminus \left( A_1 \setminus \bigcap_{i=2}^{\infty} A_i \right) = A_1 \setminus \bigcup_{i=2}^{\infty} (A_1 \setminus A_i).
     \]
@@ -469,12 +508,67 @@ $A_0\triangle B_0\subset\Omega$.
     \]
 \end{definition}
 
-\begin{definition}[\topicmark{дельта-алгебра}$\delta$-алгебра\editorialmark]
-
+\begin{definition}[\topicmark{дельта-алгебра}Определение. $\delta$-алгебра]
+    Алгебра множеств $\mathcal A\subseteq 2^\Omega$ называется
+    \textbf{$\delta$-алгеброй}, если она замкнута относительно счётных пересечений, то есть
+    \[
+        \boxed{
+        A_1,A_2,\ldots\in\mathcal A
+        \implies
+        \bigcap_{i=1}^{\infty}A_i\in\mathcal A.
+        }
+    \]
 \end{definition}
 
-\begin{Proof}[\topicmark{Эквивалентность}Эквивалентность\editorialmark]
+\begin{theorem}[\topicmark{Эквивалентность}Теорема. Эквивалентность $\sigma$-алгебры и $\delta$-алгебры]
+    Пусть $\mathcal A$ --- алгебра множеств. Тогда
+    \[
+        \boxed{
+        \mathcal A\text{ --- }\sigma\text{-алгебра}
+        \iff
+        \mathcal A\text{ --- }\delta\text{-алгебра}.
+        }
+    \]
+\end{theorem}
 
+\begin{Proof}[Доказательство]
+    $\boldsymbol{\Rightarrow}$ Пусть $\mathcal A$ --- $\sigma$-алгебра.\par
+    Возьмём произвольные $A_1,A_2,\ldots\in\mathcal A$.\par
+    Поскольку $\mathcal A$ --- алгебра,
+    \[
+        \overline{A_i}\in\mathcal A
+        \qquad \forall i\in\mathbb N.
+    \]
+    По определению $\sigma$-алгебры
+    \[
+        \bigcup_{i=1}^{\infty}\overline{A_i}\in\mathcal A.
+    \]
+    По закону де Моргана и замкнутости относительно дополнения
+    \[
+        \bigcap_{i=1}^{\infty}A_i
+        =
+        \overline{\bigcup_{i=1}^{\infty}\overline{A_i}}
+        \in\mathcal A.
+    \]
+    Следовательно, $\mathcal A$ --- $\delta$-алгебра.\par
+    \medskip
+    $\boldsymbol{\Leftarrow}$ Пусть $\mathcal A$ --- $\delta$-алгебра.\par
+    Аналогично,
+    \[
+        A_i\in\mathcal A
+        \implies
+        \overline{A_i}\in\mathcal A
+        \implies
+        \bigcap_{i=1}^{\infty}\overline{A_i}\in\mathcal A.
+    \]
+    По закону де Моргана
+    \[
+        \bigcup_{i=1}^{\infty}A_i
+        =
+        \overline{\bigcap_{i=1}^{\infty}\overline{A_i}}
+        \in\mathcal A.
+    \]
+    Следовательно, $\mathcal A$ --- $\sigma$-алгебра. $\square$
 \end{Proof}
 
 \question{Наименьшая \texorpdfstring{$\sigma$}{σ}-алгебра}
@@ -495,17 +589,6 @@ $A_0\triangle B_0\subset\Omega$.
         \]
     \end{enumerate}
 \end{definition}
-
-\textbf{Построение:}
-\[
-    \sigma(\chi) = \bigcap_{\alpha} \mathcal{A}_\alpha,
-\]
-где $\mathcal{A}_\alpha$ --- все $\sigma$-алгебры
-с единицей $\Omega$, содержащие $\chi$.
-
-\begin{Proof}[\topicmark{Проверка построения}Проверка построения\editorialmark]
-
-\end{Proof}
 
 \question{Принцип подходящих множеств. Конечное покрытие}
 
@@ -529,29 +612,181 @@ $A_0\triangle B_0\subset\Omega$.
     Тогда
     \[
         R_0\subset R(\chi),\qquad
-        \chi\subset R_0,\qquad R_0\text{ --- кольцо}.
+        \chi\subset R_0.
     \]
-    \end{solution}
-\begin{solution}[\topicmark{Проверка свойств кольца}Проверка свойств кольца\editorialmark]
-
+    Докажем, что $R_0$ --- кольцо.
+\end{solution}
+\begin{solution}[\topicmark{Проверка свойств кольца}Проверка свойств кольца]
+    \textbf{1. Пустое множество}\par
+    Поскольку $R(\chi)$ --- кольцо,
+    \[
+        \varnothing\in R(\chi).
+    \]
+    Кроме того, для любого $A\in\chi$
+    \[
+        \varnothing\subseteq A.
+    \]
+    Следовательно, при непустой $\chi$
+    \[
+        \boxed{\varnothing\in R_0.}
+    \]
+    \textbf{2. Замкнутость относительно пересечения}\par
+    Пусть $A,B\in R_0$.\par
+    По определению существуют $A_1,\ldots,A_n,B_1,\ldots,B_m\in\chi$, такие что
+    \[
+        A\subseteq\bigcup_{i=1}^{n}A_i,
+        \qquad
+        B\subseteq\bigcup_{j=1}^{m}B_j.
+    \]
+    Поскольку $R(\chi)$ --- кольцо,
+    \[
+        A\cap B\in R(\chi).
+    \]
+    Кроме того,
+    \[
+        A\cap B\subseteq A\subseteq\bigcup_{i=1}^{n}A_i.
+    \]
+    Таким образом, пересечение также допускает конечное покрытие элементами $\chi$.\par
+    Следовательно,
+    \[
+        \boxed{A\cap B\in R_0.}
+    \]
+    \textbf{3. Замкнутость относительно симметрической разности}\par
+    Поскольку $R(\chi)$ --- кольцо,
+    \[
+        A\triangle B\in R(\chi).
+    \]
+    По определению симметрической разности
+    \[
+        A\triangle B
+        =(A\setminus B)\cup(B\setminus A)
+        \subseteq A\cup B.
+    \]
+    Следовательно,
+    \[
+        A\triangle B
+        \subseteq A\cup B
+        \subseteq
+        \left(\bigcup_{i=1}^{n}A_i\right)
+        \cup
+        \left(\bigcup_{j=1}^{m}B_j\right).
+    \]
+    Мы получили конечное покрытие из $n+m$ множеств системы $\chi$.\par
+    Следовательно,
+    \[
+        \boxed{A\triangle B\in R_0.}
+    \]
+    Таким образом, все свойства кольца выполнены.
+    \[
+        \boxed{R_0\text{ --- кольцо.}}
+    \]
 \end{solution}
 \begin{solution}[\topicmark{Минимальность}Минимальность]
-По минимальности $R(\chi)$:
+    Теперь можем воспользоваться свойством наименьшего кольца:
     \[
-        R(\chi)\subset R_0
-        \quad\Longrightarrow\quad R_0=R(\chi).
+        \begin{cases}
+            \chi\subseteq R_0,\\
+            R_0\text{ --- кольцо}
+        \end{cases}
+        \implies R(\chi)\subseteq R_0.
+    \]
+    Но по определению $R_0\subseteq R(\chi)$.\par
+    Следовательно,
+    \[
+        \boxed{R_0=R(\chi).}
     \]
 \end{solution}
 
 \question{Открытые и замкнутые множества на прямой}
 
-\begin{definition}[\topicmark{Определения}Определения\editorialmark]
-
+\begin{definition}[\topicmark{Определения}Определения]
+    Множество $A\subseteq\mathbb R$ называется \textbf{открытым}, если для каждой его точки существует окрестность, целиком содержащаяся в $A$, то есть
+    \[
+        \boxed{\forall x\in A\quad\exists\varepsilon>0\colon
+        (x-\varepsilon,x+\varepsilon)\subseteq A.}
+    \]
+    Множество $A\subseteq\mathbb R$ называется \textbf{замкнутым}, если его дополнение является открытым множеством, то есть
+    \[
+        \boxed{A\text{ замкнуто}\iff\mathbb R\setminus A\text{ открыто}.}
+    \]
 \end{definition}
 
-\begin{theorem}[\topicmark{Объединения и пересечения}Объединения и пересечения\editorialmark]
-
+\begin{theorem}[\topicmark{Объединения и пересечения}Объединения и пересечения]
+    \textbf{1. Произвольное объединение открытых множеств открыто}\par
+    Пусть $A_\alpha$ открыты для всех $\alpha\in I$.\par
+    Рассмотрим
+    \[
+        A=\bigcup_{\alpha\in I}A_\alpha.
+    \]
+    Возьмём произвольное $x\in A$. Тогда
+    \[
+        \exists\alpha_0\in I\colon x\in A_{\alpha_0}.
+    \]
+    Поскольку $A_{\alpha_0}$ открыто,
+    \[
+        \exists\varepsilon>0\colon (x-\varepsilon,x+\varepsilon)
+        \subseteq A_{\alpha_0}\subseteq A.
+    \]
+    Следовательно, $A$ открыто. $\square$
 \end{theorem}
+
+\begin{theorem}[Объединения и пересечения]
+    \textbf{2. Конечное пересечение открытых множеств открыто}\par
+    Пусть $A_1,\ldots,A_n$ открыты.\par
+    Рассмотрим
+    \[
+        A=\bigcap_{i=1}^{n}A_i.
+    \]
+    Возьмём произвольное $x\in A$. Тогда
+    \[
+        x\in A_i\qquad\forall i=1,\ldots,n.
+    \]
+    По определению открытого множества
+    \[
+        \forall i\quad\exists\varepsilon_i>0\colon
+        (x-\varepsilon_i,x+\varepsilon_i)\subseteq A_i.
+    \]
+    Положим
+    \[
+        \varepsilon=\min_{1\leq i\leq n}\varepsilon_i>0.
+    \]
+    Тогда
+    \[
+        (x-\varepsilon,x+\varepsilon)
+        \subseteq\bigcap_{i=1}^{n}A_i=A.
+    \]
+    Следовательно, $A$ открыто. $\square$
+\end{theorem}
+
+\begin{theorem}[Объединения и пересечения]
+    \textbf{3. Произвольное пересечение замкнутых множеств замкнуто}\par
+    Пусть $A_\alpha$ замкнуты для всех $\alpha\in I$.\par
+    Тогда их дополнения $\overline{A_\alpha}=\mathbb R\setminus A_\alpha$ открыты по определению замкнутого множества.\par
+    По закону де Моргана
+    \[
+        \overline{\bigcap_{\alpha\in I}A_\alpha}
+        =\bigcup_{\alpha\in I}\overline{A_\alpha}.
+    \]
+    Правая часть открыта как произвольное объединение открытых множеств.\par
+    Следовательно,
+    \[
+        \boxed{\bigcap_{\alpha\in I}A_\alpha\text{ замкнуто}.}
+    \]
+    \textbf{4. Конечное объединение замкнутых множеств замкнуто}\par
+    Пусть $A_1,\ldots,A_n$ замкнуты.\par
+    Тогда $\overline{A_i}$ открыты для всех $i=1,\ldots,n$.\par
+    По закону де Моргана
+    \[
+        \overline{\bigcup_{i=1}^{n}A_i}
+        =\bigcap_{i=1}^{n}\overline{A_i}.
+    \]
+    Правая часть открыта как конечное пересечение открытых множеств.\par
+    Следовательно,
+    \[
+        \boxed{\bigcup_{i=1}^{n}A_i\text{ замкнуто}.}
+    \]
+\end{theorem}
+
 
 % lectures_08_10_sets.tex, 127-172
 \begin{theorem}[\topicmark{Теорема}Теорема]
