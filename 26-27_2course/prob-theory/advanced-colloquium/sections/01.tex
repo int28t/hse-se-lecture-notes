@@ -1,0 +1,664 @@
+
+\question{Полукольцо. Примеры полуколец}
+
+\begin{definition}[\topicmark{Полукольцо}Полукольцо]
+Система множеств $S$ называется \textbf{полукольцом}, если
+\begin{enumerate}[label=\arabic*)]
+\item $\varnothing\in S$;
+\item $A,B\in S\implies A\cap B\in S$;
+\item для любых $A,B\in S$ существуют попарно непересекающиеся $A_1,\ldots,A_n\in S$, для которых
+\[A\setminus B=\bigsqcup_{i=1}^n A_i.\]
+\end{enumerate}
+\end{definition}
+
+% lectures_02_[11.09.2026].tex, 589-630
+\begin{example}[\topicmark{Промежутки}Промежутки]
+
+    Рассмотрим систему $S$ всех промежутков на $\mathbb{R}$, включая пустое множество.
+    Проверим свойства полукольца
+
+    \begin{enumerate}[label=\arabic*)]
+        \item $\varnothing\in S$ по выбору $S$.
+
+        \item Пересечение двух промежутков является промежутком
+        либо пустым множеством. Следовательно,
+        \[
+            A, B \in S \implies A \cap B \in S.
+        \]
+
+        \item Разность двух промежутков представляется
+        как объединение не более двух непересекающихся
+        промежутков.
+
+        Например, пусть
+        \[
+            A = [0;8], \qquad B = [1;3).
+        \]
+        Тогда
+        \[
+            A \setminus B = [0;1) \sqcup [3;8]
+        \]
+        
+
+        Обозначив
+        \[
+            A_1 = [0;1), \qquad A_2 = [3;8],
+        \]
+        получаем
+        \[
+            A \setminus B = A_1 \sqcup A_2,
+            \qquad A_1, A_2 \in S,
+            \qquad A_1 \cap A_2 = \varnothing.
+        \]
+    \end{enumerate}
+
+    Таким образом, система $S$ является полукольцом
+\end{example}
+
+% lectures_08_10_sets.tex, 225-231
+\begin{example}[\topicmark{Полупромежутки и лучи}Полупромежутки и лучи]
+    \[
+        S=\{\varnothing\}\cup\bigl\{(a;b],\ (a;+\infty),\ (-\infty;b],\ \R
+        \;\bigm|\; a,b\in\R\bigr\}.
+    \]
+    Пересечение и разность проверяются так же, с сохранением типа концов.
+\end{example}
+
+\question{Кольцо. Свойства кольца}
+
+% lectures_02_[11.09.2026].tex, 634-677
+\begin{definition}[\topicmark{Симметрическая разность}Симметрическая разность]
+    Симметрической разностью множеств $A$ и $B$
+    называется множество элементов, принадлежащих
+    ровно одному из этих множеств:
+    \[
+        A \triangle B
+        =
+        (A \cup B) \setminus (A \cap B)
+        =
+        (A \setminus B) \sqcup (B \setminus A).
+    \]
+\end{definition}
+
+% В преамбулу: \usepackage{tikz}
+\begin{center}
+\begin{tikzpicture}[draw=teal!55!black,text=teal!35!black,line width=.85pt]
+  \fill[teal!28,even odd rule] (-1.04,0) circle (1.72) (1.04,0) circle (1.72);
+  \foreach \x in {-1.04,1.04} \draw (\x,0) circle (1.72);
+  \node at (-2.62,1.36) {$A$};
+  \node at ( 2.62,1.36) {$B$};
+  \node at (-1.61,0) {$A\setminus B$};
+  \node at (0,0) {$A\cap B$};
+  \node at (1.61,0) {$B\setminus A$};
+  \fill[teal!28,draw=teal!55!black,rounded corners=1pt] (3.45,-.14) rectangle (3.73,.14);
+  \node[right] at (3.85,0) {$A\triangle B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}[\topicmark{Кольцо}Кольцо]
+    Система множеств $R$ называется \textbf{кольцом}, если
+    \begin{enumerate}[label=\arabic*)]
+        \item $\varnothing \neq R$;
+        \item $\forall$ $A, B \in R$ выполняется
+        \[
+            A \cap B \in R,
+            \qquad
+            A \triangle B \in R.
+        \]
+    \end{enumerate}
+\end{definition}
+
+% lectures_02_[11.09.2026].tex, 678-723
+\begin{theorem}[\topicmark{Замкнутость}Замкнутость]
+        Кольцо замкнуто относительно всех операций
+    \[
+        A, B \in R
+        \implies
+        A \cup B \in R,
+        \qquad
+        A \setminus B \in R
+    \]
+    
+    \[
+ A\cup B=(A\triangle B)\triangle(A\cap B),\qquad
+ A\setminus B=(A\cup B)\triangle B.
+\]
+\begin{center}
+\begin{tikzpicture}[draw=teal!55!black,text=teal!35!black,line width=.85pt]
+  \foreach \x in {-3.1,3.1}{
+    \begin{scope}[xshift=\x cm]
+      \ifdim\x cm<0pt
+        \fill[teal!28] (-.78,0) circle (1.26) (.78,0) circle (1.26);
+        \node at (0,-1.64) {$A\cup B$};
+      \else
+        \begin{scope}
+          \clip (-.78,0) circle (1.26);
+          \fill[teal!28,even odd rule] (-2.2,-1.4) rectangle (2.2,1.4) (.78,0) circle (1.26);
+        \end{scope}
+        \node at (0,-1.64) {$A\setminus B$};
+      \fi
+      \draw (-.78,0) circle (1.26) (.78,0) circle (1.26);
+      \node at (-1.94,1.08) {$A$};
+      \node at ( 1.94,1.08) {$B$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{exercise}[\topicmark{Любое кольцо является полукольцом}Любое кольцо является полукольцом]
+    Любое кольцо является полукольцом.
+    Проверим условия:
+    \begin{enumerate}[label=\arabic*)]
+        \item $R\ne\varnothing$ по определению, а $A\triangle A=\varnothing\in R$ при $A\in R$, поэтому $R \neq \varnothing$.
+
+        \item Если $A, B \in R$, то $A \cap B \in R$ - верно
+
+        \item Если $A, B \in R$, то $A \setminus B \in R$.
+        Поэтому достаточно взять $A_1 = A \setminus B$:
+        \[
+            A \setminus B = \bigsqcup_{i=1}^{1} A_i,
+            \qquad A_1 \in R.
+        \]
+    \end{enumerate}
+\end{exercise}
+
+\begin{example}[\topicmark{Пример кольца}Пример кольца]
+Для любого множества $\Omega$ система $2^\Omega$ является кольцом.
+\end{example}
+
+\question{Наименьшее кольцо. Существование}
+
+% lectures_02_[11.09.2026].tex, 744-854
+\begin{definition}[\topicmark{Определение}Определение]
+    Пусть $\chi$ --- система множеств.
+    Кольцо $R(\chi)$ называется \textbf{наименьшим кольцом,
+    содержащим $\chi$}, если
+    \begin{enumerate}[label=\arabic*)]
+        \item $\chi \subset R(\chi)$;
+        \item $\forall R_1$, где $R_1$ есть кольцо, из $\chi\subset R_1$ следует
+        \[
+            R(\chi) \subset R_1.
+        \]
+    \end{enumerate}
+
+\end{definition}
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Для любой системы множеств $\chi$ существует
+    наименьшее кольцо $R(\chi)$, содержащее $\chi$
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    \begin{enumerate}[label=\arabic*)]
+        \item Хотя бы одно кольцо, содержащее $\chi$, существует:
+        \[
+            \Omega = \bigcup_{A_i \in \chi} A_i,
+            \qquad R_1 = 2^\Omega
+        \]
+
+        \item Рассмотрим все кольца подмножеств $\Omega$,
+        содержащие $\chi$, и обозначим их
+        $\{R_\alpha\}_{\alpha \in I}$. Положим
+        \[
+            R(\chi) = \bigcap_{\alpha \in I} R_\alpha
+        \]
+        Проверим свойства $R(\chi)$.
+    \end{enumerate}
+
+    \textbf{I. $R(\chi)$ --- кольцо.}
+    \begin{enumerate}[label=\arabic*)]
+        \item Поскольку $\varnothing \in R_\alpha$
+        для каждого $\alpha \in I$, имеем
+        \[
+            \varnothing \in
+            \bigcap_{\alpha \in I} R_\alpha = R(\chi).
+        \]
+
+        \item Пусть $A, B \in R(\chi)$. Тогда
+        \[
+            A, B \in R_\alpha
+            \qquad \forall \alpha \in I.
+        \]
+        Каждая система $R_\alpha$ является кольцом, поэтому
+        \[
+            A \cap B \in R_\alpha,
+            \qquad
+            A \triangle B \in R_\alpha
+            \qquad \forall \alpha \in I.
+        \]
+        Следовательно,
+        \[
+            A \cap B \in R(\chi),
+            \qquad
+            A \triangle B \in R(\chi).
+        \]
+    \end{enumerate}
+
+    \end{Proof}
+\begin{Proof}[\topicmark{Минимальность}Минимальность]
+\textbf{II. $\chi \subset R(\chi)$}
+
+    Поскольку $\chi \subset R_\alpha$ для каждого $\alpha \in I$,
+    \[
+        \chi \subset \bigcap_{\alpha \in I} R_\alpha = R(\chi).
+    \]
+
+    \textbf{III. $R(\chi)$ --- наименьшее такое кольцо.}
+
+Пусть $R_0$ --- произвольное кольцо, содержащее $\chi$:
+\[
+    \chi \subset R_0.
+\]
+Рассмотрим
+\[
+    R_0' = \{A \in R_0 \colon A \subset \Omega\}.
+\]
+Тогда $\chi \subset R_0'$. Если $A,B \in R_0'$, то
+\[
+    A=A_0,\quad B=B_0,\qquad
+    A_0,B_0\in R_0,\quad A_0,B_0\subset\Omega.
+\]
+Поэтому
+\[
+    A\cap B=(A_0\cap B_0)\cap\Omega\in R_0',
+\]
+\[
+    A\triangle B
+    =(A_0\cap\Omega)\triangle(B_0\cap\Omega)
+    =(A_0\triangle B_0)\cap\Omega\in R_0',
+\]
+так как $A_0\triangle B_0\in R_0$ и
+$A_0\triangle B_0\subset\Omega$.
+Следовательно, $R_0'$ --- кольцо подмножеств $\Omega$,
+содержащее $\chi$, то есть
+\[
+    \exists \alpha_0 \in I \colon R_0' = R_{\alpha_0}.
+\]
+Следовательно,
+\[
+    R(\chi) = \bigcap_{\alpha \in I} R_\alpha
+    \subset R_{\alpha_0} = R_0' \subset R_0.
+\]
+\end{Proof}
+
+\question{Наименьшее кольцо, содержащее полукольцо}
+
+% lectures_02_[11.09.2026].tex, 857-950
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Пусть $S$ --- полукольцо. Тогда
+    \[
+        R(S)
+        =
+        \left\{
+            \bigsqcup_{i=1}^{n} A_i
+            \;\middle|\;
+            n \in \mathbb{N},\;
+            A_i \in S\;
+        \right\}.
+    \]
+\end{theorem}
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Обозначим множество из правой части как $K = \left\{ \bigsqcup_{i=1}^{n} A_i \;\middle|\; A_i \in S \right\}$. 
+    Нам нужно доказать два включения: $K \subset R(S)$ и $R(S) \subset K$.
+
+    \textbf{1. Включение $K \subset R(S)$.} \\
+    Возьмем произвольный элемент $x \in K$. По определению множества $K$, $x$ представим в виде дизъюнктного объединения конечного числа элементов полукольца:
+    \[
+        x = \bigsqcup_{i=1}^{n} A_i, \quad A_i \in S.
+    \]
+    Поскольку $S \subset R(S)$ (по определению наименьшего кольца), каждый $A_i \in R(S)$. Так как $R(S)$ --- кольцо, оно замкнуто относительно конечных объединений, следовательно, $x \in R(S)$. Включение доказано.
+
+    \textbf{2. Включение $R(S) \subset K$.} \\
+    Чтобы доказать это включение, достаточно показать, что $K$ само является кольцом. Так как $K$ содержит $S$ (достаточно взять $n=1$), а $R(S)$ --- \textit{наименьшее} кольцо, содержащее $S$, из того, что $K$ --- кольцо, мгновенно последует $R(S) \subset K$.
+    
+    Для доказательства того, что $K$ --- кольцо, нам понадобится вспомогательная лемма.
+\end{Proof}
+
+\begin{lemma}[\topicmark{Лемма}Лемма]
+    Если $A, B_1, B_2, \dots, B_m \in S$, то существуют такие $A_1, A_2, \dots, A_n \in S$, что:
+    \[
+        A \setminus B_1 \setminus B_2 \setminus \dots \setminus B_m = \bigsqcup_{i=1}^{n} A_i.
+    \]
+\end{lemma}
+
+\begin{Proof}[\topicmark{Доказательство леммы}Доказательство леммы]
+    Доказывать будем по индукции по $m$.
+    
+    \textbf{База индукции ($m=1$):} \\
+    Утверждение $A \setminus B_1 = \bigsqcup_{i=1}^{n} A_i$ выполняется по определению полукольца (свойство разности).
+
+    \textbf{Шаг индукции:} \\
+    Пусть утверждение верно для $m$. Докажем для $m+1$.
+    \[
+        A \setminus B_1 \setminus \dots \setminus B_m \setminus B_{m+1} = \left( \bigsqcup_{i=1}^{n} A_i \right) \setminus B_{m+1} = \bigsqcup_{i=1}^{n} (A_i \setminus B_{m+1}).
+    \]
+    Так как $A_i \in S$ и $B_{m+1} \in S$, по определению полукольца разность $A_i \setminus B_{m+1}$ представима в виде $\bigsqcup_{j=1}^{k_i} C_{ij}$, где $C_{ij} \in S$.
+    Тогда:
+    \[
+        \bigsqcup_{i=1}^{n} (A_i \setminus B_{m+1}) = \bigsqcup_{i=1}^{n} \left( \bigsqcup_{j=1}^{k_i} C_{ij} \right) = \bigsqcup_{i, j} C_{ij}.
+    \]
+    Получили дизъюнктивное объединение конечного числа элементов из $S$. Лемма доказана.
+\end{Proof}
+
+\begin{Proof}[\topicmark{Продолжение доказательства теоремы}Продолжение доказательства теоремы]
+    \begin{enumerate}[label=\arabic*)]
+        \item $\varnothing \in K$, так как $S \subset K$ и $\varnothing \in S$.
+        \item Пусть $P, Q \in K$. Докажем, что $P \cap Q \in K$ и $P \triangle Q \in K$.
+        
+        По определению $K$, элементы $P$ и $Q$ имеют вид:
+        \[
+            P = \bigsqcup_{i=1}^{n} P_i, \quad Q = \bigsqcup_{j=1}^{m} Q_j, \qquad P_i, Q_j \in S.
+        \]
+        
+        \textbf{Пересечение:}
+        \[
+            P \cap Q = \left( \bigsqcup_{i=1}^{n} P_i \right) \cap \left( \bigsqcup_{j=1}^{m} Q_j \right) = \bigsqcup_{i=1}^{n} \bigsqcup_{j=1}^{m} (P_i \cap Q_j).
+        \]
+        Обозначим $D_{ij} = P_i \cap Q_j$. Так как $S$ замкнуто относительно пересечений, $D_{ij} \in S$. Значит, $P \cap Q = \bigsqcup_{i,j} D_{ij} \in K$.
+
+        \textbf{Симметрическая разность:} \\
+        Рассмотрим сначала разность $P \setminus Q$:
+        \[
+            P \setminus Q = \left( \bigsqcup_{i=1}^{n} P_i \right) \setminus \left( \bigsqcup_{j=1}^{m} Q_j \right) = \bigsqcup_{i=1}^{n} (P_i \setminus Q_1 \setminus Q_2 \setminus \dots \setminus Q_m).
+        \]
+        По доказанной лемме, каждый элемент $P_i \setminus Q_1 \setminus \dots \setminus Q_m$ представим как $\bigsqcup_{\ell=1}^{W_i} F_{i\ell}$, где $F_{i\ell} \in S$.
+        Отсюда $P \setminus Q = \bigsqcup_{i, \ell} F_{i\ell} \in K$.
+        
+        Аналогично расписывается $Q \setminus P$:
+        \[
+            Q \setminus P = \bigsqcup_{j=1}^{m} (Q_j \setminus P_1 \setminus \dots \setminus P_n) = \bigsqcup_{j=1}^{m} \bigsqcup_{k=1}^{T_j} E_{jk} \in K, \quad E_{jk} \in S.
+        \]
+        
+        Тогда симметрическая разность:
+        \[
+            P \triangle Q = (P \setminus Q) \sqcup (Q \setminus P) = \left( \bigsqcup_{i, \ell} F_{i\ell} \right) \sqcup \left( \bigsqcup_{j, k} E_{jk} \right) \in K.
+        \]
+    \end{enumerate}
+    Мы доказали, что $K$ --- кольцо. Следовательно, $R(S) = K$. Теорема полностью доказана.
+\end{Proof}
+
+\question{\texorpdfstring{$\sigma$}{σ}-кольца и \texorpdfstring{$\delta$}{δ}-кольца. Связь}
+
+% lectures_02_[11.09.2026].tex, 954-992
+\begin{definition}[\topicmark{дельта-кольцо}$\delta$-кольцо]
+    $\delta$-кольцом называется кольцо, замкнутое относительно счетного пересечения:
+    \[
+        A_1, A_2, \dots \in R \implies \bigcap_{i=1}^{\infty} A_i \in R.
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{сигма-кольцо}$\sigma$-кольцо]
+    $\sigma$-кольцом называется кольцо, замкнутое относительно счетного объединения:
+    \[
+        A_1, A_2, \dots \in R \implies \bigcup_{i=1}^{\infty} A_i \in R.
+    \]
+\end{definition}
+
+\begin{exercise}[\topicmark{Свойство вложенности}Свойство вложенности]
+    Любое $\sigma$-кольцо является $\delta$-кольцом ($\sigma\text{-кольцо} \implies \delta\text{-кольцо}$).
+\end{exercise}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Пусть $R$ --- $\sigma$-кольцо и $A_1, A_2, \dots \in R$. Рассмотрим их счетное пересечение. Воспользуемся законами де Моргана:
+    \[
+        \bigcap_{i=1}^{\infty} A_i = \bigcap_{i=1}^{\infty} (A_1 \cap A_i) = A_1 \setminus \left( A_1 \setminus \bigcap_{i=2}^{\infty} A_i \right) = A_1 \setminus \bigcup_{i=2}^{\infty} (A_1 \setminus A_i).
+    \]
+    Проанализируем правую часть:
+    \begin{itemize}
+        \item $A_1 \setminus A_i \in R$, так как $R$ --- кольцо (замкнуто относительно разности).
+        \item $\bigcup_{i=2}^{\infty} (A_1 \setminus A_i) \in R$, так как $R$ --- $\sigma$-кольцо (замкнуто относительно счетного объединения).
+        \item Итоговая разность $A_1 \setminus \left( \dots \right)$ также принадлежит $R$, так как кольцо замкнуто относительно разности.
+    \end{itemize}
+    Следовательно, $\bigcap_{i=1}^{\infty} A_i \in R$, что и требовалось доказать.
+\end{Proof}
+
+\begin{example}[\topicmark{Пример}Пример]
+    Обратное утверждение неверно: $\delta$-кольцо $\not\implies$ $\sigma$-кольцо.
+    \\
+    \\
+    В качестве контрпримера рассмотрим систему всех ограниченных подмножеств $\R$.
+    Эта система образует $\delta$-кольцо, поскольку пересечение любого (в том числе счетного) числа ограниченных множеств остается ограниченным. Однако она не является $\sigma$-кольцом: счетное объединение ограниченных множеств может дать неограниченное множество. 
+\end{example}
+
+\question{Полуалгебра и алгебра. Счётные операции}
+
+% lectures_02_[11.09.2026].tex, 996-1010
+\begin{definition}[\topicmark{Единица системы множеств}Единица системы множеств]
+    Множество $X \in S$ называется \textbf{единицей}
+    системы множеств $S$, если
+    \[
+        A \subset X \qquad \forall A \in S.
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{Полуалгебра}Полуалгебра]
+    \textbf{Полуалгебра} --- это полукольцо с единицей.
+\end{definition}
+
+\begin{definition}[\topicmark{Алгебра}Алгебра]
+    \textbf{Алгебра} --- это кольцо с единицей.
+\end{definition}
+
+% lectures_08_10_sets.tex, 26-52
+\begin{definition}[\topicmark{сигма-алгебра}$\sigma$-алгебра с единицей $\Omega$]
+    Система $\mathcal{F} \subset 2^\Omega$ называется
+    \textbf{$\sigma$-алгеброй с единицей $\Omega$}, если
+    \begin{enumerate}[label=\arabic*)]
+        \item $\Omega \in \mathcal{F}$;
+        \item $\mathcal{F}$ замкнута относительно операций
+        $\cap$, $\cup$, $\setminus$, $\triangle$:
+        \[
+            A,B \in \mathcal{F}
+            \implies A \star B \in \mathcal{F},
+            \qquad \star \in \{\cap,\cup,\setminus,\triangle\};
+        \]
+        \item для любой последовательности $A_i \in \mathcal{F}$
+        \[
+            \bigcup_{i=1}^{\infty} A_i \in \mathcal{F}.
+        \]
+    \end{enumerate}
+    При этом
+    \[
+        \varnothing = \Omega \setminus \Omega \in \mathcal{F},
+        \qquad
+        \bigcap_{i=1}^{\infty} B_i
+        = \overline{\bigcup_{i=1}^{\infty}\overline{B_i}}
+        \in \mathcal{F}
+        \quad (B_i \in \mathcal{F}).
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{дельта-алгебра}$\delta$-алгебра\editorialmark]
+
+\end{definition}
+
+\begin{Proof}[\topicmark{Эквивалентность}Эквивалентность\editorialmark]
+
+\end{Proof}
+
+\question{Наименьшая \texorpdfstring{$\sigma$}{σ}-алгебра}
+
+% lectures_08_10_sets.tex, 56-78
+\begin{definition}[\topicmark{Определение}Определение]
+    Пусть $\chi$ --- система множеств,
+    $\Omega = \bigcup_{A\in\chi} A$.
+    Наименьшая $\sigma$-алгебра $\sigma(\chi)$ определяется условиями:
+    \begin{enumerate}[label=\arabic*)]
+        \item $\chi \subset \sigma(\chi)$;
+        \item $\sigma(\chi)$ --- $\sigma$-алгебра с единицей $\Omega$;
+        \item для любой $\sigma$-алгебры $\mathcal{A}$
+        с той же единицей $\Omega$
+        \[
+            \chi \subset \mathcal{A}
+            \implies \sigma(\chi) \subset \mathcal{A}.
+        \]
+    \end{enumerate}
+\end{definition}
+
+\textbf{Построение:}
+\[
+    \sigma(\chi) = \bigcap_{\alpha} \mathcal{A}_\alpha,
+\]
+где $\mathcal{A}_\alpha$ --- все $\sigma$-алгебры
+с единицей $\Omega$, содержащие $\chi$.
+
+\begin{Proof}[\topicmark{Проверка построения}Проверка построения\editorialmark]
+
+\end{Proof}
+
+\question{Принцип подходящих множеств. Конечное покрытие}
+
+% lectures_08_10_sets.tex, 81-107
+\begin{task}[\topicmark{Задача}Задача]
+    Для любого $A\in R(\chi)$ существует конечное покрытие
+    элементами $\chi$:
+    \[
+        \exists A_1,\ldots,A_n\in\chi\colon
+        A\subset\bigcup_{i=1}^{n} A_i.
+    \]
+\end{task}
+
+\begin{solution}[\topicmark{Решение}Решение]
+    Рассмотрим
+    \[
+        R_0 = \left\{A\in R(\chi)\;\middle|\;
+        \exists A_1,\ldots,A_n\in\chi\colon
+        A\subset\bigcup_{i=1}^{n} A_i\right\}.
+    \]
+    Тогда
+    \[
+        R_0\subset R(\chi),\qquad
+        \chi\subset R_0,\qquad R_0\text{ --- кольцо}.
+    \]
+    \end{solution}
+\begin{solution}[\topicmark{Проверка свойств кольца}Проверка свойств кольца\editorialmark]
+
+\end{solution}
+\begin{solution}[\topicmark{Минимальность}Минимальность]
+По минимальности $R(\chi)$:
+    \[
+        R(\chi)\subset R_0
+        \quad\Longrightarrow\quad R_0=R(\chi).
+    \]
+\end{solution}
+
+\question{Открытые и замкнутые множества на прямой}
+
+\begin{definition}[\topicmark{Определения}Определения\editorialmark]
+
+\end{definition}
+
+\begin{theorem}[\topicmark{Объединения и пересечения}Объединения и пересечения\editorialmark]
+
+\end{theorem}
+
+% lectures_08_10_sets.tex, 127-172
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Любое открытое множество $A\subset\R$ представляется
+    в виде конечного или счётного дизъюнктного объединения
+    открытых интервалов:
+    \[
+        A=\bigsqcup_{i\in I}(a_i;b_i),
+        \qquad a_i,b_i\in\overline{\R},
+    \]
+    где $I$ --- не более чем счётное множество индексов.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Введём на $A$ отношение эквивалентности:
+    \[
+        x\sim y \quad\Longleftrightarrow\quad [x;y]\subset A.
+    \]
+    Здесь $[x;y]$ --- отрезок между $x$ и $y$.
+    \begin{enumerate}[label=\arabic*)]
+        \item Рефлексивность: $x\sim x$ для всех $x\in A$.
+        \item Симметричность: $x\sim y\implies y\sim x$.
+        \item Транзитивность:
+        $x\sim y$, $y\sim z\implies x\sim z$.
+    \end{enumerate}
+    Разобьём $A$ на классы эквивалентности:
+    \[
+        A=\bigsqcup_{\alpha} A_\alpha.
+    \]
+    \textbf{1. $A_\alpha$ --- открытый интервал.}
+    По определению отношения $A_\alpha$ является промежутком.
+    Пусть, например, правый конец $b$ принадлежит $A_\alpha$.
+    Тогда $b\in A_\alpha\subset A$, поэтому
+    существует $U_\eps(b)\subset A$.
+    Все точки $(b;b+\eps)$ эквивалентны $b$.
+    При достаточно малом $\eps>0$:
+    \[
+        b-\frac{\eps}{2}\sim b+\frac{\eps}{2},
+    \]
+    что противоречит тому, что $b$ --- правый конец $A_\alpha$. Для левого конца рассуждение аналогично.
+
+    \textbf{2. Классов не более чем счётное число.}
+    В каждом $(a_\alpha;b_\alpha)$ выберем рациональное число:
+    \[
+        q_\alpha\in\Q\cap(a_\alpha;b_\alpha).
+    \]
+    Интервалы не пересекаются, поэтому выбранные числа различны.
+\end{Proof}
+
+\question{Борелевская \texorpdfstring{$\sigma$}{σ}-алгебра. Порождающие системы}
+
+% lectures_08_10_sets.tex, 118-123
+\begin{definition}[\topicmark{Определение}Определение]
+    \textbf{Борелевской $\sigma$-алгеброй} на пространстве $A$
+    называется наименьшая $\sigma$-алгебра, содержащая все
+    открытые множества этого пространства.
+    Обозначение: $\mathcal{B}(A)$.
+\end{definition}
+
+% lectures_08_10_sets.tex, 176-221
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    \[
+        \begin{aligned}
+            \mathcal{B}(\R)
+            &=\sigma\bigl(\{(a;b)\}_{a,b\in\R}\bigr)
+              =\mathcal{B}_2\\
+            &=\sigma\bigl(\{[a;b]\}_{a,b\in\R}\bigr)
+              =\mathcal{B}_3\\
+            &=\sigma\bigl(\{(-\infty;x]\}_{x\in\R}\bigr)
+              =\mathcal{B}_4\\
+            &=\sigma\bigl(\{(a;b)\}_{a,b\in\Q}\bigr)
+              =\mathcal{B}_5.
+        \end{aligned}
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    \textbf{$\mathcal{B}(\R)=\mathcal{B}_4$.}
+    Так как $(x;+\infty)$ открыто, то
+    \[
+        (-\infty;x]=\R\setminus(x;+\infty)\in\mathcal{B}(\R).
+    \]
+    Следовательно, $\mathcal{B}_4\subset\mathcal{B}(\R)$.
+
+    Обратно, $(y;x]\in\mathcal{B}_4$ для всех $x,y\in\R$, и
+    \[
+        (a_i;b_i)=\bigcup_{n=1}^{\infty}
+        \left(a_i;b_i-\frac1n\right]\in\mathcal{B}_4.
+    \]
+    Неограниченные интервалы исчерпываются ограниченными. Любое открытое множество --- конечное или счётное
+    объединение интервалов. Поэтому
+    $\mathcal{B}(\R)\subset\mathcal{B}_4$.
+
+    \textbf{$\mathcal{B}_2=\mathcal{B}_5$.}
+    Очевидно, $\mathcal{B}_5\subset\mathcal{B}_2$.
+    Для любого $(a;b)$ выберем
+    \[
+        a_n,b_n\in\Q,\qquad a_n\downarrow a,
+        \qquad b_n\uparrow b.
+    \]
+    Тогда
+    \[
+        (a;b)=\bigcup_{n=1}^{\infty}(a_n;b_n)\in\mathcal{B}_5.
+    \]
+    Следовательно, $\mathcal{B}_2\subset\mathcal{B}_5$.
+\end{Proof}
+
+\begin{Proof}[\topicmark{Интервалы и отрезки}Интервалы и отрезки\editorialmark]
+
+\end{Proof}

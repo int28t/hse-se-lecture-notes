@@ -1,0 +1,102 @@
+\definecolor{fir}{HTML}{174C42}
+\definecolor{juniper}{HTML}{317466}
+\definecolor{sage}{HTML}{6A9882}
+\definecolor{goldleaf}{HTML}{BC8635}
+\definecolor{berry}{HTML}{B53142}
+\definecolor{ice}{HTML}{EDF7F5}
+\hypersetup{linkcolor=fir}
+\newcommand{\snowstar}[1]{%
+\begin{scope}[scale=#1,line cap=round]
+\foreach \a in {0,60,...,300}{
+\begin{scope}[rotate=\a]
+\draw (0,0)--(0,3.8) (-.85,3.1)--(0,2.25)--(.85,3.1);
+\end{scope}}
+\end{scope}}
+\newcommand{\sprig}[5]{%
+\begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4,line cap=round]
+\draw[fir,line width=.6pt] (0,0)--(27,0);
+\foreach \k in {0,...,16}{
+\pgfmathsetmacro{\xx}{1.45*\k}
+\pgfmathsetmacro{\len}{4.4-.15*\k}
+\foreach \sg in {-1,1}{
+\draw[#5,line width=.68pt] (\xx,0) -- ++(4.5,{\sg*\len});
+\draw[#5!65!sage,line width=.43pt] (\xx+.6,0) -- ++(4.4,{\sg*\len*.7});
+}}
+\end{scope}}
+\newcommand{\bauble}[4]{%
+\begin{scope}[shift={(#1,#2)},scale=#3]
+\draw[goldleaf,line width=.45pt] (0,-48)--(0,-6);
+\fill[goldleaf,rounded corners=.4pt] (-1.6,-7.3) rectangle (1.6,-5.7);
+\fill[#4] (0,0) circle (6.2);
+\begin{scope}
+\clip (0,0) circle (6.2);
+\fill[#4!78!black] (3,-6) arc[start angle=-60,end angle=60,radius=7] --(-2,7) .. controls (5,4) and (5,-3).. (3,-6);
+\draw[white!75!#4,line width=.55pt] (-6,-3.9) .. controls (-3,-2.9) and (3,-2.9)..(6,-3.9)
+(-6,3.9) .. controls (-3,2.9) and (3,2.9)..(6,3.9);
+\end{scope}
+\begin{scope}[draw=white,line width=.48pt]\snowstar{.68}\end{scope}
+\foreach \i in {-1,1}{\fill[white] (4.2*\i,0) circle (.44);}
+\end{scope}}
+\newcommand{\wintercorner}{%
+\bauble{13}{28}{1.08}{berry}
+\bauble{35}{25}{.74}{goldleaf}
+\bauble{56}{16}{.54}{juniper}
+\draw[fir,line width=1.6pt] (-2,14) .. controls (13,6) and (30,4)..(66,-1);
+\foreach \x/\y/\a/\s/\c in {
+-3/15/68/1/fir,0/13/48/.93/juniper,1/12/18/1.26/fir,2/12/-25/1.1/sage,
+9/9/26/.94/juniper,10/9/-20/1.13/fir,17/7/10/.95/sage,19/7/-19/1.12/juniper,
+26/5/12/1/fir,33/4/-13/1.1/sage,39/3/8/.88/juniper,45/2/-8/.94/fir,
+51/1/5/.84/sage,55/0/-3/.98/juniper,-4/13/81/1.5/juniper,-2/18/74/1.1/sage}
+{\sprig{\x}{\y}{\a}{\s}{\c}}
+\foreach \x/\y in {5/13,21/6,43/4}{
+ \fill[berry] (\x,\y) circle (1.45) ++(2.6,1) circle (1.32) ++(-2.2,1.9) circle (1.26);
+ \fill[white!75!berry] (\x-.4,\y-.45) circle (.36);}
+\foreach \x/\y/\s in {24/25/.62,47/20/.5,69/13/.55,85/7/.38,7/48/.8,15/56/.42}{
+\begin{scope}[shift={(\x,\y)},draw=juniper!60,line width=.45pt]\snowstar{\s}\end{scope}}
+\foreach \x/\y in {19/21,27/15,43/14,61/21,76/9,11/41,6/59,52/25,30/29}
+{\fill[goldleaf] (\x,\y) circle (.54);}}
+\definecolor{glacier}{HTML}{85BDDA}
+\newcommand{\edgefrost}{%
+\begin{scope}[opacity=.55,line join=round,line cap=round]
+\fill[glacier!26] (0,-17)--(1.45,-7)--(1,-5)--(4,-9)--(2,-2)--(5.5,-4)--(2.4,1)--(3.2,5)--(1.2,3)--(0,14)--cycle;
+\fill[glacier!49] (0,-9)--(1.45,-7)--(0,0)--cycle (0,0)--(4,-9)--(2,-2)--cycle (0,2)--(5.5,-4)--(2.4,1)--cycle;
+\fill[glacier!34] (0,2)--(3.2,5)--(1.2,3)--cycle (0,3)--(1.2,3)--(0,14)--cycle;
+\draw[white,line width=.32pt] (0,0)--(4,-9) (0,2)--(5.5,-4) (0,-9)--(1.45,-7)--(0,0);
+\fill[glacier!65] (3,-12)--(3.4,-10.9)--(3,-10.1)--(2.6,-11)--cycle (2.1,7)--(2.5,8)--(2.1,9.3)--(1.7,8)--cycle;
+\foreach \x/\y in {5/-7,1.9/-14,4.4/2,1.3/11,6/-5.8}{\fill[glacier] (\x,\y) circle (.18);}
+\end{scope}}
+\AddToHook{shipout/background}{%
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+\begin{scope}[shift={(0,78)}]\edgefrost\end{scope}
+\begin{scope}[shift={(210,227)},scale=-1]\edgefrost\end{scope}
+\node[anchor=east,inner sep=0pt,text=fir,font=\small\itshape] (wintername) at (189.5,286) {hse-se-lecture-notes};
+\begin{scope}[shift={(wintername.west)},x=1mm,y=1mm]
+\begin{scope}[shift={(1.2,1.35)},rotate=19]
+\fill[berry] (-2.45,.25) .. controls (-2.3,2.4) and (-2.8,3.8) .. (-4.65,2.25)
+ .. controls (-3.5,5.7) and (.9,5.55) .. (2.43,.2) -- cycle;
+\fill[berry!72!black] (-2.45,.25) .. controls (-2.35,2.3) and (-2.8,3.8) .. (-4.65,2.25)
+ .. controls (-3.35,4.35) and (-1.35,3.7) .. (-1.2,.25) -- cycle;
+\draw[white!48!berry,line cap=round,line width=.6pt] (.05,3.2) .. controls (.6,2.7) and (.96,2.1)..(1.12,1.63);
+\draw[draw=juniper!60,fill=white,line width=.4pt] (-2.56,-.56) .. controls (-1,.02) and (1,.02)..(2.56,-.56)
+ .. controls (3.15,-.6) and (3.18,.72)..(2.55,.93) .. controls (.9,1.49) and (-.9,1.49)..(-2.55,.93)
+ .. controls (-3.18,.72) and (-3.15,-.6)..cycle;
+\draw[draw=juniper!60,fill=white,line width=.4pt] (-4.55,2.19) circle (.94);
+\end{scope}
+\end{scope}
+\ifnum\value{page}=1\relax
+\wintercorner
+\begin{scope}[shift={(210,0)},xscale=-1]\wintercorner\end{scope}
+\draw[goldleaf!75,line width=.42pt] (74,26)--(98,26) (112,26)--(136,26);
+\begin{scope}[shift={(105,26)},draw=goldleaf,line width=.72pt]\snowstar{1.15}\end{scope}
+\else
+\begin{scope}[shift={(105,10)},draw=juniper!65,line width=.46pt]\snowstar{.8}\end{scope}
+\draw[goldleaf!60,line width=.36pt] (85,10)--(99,10) (111,10)--(125,10);
+\fi
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\footsnow}{\tikz[baseline=-2.7pt,x=1mm,y=1mm,draw=juniper!75,line width=.47pt]{\snowstar{.63}}}
+\fancypagestyle{plain}{%
+\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\hyperlink{contents}{\fcolorbox{remark_frame}{remark_back}{\strut\footnotesize Вернуться к содержанию}}}
+\fancyfoot[C]{\footsnow\quad\textcolor{fir}{\thepage}\quad\footsnow}}

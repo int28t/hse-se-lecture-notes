@@ -1,0 +1,571 @@
+
+\question{Мера на полукольце. Свойства}
+
+% lecture_12_measures.tex, 7-73
+\begin{definition}[\topicmark{Определение}Определение]
+    Пусть $S$ --- полукольцо подмножеств некоторого множества $X$.
+    \textbf{Мерой на полукольце} $S$ называется функция
+    $m\colon S\to[0;+\infty)$, удовлетворяющая условию
+    \textbf{конечной аддитивности}: если
+    \[
+        A=\bigsqcup_{i=1}^{n}A_i,\qquad A,A_1,\ldots,A_n\in S,
+    \]
+    то
+    \[
+        m(A)=\sum_{i=1}^{n}m(A_i).
+    \]
+    Знак $\bigsqcup$ обозначает объединение попарно
+    непересекающихся множеств.
+\end{definition}
+
+\begin{theorem}[\topicmark{Мера пустого множества}Мера пустого множества]
+    $m(\varnothing)=0$.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Из $\varnothing=\varnothing\sqcup\varnothing$ следует
+    $m(\varnothing)=2m(\varnothing)$. Поскольку мера конечна,
+    $m(\varnothing)=0$.
+\end{Proof}
+
+\begin{theorem}[\topicmark{Монотонность}Монотонность]
+    Если $A,B\in S$ и $A\subseteq B$, то $m(A)\leq m(B)$.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    По свойству полукольца
+    \[
+        B\setminus A=\bigsqcup_{j=1}^{k}C_j,\qquad C_j\in S.
+    \]
+    Следовательно,
+    \[
+        B=A\sqcup\bigsqcup_{j=1}^{k}C_j,
+        \qquad m(B)=m(A)+\sum_{j=1}^{k}m(C_j)\geq m(A).
+    \]
+\end{Proof}
+
+\begin{theorem}[\topicmark{Формула включений--исключений}Формула включений--исключений]
+    Если $A,B,A\cup B\in S$, то
+    \[
+        m(A\cup B)=m(A)+m(B)-m(A\cap B).
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Представим $B\setminus A=\bigsqcup_{j=1}^{k}C_j$, где $C_j\in S$.
+    Тогда
+    \[
+        B=(A\cap B)\sqcup\bigsqcup_{j=1}^{k}C_j,
+        \qquad A\cup B=A\sqcup\bigsqcup_{j=1}^{k}C_j.
+    \]
+    По конечной аддитивности
+    \[
+        m(B)=m(A\cap B)+\sum_{j=1}^{k}m(C_j),\qquad
+        m(A\cup B)=m(A)+\sum_{j=1}^{k}m(C_j).
+    \]
+    Исключая сумму, получаем требуемое равенство.
+\end{Proof}
+
+\question{Мера Лебега--Стилтьеса на полупромежутках}
+
+% lecture_12_measures.tex, 77-125
+Рассмотрим полукольцо
+\[
+    S=\{\varnothing,\R\}\cup\{(a;b]\colon a<b\}
+      \cup\{(-\infty;b]\colon b\in\R\}
+      \cup\{(a;+\infty)\colon a\in\R\}.
+\]
+Здесь $R(S)$ --- наименьшее кольцо, содержащее $S$,
+а $\sigma(S)=\mathcal{B}(\R)$. Схема продолжения меры:
+\[
+    S\ \longrightarrow\ R(S)\ \longrightarrow\ \sigma(S).
+\]
+
+\begin{definition}[\topicmark{Определение}Определение]
+    Пусть $F\colon\R\to\R$ ограничена, не убывает и непрерывна справа.
+    Положим
+    \[
+        F(-\infty)=\lim_{x\to-\infty}F(x),\qquad
+        F(+\infty)=\lim_{x\to+\infty}F(x).
+    \]
+    \textbf{Мера Лебега--Стилтьеса на полукольце} $S$, порождённая $F$,
+    задаётся равенствами
+    \[
+        \begin{aligned}
+            m(\varnothing)&=0,\\
+            m((a;b])&=F(b)-F(a),\\
+            m((a;+\infty))&=F(+\infty)-F(a),\\
+            m((-\infty;b])&=F(b)-F(-\infty),\\
+            m(\R)&=F(+\infty)-F(-\infty).
+        \end{aligned}
+    \]
+\end{definition}
+
+\begin{Proof}[\topicmark{Неотрицательность и конечная аддитивность}Неотрицательность и конечная аддитивность]
+    Неотрицательность следует из монотонности $F$.
+    Пусть $(a;b]=\bigsqcup_{j=1}^{k}(a_j;b_j]$.
+    Упорядочим промежутки слева направо. Тогда
+    \[
+        a_1=a,\qquad b_k=b,\qquad b_j=a_{j+1}\quad(1\leq j<k).
+    \]
+    Следовательно,
+    \[
+        \sum_{j=1}^{k}m((a_j;b_j])
+        =\sum_{j=1}^{k}\bigl(F(b_j)-F(a_j)\bigr)
+        =F(b)-F(a)=m((a;b]).
+    \]
+    Для неограниченных промежутков вычисление аналогично,
+    с использованием $F(-\infty)$ и $F(+\infty)$.
+\end{Proof}
+
+\question{Счётная аддитивность. Пример конечно-аддитивной меры}
+
+% lecture_12_measures.tex, 129-168
+\begin{definition}[\topicmark{Определение}Определение]
+    Мера $m$, заданная на системе множеств $\mathcal{X}$,
+    называется \textbf{$\sigma$-аддитивной}, если из условий
+    \[
+        A=\bigsqcup_{i=1}^{\infty}A_i,
+        \qquad A,A_1,A_2,\ldots\in\mathcal{X}
+    \]
+    следует
+    \[
+        m(A)=\sum_{i=1}^{\infty}m(A_i).
+    \]
+\end{definition}
+
+\begin{example}[\topicmark{Контрпример}Конечная аддитивность без $\sigma$-аддитивности]
+    Пусть $S$ состоит из пустого множества и множеств $I\cap\Q$,
+    где $I\subseteq[0;1]$ --- промежуток с концами $a,b$
+    (любого типа, включая одноточечные промежутки).
+    Положим
+    \[
+        m(I\cap\Q)=b-a,\qquad m(\varnothing)=0.
+    \]
+    Эта функция неотрицательна и конечно аддитивна.
+    Для каждого $q\in\Q\cap[0;1]$ имеем
+    \[
+        \{q\}\in S,\qquad m(\{q\})=0.
+    \]
+    Перечислим рациональные числа отрезка:
+    $\Q\cap[0;1]=\{q_1,q_2,\ldots\}$. Тогда
+    \[
+        \Q\cap[0;1]=\bigsqcup_{i=1}^{\infty}\{q_i\},
+    \]
+    однако
+    \[
+        m(\Q\cap[0;1])=1
+        \ne\sum_{i=1}^{\infty}m(\{q_i\})=0.
+    \]
+    Следовательно, $m$ не является $\sigma$-аддитивной.
+\end{example}
+
+\begin{Proof}[\topicmark{Проверка конечной аддитивности}Проверка конечной аддитивности\editorialmark]
+
+\end{Proof}
+
+\question{Непрерывность меры сверху и снизу}
+
+% lecture_09_probability.tex, 3-104
+\begin{definition}[\topicmark{Определение}Определение]
+    $(\Omega,\mathcal{F},\Pr)$ --- вероятностная (колмогоровская)
+    тройка, или вероятностное пространство.
+\end{definition}
+
+\begin{definition}[\topicmark{1. сигма-аддитивность}1. $\sigma$-аддитивность]
+    Мера $\Pr$ называется \textbf{$\sigma$-аддитивной}, если
+    для попарно непересекающихся $A_i\in\mathcal{F}$
+    \[
+        \Pr\left(\bigsqcup_{i=1}^{\infty}A_i\right)
+        =\sum_{i=1}^{\infty}\Pr(A_i).
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{2. Непрерывность снизу}2. Непрерывность снизу]
+    Мера $\Pr$ называется \textbf{непрерывной снизу}, если
+    для любой неубывающей последовательности
+    $A_i\in\mathcal{F}$, $A_i\subset A_{i+1}$,
+    \[
+        A=\bigcup_{i=1}^{\infty}A_i
+        \quad\Longrightarrow\quad
+        \Pr(A)=\lim_{i\to\infty}\Pr(A_i).
+    \]
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[draw=teal!55!black,text=teal!35!black,line width=.8pt]
+  \draw[fill=teal!9] (0,0) ellipse (3.15 and 1.55);
+  \draw[fill=teal!19] (-.42,0) ellipse (2.12 and 1.10);
+  \draw[fill=teal!33] (-.84,0) ellipse (1.09 and .65);
+  \node at (-.84,0) {$A_1$};
+  \node at (.97,0) {$A_2$};
+  \node at (2.41,0) {$A_3$};
+  \node[right] at (3.8,0) {$A_n\uparrow A=\displaystyle\bigcup_{n=1}^{\infty}A_n$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}[\topicmark{3. Непрерывность сверху}3. Непрерывность сверху]
+    Мера $\Pr$ называется \textbf{непрерывной сверху}, если
+    для любой невозрастающей последовательности
+    $B_i\in\mathcal{F}$, $B_i\supset B_{i+1}$,
+    \[
+        B=\bigcap_{i=1}^{\infty}B_i
+        \quad\Longrightarrow\quad
+        \Pr(B)=\lim_{i\to\infty}\Pr(B_i).
+    \]
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[draw=teal!55!black,text=teal!35!black,line width=.8pt]
+  \draw[fill=teal!9] (0,0) ellipse (3.15 and 1.55);
+  \draw[fill=teal!19] (.42,0) ellipse (2.12 and 1.10);
+  \draw[dashed,fill=teal!39] (.84,0) ellipse (1.09 and .65);
+  \node at (-2.41,0) {$B_1$};
+  \node at (-.97,0) {$B_2$};
+  \node at (.84,0) {$B$};
+  \node[right] at (3.8,0) {$B_n\downarrow B=\displaystyle\bigcap_{n=1}^{\infty}B_n$};
+\end{tikzpicture}
+\end{center}
+
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Для конечно-аддитивной вероятности на $\sigma$-алгебре условия
+    1, 2 и 3 эквивалентны:
+    \[
+        \text{$\sigma$-аддитивность}
+        \quad\Longleftrightarrow\quad
+        \text{непрерывность снизу}
+        \quad\Longleftrightarrow\quad
+        \text{непрерывность сверху}.
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Переход от 1 к 3}Переход от 1 к 3]
+    Пусть $B_i\supset B_{i+1}$. Положим
+    \[
+        A_i=B_i\setminus B_{i+1},
+        \qquad B=\bigcap_{i=1}^{\infty}B_i.
+    \]
+    
+    Имеем
+    \[
+        \left(\bigsqcup_{i=1}^{\infty}A_i\right)\sqcup B=B_1.
+    \]
+    По $\sigma$-аддитивности
+    \[
+        \sum_{i=1}^{\infty}\Pr(A_i)+\Pr(B)=\Pr(B_1),
+        \qquad \Pr(A_i)=\Pr(B_i)-\Pr(B_{i+1}).
+    \]
+    Следовательно,
+    \[
+        \lim_{n\to\infty}
+        \underbrace{\sum_{i=1}^{n}
+        \bigl(\Pr(B_i)-\Pr(B_{i+1})\bigr)}
+        _{\Pr(B_1)-\Pr(B_{n+1})}
+        +\Pr(B)=\Pr(B_1).
+    \]
+    Значит,
+    \[
+        \Pr(B_1)-\lim_{n\to\infty}\Pr(B_{n+1})
+        +\Pr(B)=\Pr(B_1),
+    \]
+    откуда $\Pr(B)=\lim_{n\to\infty}\Pr(B_{n+1})$.
+\end{Proof}
+
+\begin{Proof}[\topicmark{Переход от 3 к 2}Переход от 3 к 2\editorialmark]
+
+\end{Proof}
+
+\begin{Proof}[\topicmark{Переход от 2 к 1}Переход от 2 к 1\editorialmark]
+
+\end{Proof}
+
+\question{Продолжение меры с полукольца на наименьшее кольцо}
+
+% lecture_12_measures.tex, 174-236
+Пусть $m\colon S\to[0;+\infty)$ --- мера на полукольце $S$.
+Кольцо $R(S)$ состоит из конечных попарно непересекающихся
+объединений элементов $S$:
+\[
+    R(S)=\left\{\bigsqcup_{i=1}^{n}A_i\colon
+        n\in\N,\ A_i\in S\right\}.
+\]
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Для $B\in R(S)$ выберем представление
+    $B=\bigsqcup_{i=1}^{n}A_i$, где $A_i\in S$, и положим
+    \[
+        \gamma(B)=\sum_{i=1}^{n}m(A_i).
+    \]
+    Тогда $\gamma$ определена корректно, является мерой на $R(S)$
+    и продолжает $m$:
+    \[
+        \gamma(B)=m(B)\qquad\forall B\in S.
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{Независимость от представления}Независимость от представления]
+    Пусть
+    \[
+        B=\bigsqcup_{i=1}^{n}A_i=\bigsqcup_{j=1}^{k}C_j,
+        \qquad A_i,C_j\in S.
+    \]
+    Положим $D_{ij}=A_i\cap C_j\in S$. Тогда
+    \[
+        A_i=\bigsqcup_{j=1}^{k}D_{ij},\qquad
+        C_j=\bigsqcup_{i=1}^{n}D_{ij}.
+    \]
+    По конечной аддитивности $m$ имеем
+    \[
+        \begin{aligned}
+            \sum_{i=1}^{n}m(A_i)
+            &=\sum_{i=1}^{n}\sum_{j=1}^{k}m(D_{ij})\\
+            &=\sum_{j=1}^{k}\sum_{i=1}^{n}m(D_{ij})
+              =\sum_{j=1}^{k}m(C_j).
+        \end{aligned}
+    \]
+    Следовательно, значение $\gamma(B)$ не зависит от выбора разбиения.
+\end{Proof}
+
+\begin{Proof}[\topicmark{Аддитивность продолжения}Конечная аддитивность и продолжение исходной меры]
+    Неотрицательность $\gamma$ следует из неотрицательности $m$.
+    Пусть
+    \[
+        B=\bigsqcup_{k=1}^{r}B_k,\qquad B_k\in R(S).
+    \]
+    Представим каждое $B_k$ в виде
+    \[
+        B_k=\bigsqcup_{j=1}^{n_k}E_{kj},\qquad E_{kj}\in S.
+    \]
+    Все множества $E_{kj}$ попарно не пересекаются, поэтому
+    \[
+        \gamma(B)=\sum_{k=1}^{r}\sum_{j=1}^{n_k}m(E_{kj})
+                 =\sum_{k=1}^{r}\gamma(B_k).
+    \]
+    Если $B\in S$, можно выбрать представление из одного множества;
+    тогда $\gamma(B)=m(B)$.
+\end{Proof}
+
+\question{Субаддитивность и супераддитивность}
+
+% lecture_14_additivity.tex, 6-32
+Пусть $\mathcal X$ --- система подмножеств некоторого множества,
+а $m\colon\mathcal X\to[0;+\infty)$ --- неотрицательная функция.
+
+\begin{definition}[\topicmark{Субаддитивность}Субаддитивность]
+    Функция $m$ называется \textbf{субаддитивной}, если для любых
+    $A,A_1,\ldots,A_n\in\mathcal X$
+    \[
+        A\subseteq\bigcup_{i=1}^{n}A_i
+        \quad\Longrightarrow\quad
+        m(A)\leq\sum_{i=1}^{n}m(A_i).
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{Супераддитивность}Супераддитивность]
+    Функция $m$ называется \textbf{супераддитивной}, если для любых
+    $B,B_1,\ldots,B_r\in\mathcal X$, где $B_j$ попарно не пересекаются,
+    \[
+        \bigsqcup_{j=1}^{r}B_j\subseteq B
+        \quad\Longrightarrow\quad
+        \sum_{j=1}^{r}m(B_j)\leq m(B).
+    \]
+\end{definition}
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Любая мера на полукольце $S$ субаддитивна и супераддитивна.
+\end{theorem}
+
+\begin{lemma}[\topicmark{Замельчение}Замельчение\editorialmark]
+
+\end{lemma}
+
+% lecture_14_additivity.tex, 34-73
+\begin{Proof}[\topicmark{Первая оценка}Субаддитивность]
+    Пусть $A\subseteq\bigcup_{i=1}^{n}A_i$, где $A,A_i\in S$.
+    По лемме о замельчении существует конечное семейство попарно
+    непересекающихся множеств $C_j\in S$, для которого
+    \[
+        A=\bigsqcup_{j\in I}C_j,\qquad
+        A_i=\bigsqcup_{j\in I_i}C_j.
+    \]
+    Каждое $C_j$, входящее в разбиение $A$, входит хотя бы в одно разбиение
+    $A_i$. Поэтому по конечной аддитивности и неотрицательности
+    \[
+        m(A)=\sum_{j\in I}m(C_j)
+        \leq\sum_{i=1}^{n}\sum_{j\in I_i}m(C_j)
+        =\sum_{i=1}^{n}m(A_i).
+    \]
+\end{Proof}
+
+\begin{Proof}[\topicmark{Вторая оценка}Супераддитивность]
+    По свойствам полукольца найдутся попарно непересекающиеся $D_k\in S$:
+    \[
+        B\setminus\bigsqcup_{j=1}^{r}B_j
+        =\bigsqcup_{k=1}^{\ell}D_k,\qquad D_k\in S.
+    \]
+    По аддитивности $m(B)=\sum_{j=1}^{r}m(B_j)+\sum_{k=1}^{\ell}m(D_k)
+    \geq\sum_{j=1}^{r}m(B_j)$.
+\end{Proof}
+
+\begin{theorem}[\topicmark{Обратное утверждение}Обратное утверждение]
+    Если неотрицательная функция $m$ на полукольце $S$ субаддитивна
+    и супераддитивна, то она конечно аддитивна, то есть является мерой.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    При $A=\bigsqcup_{i=1}^{n}A_i$, $A,A_i\in S$, два свойства дают
+    \[
+        m(A)\leq\sum_{i=1}^{n}m(A_i)\leq m(A).
+    \]
+    Следовательно, обе оценки обращаются в равенство.
+\end{Proof}
+
+\question{Счётные аналоги. Критерий счётной аддитивности}
+
+% lecture_14_additivity.tex, 76-157
+\begin{definition}[\topicmark{сигма-субаддитивность}$\sigma$-субаддитивность]
+    Функция $m$ называется \textbf{$\sigma$-субаддитивной}, если для любых
+    $A,A_1,A_2,\ldots\in\mathcal X$
+    \[
+        A\subseteq\bigcup_{i=1}^{\infty}A_i
+        \quad\Longrightarrow\quad
+        m(A)\leq\sum_{i=1}^{\infty}m(A_i).
+    \]
+\end{definition}
+
+\begin{definition}[\topicmark{сигма-супераддитивность}$\sigma$-супераддитивность]
+    Функция $m$ называется \textbf{$\sigma$-супераддитивной}, если для любых
+    $B,B_1,B_2,\ldots\in\mathcal X$, где $B_j$ попарно не пересекаются,
+    \[
+        \bigsqcup_{j=1}^{\infty}B_j\subseteq B
+        \quad\Longrightarrow\quad
+        \sum_{j=1}^{\infty}m(B_j)\leq m(B).
+    \]
+\end{definition}
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Любая мера на полукольце $S$ является $\sigma$-супераддитивной.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    Если $\bigsqcup_{j=1}^{\infty}B_j\subseteq B$, то для каждого $n\in\N$
+    \[
+        \bigsqcup_{j=1}^{n}B_j\subseteq B,
+        \qquad\sum_{j=1}^{n}m(B_j)\leq m(B).
+    \]
+    Переходя к пределу при $n\to\infty$, получаем требуемое неравенство.
+\end{Proof}
+
+\begin{theorem}[\topicmark{Критерий}Критерий]
+    Для меры $m$ на полукольце $S$ справедлива эквивалентность
+    \[
+        m\text{ является }\sigma\text{-субаддитивной}
+        \quad\Longleftrightarrow\quad
+        m\text{ является }\sigma\text{-аддитивной}.
+    \]
+\end{theorem}
+
+\begin{Proof}[\topicmark{\texorpdfstring{$\Rightarrow$}{⇒}}$\Rightarrow$]
+    Пусть $m$ является $\sigma$-субаддитивной. Если
+    $A=\bigsqcup_{i=1}^{\infty}A_i$, где $A,A_i\in S$, то
+    по $\sigma$-субаддитивности и $\sigma$-супераддитивности
+    \[
+        m(A)\leq\sum_{i=1}^{\infty}m(A_i)\leq m(A).
+    \]
+    Значит, $m(A)=\sum_{i=1}^{\infty}m(A_i)$.
+\end{Proof}
+
+\begin{Proof}[\topicmark{\texorpdfstring{$\Leftarrow$}{⇐}}$\Leftarrow$]
+    Пусть $m$ является $\sigma$-аддитивной и
+    $A\subseteq\bigcup_{i=1}^{\infty}A_i$, где $A,A_i\in S$.
+    Положим $A_i'=A\cap A_i\in S$. Тогда
+    \[
+        A=\bigcup_{i=1}^{\infty}A_i',\qquad m(A_i')\leq m(A_i).
+    \]
+    Исключим из каждого множества уже учтённые части. Для $i\geq2$
+    представим
+    \[
+        A_i'\setminus\bigcup_{k=1}^{i-1}A_k'
+        =\bigsqcup_{j=1}^{r_i}B_{ij},\qquad B_{ij}\in S.
+    \]
+    Все полученные множества попарно не пересекаются, и
+    \[
+        A=A_1'\sqcup\bigsqcup_{i=2}^{\infty}
+                       \bigsqcup_{j=1}^{r_i}B_{ij}.
+    \]
+    По конечной супераддитивности
+    $\sum_{j=1}^{r_i}m(B_{ij})\leq m(A_i')$.
+    Поэтому по $\sigma$-аддитивности
+    \[
+        \begin{aligned}
+            m(A)
+            &=m(A_1')+\sum_{i=2}^{\infty}\sum_{j=1}^{r_i}m(B_{ij})\\
+            &\leq\sum_{i=1}^{\infty}m(A_i')
+             \leq\sum_{i=1}^{\infty}m(A_i).
+        \end{aligned}
+    \]
+\end{Proof}
+
+\question{Счётная аддитивность меры Лебега--Стилтьеса}
+
+% lecture_14_additivity.tex, 161-213
+Пусть $S$ --- полукольцо промежутков, введённое ранее, а
+$F\colon\R\to\R$ ограничена, не убывает и непрерывна справа.
+Мера $m$ задаётся равенством $m((a;b])=F(b)-F(a)$
+с соответствующими предельными формулами для неограниченных промежутков.
+
+\begin{theorem}[\topicmark{Теорема}Теорема]
+    Мера Лебега--Стилтьеса $m$ на полукольце $S$ является
+    $\sigma$-аддитивной.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство на промежутке}Счётная субаддитивность на ограниченном промежутке]
+    По доказанному критерию достаточно проверить $\sigma$-субаддитивность.
+    Пусть
+    \[
+        (a;b]\subseteq\bigcup_{i=1}^{\infty}(a_i;b_i].
+    \]
+    Зафиксируем $\eps>0$. По непрерывности $F$ справа выберем
+    $a'\in(a;b)$ и $b_i'>b_i$ так, чтобы
+    \[
+        F(a')-F(a)<\frac\eps2,\qquad
+        F(b_i')-F(b_i)<\frac{\eps}{2^{i+1}}.
+    \]
+    Открытые интервалы $(a_i;b_i')$ покрывают отрезок $[a';b]$.
+    По лемме Гейне--Бореля существует конечное подпокрытие
+    с множеством индексов $I\subset\N$:
+    \[
+        [a';b]\subseteq\bigcup_{i\in I}(a_i;b_i').
+    \]
+    Следовательно, $(a';b]\subseteq\bigcup_{i\in I}(a_i;b_i']$.
+    По конечной субаддитивности
+    \[
+        \begin{aligned}
+            F(b)-F(a')
+            &\leq\sum_{i\in I}\bigl(F(b_i')-F(a_i)\bigr)\\
+            &\leq\sum_{i=1}^{\infty}
+                 \left(F(b_i)-F(a_i)+\frac{\eps}{2^{i+1}}\right)\\
+            &=\sum_{i=1}^{\infty}m((a_i;b_i])+\frac\eps2.
+        \end{aligned}
+    \]
+    Прибавляя $F(a')-F(a)<\eps/2$, получаем
+    \[
+        m((a;b])\leq\sum_{i=1}^{\infty}m((a_i;b_i])+\eps.
+    \]
+    Устремляя $\eps$ к нулю, получаем требуемое неравенство.
+\end{Proof}
+
+\begin{remark}[\topicmark{Неограниченные промежутки}Неограниченные промежутки]
+    Для покрытия лучами используется то же рассуждение с открытыми лучами.
+    Если покрываемый промежуток неограничен, сначала рассматривают его
+    пересечение с $(-M;M]$, затем переходят к пределу при $M\to\infty$
+    по формулам через $F(-\infty)$ и $F(+\infty)$.
+\end{remark}
+
+\begin{theorem}[\topicmark{Счётная аддитивность продолжения}Счётная аддитивность продолжения]
+Пусть $m$ есть $\sigma$-аддитивная мера на полукольце $S$. Тогда её продолжение $\gamma$ на $R(S)$ из \gotoq{2e} также $\sigma$-аддитивно.
+\end{theorem}
+
+\begin{Proof}[\topicmark{Наследование счётной аддитивности}Наследование счётной аддитивности\editorialmark]
+
+\end{Proof}
