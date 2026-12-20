@@ -14,15 +14,14 @@ F(0)=1,\quad F(1)=2,\quad F(h)=F(h-1)+F(h-2)+1.
 \end{theorem}
 
 \textbf{Повороты.} Пусть $z$ --- первая несбалансированная вершина при подъёме от места вставки. Левый поворот вокруг $z$ поднимает его правого ребёнка $y$, бывшее левое поддерево $y$ становится правым поддеревом $z$. Правый поворот симметричен. Порядок inorder сохраняется.
-\begin{center}
+\begin{diagramblock}
 \treepic{\node{$z$} child{node{$A$}} child{node{$y$} child{node{$B$}} child{node{$C$}}};}
 \quad$\xrightarrow{\text{левый}(z)}$\quad
 \treepic{\node{$y$} child{node{$z$} child{node{$A$}} child{node{$B$}}} child{node{$C$}};}
-\end{center}
+\end{diagramblock}
 
 \begin{example}[Четыре случая восстановления баланса после вставки]
-Для каждого случая показано поддерево до исправления и указаны повороты.
-\begin{center}
+\begin{diagramblock}
 \begin{tabular}{cccc}
 LL & RR & LR & RL\\[2pt]
 \treepic{\node{30} child{node{20} child{node{10}} child[missing]} child[missing];} &
@@ -35,11 +34,15 @@ LL & RR & LR & RL\\[2pt]
 \smallskip
 Результат во всех случаях \quad
 \treepic{\node{20} child{node{10}} child{node{30}};}
-\end{center}
-Поворот выбирается по знаку $bf(z)$ и знаку фактора более высокого ребёнка. Для $bf(z)=2$ при $bf(z.left)\geq0$ нужен LL, иначе LR. Для $bf(z)=-2$ при $bf(z.right)\leq0$ нужен RR, иначе RL.
+\end{diagramblock}
+Поворот выбираем по факторам $z$ и более высокого ребёнка:
+\begin{itemize}
+\item $bf(z)=2$: LL при $bf(z.left)\geq0$, иначе LR.
+\item $bf(z)=-2$: RR при $bf(z.right)\leq0$, иначе RL.
+\end{itemize}
 \end{example}
 
-\textbf{Вставка.} Вставляем ключ как в обычное BST, пересчитываем высоты снизу вверх, исправляем первый дисбаланс. После поворота пересчитываем высоты сначала опущенной, затем поднятой вершины. При вставке хватает одного простого или двойного поворота. При удалении иногда нужно балансировать несколько предков.
+\textbf{Вставка.} Вставляем ключ как в BST. Снизу вверх обновляем высоты и исправляем первый дисбаланс. После поворота обновляем сначала опущенную, затем поднятую вершину. При вставке достаточно одного простого или двойного поворота, при удалении иногда балансируем несколько предков.
 
 \begin{remark}[Соотношение AVL и красно-чёрных деревьев]
 У AVL ограничена разность высот детей, у RB --- чёрная высота и последовательности красных вершин. Граница высоты RB слабее: $h<2\log_2(n+1)$.
@@ -47,7 +50,7 @@ LL & RR & LR & RL\\[2pt]
 \end{remark}
 
 \begin{example}[Построим AVL по последовательности $30,10,20,40,50,5,4$]
-\begin{center}
+\begin{diagramblock}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cccc}
 \treepic{\node{30};} &
@@ -79,7 +82,7 @@ LL & RR & LR & RL\\[2pt]
 \treepic{\node{20} child{node{5} child{node{4}} child{node{10}}} child{node{40} child{node{30}} child{node{50}}};}\\
 7. Вставка 4 (LL у 10) & После LL
 \end{tabular}
-\end{center}
+\end{diagramblock}
 На шаге 3 выполняется левый поворот вокруг 10, затем правый вокруг 30. На шаге 5 левый вокруг 30, на шаге 7 правый вокруг 10. У корня итогового дерева оба поддерева высоты 1.
 \end{example}
 
@@ -111,7 +114,7 @@ LL & RR & LR & RL\\[2pt]
 После восстановления корень всегда перекрашиваем в чёрный. Поворотов при одной вставке не больше двух.
 
 \begin{example}[Вставим 1, 0, 3 в заданное RB-дерево]
-\begin{center}
+\begin{diagramblock}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{ccc}
 \treepic{\node[bvertex]{10} child{node[rvertex]{5}} child{node[rvertex]{15}};} &
@@ -137,18 +140,18 @@ LL & RR & LR & RL\\[2pt]
 \begin{minipage}{.50\linewidth}
 Итог: перекраска 0 и 5 в чёрный, 1 в красный. Родитель вершины 1 чёрный, дальнейшего конфликта нет.
 \end{minipage}
-\end{center}
+\end{diagramblock}
 \end{example}
 
 \begin{example}[Чёрный дядя и LR]
 Вставляем 7 под красную 5 в дерево с чёрным корнем 10. Выполняем левый поворот вокруг 5, затем перекрашиваем 7 в чёрный, 10 в красный и поворачиваем 10 вправо.
-\begin{center}
+\begin{diagramblock}
 \treepic{\node[bvertex]{10} child{node[rvertex]{5} child[missing] child{node[rvertex]{7}}} child[missing];}
 \quad$\longrightarrow$\quad
 \treepic{\node[bvertex]{10} child{node[rvertex]{7} child{node[rvertex]{5}} child[missing]} child[missing];}
 \quad$\longrightarrow$\quad
 \treepic{\node[bvertex]{7} child{node[rvertex]{5}} child{node[rvertex]{10}};}
-\end{center}
+\end{diagramblock}
 \end{example}
 
 \begin{definition}[Левостороннее RB (LLRB), вариант из лекции]
@@ -162,7 +165,7 @@ LL & RR & LR & RL\\[2pt]
 \end{definition}
 
 \begin{example}[Вставка 7 в заданное LLRB с корнем 10 и красным левым ребёнком 5]
-\begin{center}
+\begin{diagramblock}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cccc}
 \treepic{\node[bvertex]{10} child{node[rvertex]{5} child[missing] child{node[rvertex]{7}}} child[missing];} &
@@ -172,19 +175,19 @@ LL & RR & LR & RL\\[2pt]
 Вставка 7 & Левый(5) & Правый(10) & Инверсия цветов
 \end{tabular}
 \end{adjustbox}
-\end{center}
+\end{diagramblock}
 На последнем шаге 5 и 10 становятся чёрными, 7 становится красным, затем его красим в чёрный как корень дерева.
 \end{example}
 
 \begin{remark}[Связь с AVL]
 AVL допускает RB-раскраску. В следующем RB-дереве условие AVL нарушено.
-\begin{center}
+\begin{diagramblock}
 \treepic{\node[bvertex]{4} child{node[bvertex]{2}} child{node[rvertex]{8} child{node[bvertex]{6} child{node[rvertex]{5}} child[missing]} child{node[bvertex]{10}}};}
 \qquad
 \begin{minipage}{.44\linewidth}
 На всех путях от корня до NIL по три чёрные вершины (с корнем и NIL), красный узел имеет чёрных детей. Однако $h(left)=0$, $h(right)=2$, $bf(4)=-2$.
 \end{minipage}
-\end{center}
+\end{diagramblock}
 \end{remark}
 
 \question{2--3 и 2--3--4 деревья. Преобразование в красно-чёрное}{\lecturepdf{11}{09}, с.~50--83, \practice{11}{10}}
@@ -200,39 +203,39 @@ AVL допускает RB-раскраску. В следующем RB-дере�
 
 \begin{example}[Вставка в 2--3 дерево]
 Начнём с заданного дерева и вставим $15,27$.
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[level distance=1cm,sibling distance=2.6cm,every node/.style={multi}]
 \node{$20\mid40$} child{node{$5\mid10$}} child{node{$25\mid30$}} child{node{$50\mid60$}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 \begin{enumerate}
 \item Вставка 15 в левый лист создаёт временный узел $[5,10,15]$. Поднимаем 10 в родителя, разделив лист на $[5]$ и $[15]$. Корень переполнен: $[10,20,40]$.
 \item Расщепляем корень по 20. Получаются новый корень $[20]$ и дети $[10]$, $[40]$:
 \end{enumerate}
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[level distance=9mm,level 1/.style={sibling distance=5cm},level 2/.style={sibling distance=2.4cm},every node/.style={multi}]
 \node{20} child{node{10} child{node{5}} child{node{15}}} child{node{40} child{node{$25\mid30$}} child{node{$50\mid60$}}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 \begin{enumerate}[resume]
 \item Вставка 27 создаёт $[25,27,30]$. Поднимаем 27 в $[40]$, расщепляем лист. Итог:
 \end{enumerate}
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[level distance=9mm,level 1/.style={sibling distance=6cm},level 2/.style={sibling distance=2cm},every node/.style={multi}]
 \node{20} child{node{10} child{node{5}} child{node{15}}} child{node{$27\mid40$} child{node{25}} child{node{30}} child{node{$50\mid60$}}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 \end{example}
 
 \begin{example}[Вставка в 2--3--4 дерево]
 Дано $[20]$ с листьями $[5,10,15]$ и $[25,30]$. Вставим 12 и 27, используя предварительное расщепление полного узла.
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[sibling distance=3.5cm,level distance=9mm,every node/.style={multi}]
 \node{20} child{node{$5\mid10\mid15$}} child{node{$25\mid30$}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 Перед спуском к левому листу поднимаем его медиану 10. После расщепления вставляем 12 в средний лист $[15]$. Затем 27 попадает в правый лист.
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[sibling distance=2.7cm,level distance=9mm,every node/.style={multi}]
 \node{$10\mid20$} child{node{5}} child{node{$12\mid15$}} child{node{$25\mid30$}};
 \end{tikzpicture}
@@ -240,12 +243,12 @@ AVL допускает RB-раскраску. В следующем RB-дере�
 \begin{tikzpicture}[sibling distance=2.7cm,level distance=9mm,every node/.style={multi}]
 \node{$10\mid20$} child{node{5}} child{node{$12\mid15$}} child{node{$25\mid27\mid30$}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 \end{example}
 
 \begin{theorem}[Соответствие красно-чёрному дереву]
 Каждая многоключевая вершина превращается в малое бинарное поддерево. Чёрная вершина представляет начало блока, красные дети --- дополнительные ключи того же блока.
-\begin{center}
+\begin{diagramblock}
 \begin{tabular}{ccc}
 $[a]$ & $[a,b]$ & $[a,b,c]$\\
 \treepic{\node[bvertex]{$a$};} &
@@ -253,13 +256,13 @@ $[a]$ & $[a,b]$ & $[a,b,c]$\\
 \treepic{\node[bvertex]{$b$} child{node[rvertex]{$a$}} child{node[rvertex]{$c$}};}\\
 2-узел & 3-узел & 4-узел
 \end{tabular}
-\end{center}
+\end{diagramblock}
 Поддеревья присоединяем в порядке интервалов (inorder). У 3-узла допустим и зеркальный вариант: $a$ чёрный с красным правым ребёнком $b$ (в общем RB). Для LLRB выбираем больший ключ чёрным, меньший красным слева. Обратное преобразование --- склейка красных детей с чёрным родителем. Каждый узел многопутевого дерева добавляет ровно одну чёрную вершину на любом пути через него. Поэтому общая глубина листьев даёт равную чёрную высоту. Красные вершины внутри блока имеют чёрных потомков из соседних блоков (или NIL).
 \end{theorem}
 
 \begin{example}[Преобразование результатов предыдущих вставок]
 Для 2--3 дерева итоговый LLRB (после вставки 27):
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[tree,level 1/.style={sibling distance=5cm},level 2/.style={sibling distance=2.3cm},level 3/.style={sibling distance=1.2cm}]
 \node[bvertex]{20}
  child{node[bvertex]{10} child{node[bvertex]{5}} child{node[bvertex]{15}}}
@@ -267,22 +270,22 @@ $[a]$ & $[a,b]$ & $[a,b,c]$\\
   child{node[rvertex]{27} child{node[bvertex]{25}} child{node[bvertex]{30}}}
   child{node[bvertex]{60} child{node[rvertex]{50}} child[missing]}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 Для 2--3--4 дерева итоговый RB:
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[tree,level 1/.style={sibling distance=5cm},level 2/.style={sibling distance=2.3cm},level 3/.style={sibling distance=1.2cm}]
 \node[bvertex]{20}
  child{node[rvertex]{10} child{node[bvertex]{5}} child{node[bvertex]{15} child{node[rvertex]{12}} child[missing]}}
  child{node[bvertex]{27} child{node[rvertex]{25}} child{node[rvertex]{30}}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 В каждом пути до NIL у второго дерева присутствуют корень 20, ещё один чёрный ключ и NIL. Красные связи объединяют ключи в исходные узлы.
 \end{example}
 
 \question{B-дерево: степень ветвления, порядок и вставка}{\practice{11}{10}, с.~14--54, задание \code{k\_btree} (set 4)}
 
 \begin{definition}[B-дерево минимальной степени $t\geq2$]
-Ключи внутри узла упорядочены. Ключи в поддеревьях лежат в интервалах, разделённых ключами родительского узла. Каждый узел, кроме корня, содержит от $t-1$ до $2t-1$ ключей. Корень непустого дерева содержит от 1 до $2t-1$ ключей. Внутренний узел с $k$ ключами имеет $k+1$ детей. Параметр $t$ задаёт минимальное число детей у некорневой внутренней вершины. Все листья имеют одинаковую глубину.
+Ключи в узле упорядочены и разделяют интервалы ключей поддеревьев. Внутренний узел с $k$ ключами имеет $k+1$ детей. Все листья на одной глубине. Непустой корень содержит от 1 до $2t-1$ ключей. Для остальных узлов $t$ задаёт минимальную степень ветвления.
 \[
 \begin{array}{c|cc}
  &\min&\max\\\hline
@@ -290,7 +293,9 @@ $[a]$ & $[a,b]$ & $[a,b,c]$\\
 \text{детей во внутреннем некорневом узле}&t&2t
 \end{array}
 \]
-В задании курса \code{k\_btree} порядок $m$ --- максимум ключей в узле ($m=2t-1$ для данной параметризации). При произвольном $m$ максимум детей равен $M=m+1$, стандартная нижняя граница детей --- $\lceil M/2\rceil$ (кроме корня и листьев), ключей --- $\lceil M/2\rceil-1$. В литературе также называют порядком сам максимум детей $M$. Для упреждающего расщепления используется вариант с нечётным максимумом $2t-1$: после подъёма медианы обе части получают по $t-1$ ключей. При чётном максимуме $m$ после подъёма одного ключа из полного узла остаётся $m-1$ ключей, чего недостаточно для двух узлов по $m/2$ ключей, поэтому расщепляют после переполнения.
+\textbf{Порядок.} В задании \code{k\_btree} это максимум ключей $m=2t-1$ при данной параметризации. В литературе порядком называют также максимум детей $M=m+1$. Для произвольного $m$ стандартный минимум детей некорневого внутреннего узла $\lceil M/2\rceil$, ключей --- $\lceil M/2\rceil-1$.
+
+При нечётном $m=2t-1$ можно поднять медиану заранее: остаётся по $t-1$ ключей в каждой части. При чётном $m$ остаётся $m-1$ ключей, недостаточно для двух узлов по $m/2$, поэтому расщепляем после переполнения.
 \end{definition}
 При $t=2$ получаем 2--3--4 дерево. Пусть $n$ --- число ключей, $h$ --- высота в рёбрах. По минимальной заполненности
 \[
@@ -300,64 +305,79 @@ h\leq\log_t((n+1)/2).
 Большая степень ветвления уменьшает число обращений к дисковым страницам, поэтому B-деревья применяются в индексах и файловых системах.
 
 \begin{definition}[Вставка с предварительным расщеплением, сверху вниз]
-Если корень полон, разделяем его на два узла с $t-1$ ключами, медиану (ключ с номером $t$) переносим в новый корень. Затем при спуске по поисковому пути каждый полный ребёнок расщепляем до перехода в него. Медиана переносится в неполного родителя. При расщеплении внутреннего узла его $2t$ детей делятся на две упорядоченные группы по $t$. В нужный неполный лист вставляем новый ключ.
+Если корень полон, расщепляем его на два узла по $t-1$ ключей, медиану (ключ номер $t$) поднимаем в новый корень.
+
+При спуске расщепляем полного ребёнка до перехода в него. Медиану поднимаем в неполного родителя. У внутреннего узла $2t$ детей делим на две группы по $t$. Вставляем ключ в неполный лист.
 \end{definition}
 
 \begin{example}[$t=3$, заданное дерево и вставки 12, 55]
+\noindent
+\begin{minipage}[t]{.47\linewidth}
+\vspace{0pt}
 Начальное состояние:
-\begin{center}
-\begin{tikzpicture}[sibling distance=6cm,level distance=9mm,every node/.style={multi}]
+\begin{diagramblock}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[sibling distance=3.5cm,level distance=9mm,every node/.style={multi}]
 \node{30} child{node{$5\mid10\mid15\mid20\mid25$}} child{node{$40\mid50$}};
 \end{tikzpicture}
-\end{center}
+\end{adjustbox}
+\end{diagramblock}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\vspace{0pt}
 Перед вставкой 12 расщепляем полный левый лист, поднимая 15:
-\begin{center}
-\begin{tikzpicture}[sibling distance=3cm,level distance=9mm,every node/.style={multi}]
+\begin{diagramblock}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[sibling distance=2.2cm,level distance=9mm,every node/.style={multi}]
 \node{$15\mid30$} child{node{$5\mid10$}} child{node{$20\mid25$}} child{node{$40\mid50$}};
 \end{tikzpicture}
-\end{center}
+\end{adjustbox}
+\end{diagramblock}
+\end{minipage}\par\smallskip
 Вставляем 12 в лист $[5,10]$, он становится $[5,10,12]$. Затем 55 вставляем в правый лист $[40,50]$:
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[sibling distance=3.5cm,level distance=9mm,every node/.style={multi}]
 \node{$15\mid30$} child{node{$5\mid10\mid12$}} child{node{$20\mid25$}} child{node{$40\mid50\mid55$}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 \end{example}
 
 \clearpage
 \begin{definition}[Вставка без предварительного расщепления, снизу вверх]
-Спускаемся до листа по обычному поиску. Вставляем ключ в отсортированном порядке. Если стало $2t$ ключей, поднимаем один из двух центральных (оговорим выбор заранее), делим переполненный узел на две части с $t-1$ и $t$ ключами. Если он внутренний, распределяем $2t+1$ детей по группам размера $t$ и $t+1$ соответственно. Для произвольного максимума $m$ переполняется узел из $m+1$ ключей, после подъёма медианы обе части получают $\lfloor m/2\rfloor$ и $\lceil m/2\rceil$ ключей. Если переполнился родитель, повторяем процесс. Расщепление ведёт к увеличению высоты только при выходе за корень.
+Вставляем ключ в нужный лист. При $2t$ ключах поднимаем одну из двух центральных медиан (выбор фиксируем заранее), оставляем части с $t-1$ и $t$ ключами. У внутреннего узла $2t+1$ детей распределяем по группам $t$ и $t+1$.
+
+Для произвольного максимума $m$ переполнение возникает при $m+1$ ключах. После подъёма медианы остаются $\lfloor m/2\rfloor$ и $\lceil m/2\rceil$ ключей. При переполнении родителя повторяем расщепление. Высота растёт только при расщеплении корня.
 \end{definition}
 
 \begin{example}[Те же $t=3$ и вставки снизу вверх]
 Временное переполнение левого листа после вставки 12:
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[sibling distance=6cm,level distance=9mm,every node/.style={multi}]
 \node{30} child{node[fill=theorem_back,draw=theorem_frame]{$5\mid10\mid12\mid15\mid20\mid25$}} child{node{$40\mid50$}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 Поднимаем нижнюю медиану 12. У корня теперь ключи $[12,30]$, дети $[5,10]$, $[15,20,25]$ и $[40,50]$. Вставка 55 даёт итог:
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[sibling distance=3.5cm,level distance=9mm,every node/.style={multi}]
 \node{$12\mid30$} child{node{$5\mid10$}} child{node{$15\mid20\mid25$}} child{node{$40\mid50\mid55$}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 Если выбрать верхнюю медиану 15, получится прежняя форма. Оба дерева удовлетворяют инвариантам. При вставке в полную вершину можно сначала определить позицию ключа, а затем расщепить и распределить ключи без фактического хранения переполненного массива.
 \end{example}
 
 \begin{example}[Каскад расщеплений при вставке снизу вверх]
 Пусть $t=2$, корень и его левый лист полны. Вставим 4:
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[level distance=9mm,sibling distance=2.5cm,every node/.style={multi}]
 \node{$10\mid20\mid30$} child{node{$1\mid2\mid3$}} child{node{11}} child{node{21}} child{node{31}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 Лист $[1,2,3,4]$ расщепляется по 2. Промежуточный корень $[2,10,20,30]$ тоже переполнен. Расщепляем его по нижней медиане 10, сохраняя пять дочерних поддеревьев в порядке ключей.
-\begin{center}
+\begin{diagramblock}
 \begin{tikzpicture}[level distance=9mm,level 1/.style={sibling distance=5.5cm},level 2/.style={sibling distance=1.8cm},every node/.style={multi}]
 \node{10} child{node{2} child{node{1}} child{node{$3\mid4$}}} child{node{$20\mid30$} child{node{11}} child{node{21}} child{node{31}}};
 \end{tikzpicture}
-\end{center}
+\end{diagramblock}
 Высота увеличилась на один, все листья остались на общей глубине.
 \end{example}
 
@@ -366,7 +386,7 @@ h\leq\log_t((n+1)/2).
 \question{Декартово дерево: split, merge, явный и неявный ключ}{\lecturepdf{12}{10}, с.~43--86, \practice{12}{11}}
 
 \begin{definition}[Treap]
-В каждой вершине хранятся ключ $x$ и приоритет $p$. По $x$ выполнено условие BST, по $p$ --- условие max-кучи. Считаем ключи и приоритеты попарно различными (при равных приоритетах можно учитывать уникальный номер вершины). Форма однозначна: корень имеет максимальный приоритет, остальные вершины распределяются по ключу на два поддерева, для которых верно то же правило.
+Вершина хранит ключ $x$ и приоритет $p$. По $x$ выполняется инвариант BST, по $p$ --- max-кучи. При различных ключах и приоритетах форма однозначна: корень имеет максимальный приоритет, поддеревья рекурсивно определены по ключам. При равных приоритетах используем уникальный номер вершины.
 \end{definition}
 
 \begin{definition}[Слияние merge$(L,R)$]
@@ -391,20 +411,25 @@ h\leq\log_t((n+1)/2).
 
 \textbf{Вставка нового ключа $x$ (различные ключи).} Разделяем дерево по $x$, затем $T\gets merge(merge(L,\text{new}(x,p)),R)$, где $p$ задан или выбран случайно. Ключа $x$ в дереве до вставки нет.
 
+\textbf{Сложность.} Split проходит один путь, merge --- части путей двух деревьев. Затраты $O(h+1)$ и $O(h_L+h_R+1)$ для непустых деревьев, пустое обрабатывается за $O(1)$.
+
+При равновероятной перестановке приоритетов treap совпадает по распределению с BST, построенным вставкой в порядке убывания приоритетов. Ожидаемая высота случайного BST даёт $O(\log n)$ для split и merge, где $n$ --- общее число вершин. Худший случай: цепочка, $\Theta(n)$. Память $O(n)$.
+
+\clearpage
 \begin{example}[Пошаговое создание]
 Вставим пары ключ/приоритет $(4,6),(2,8),(7,5),(5,9)$. Подписи вершин имеют вид $x:p$.
-\begin{center}
+\begin{diagramblock}
 \begin{tabular}{ccc}
 \treepic{\node{$4:6$};} &
 \treepic{\node{$2:8$} child[missing] child{node{$4:6$}};} &
 \treepic{\node{$2:8$} child[missing] child{node{$4:6$} child[missing] child{node{$7:5$}}};}\\
 1. $4:6$ & 2. $2:8$ & 3. $7:5$
 \end{tabular}
-\end{center}
+\end{diagramblock}
 На шаге 2 split по 2 даёт $(\Nil,[4:6])$, merge выбирает $2:8$ корнем. На шаге 3 split по 7 оставляет все ключи слева, новый $7:5$ прикрепляется справа от 4.
 
 На шаге 4 split по 5 отделяет ключ 7. Сначала сливаем $L$ с вершиной $5:9$, затем сливаем результат с $R$.
-\begin{center}
+\begin{diagramblock}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cccc}
 \treepic{\node{$2:8$} child[missing] child{node{$4:6$}};} &
@@ -414,7 +439,7 @@ h\leq\log_t((n+1)/2).
 $L$ & $R$ & $merge(L,5:9)$ & Итоговый merge
 \end{tabular}
 \end{adjustbox}
-\end{center}
+\end{diagramblock}
 Итоговый inorder: $2,4,5,7$. Максимальные приоритеты находятся над меньшими.
 \end{example}
 
@@ -428,48 +453,46 @@ $L$ & $R$ & $merge(L,5:9)$ & Итоговый merge
 \end{definition}
 \begin{example}[Неявный ключ: расщепление по позиции]
 Дано дерево для последовательности $[a,d,b,c]$, после двоеточия указаны приоритеты. При split$(T,2)$ корень $d$ остаётся слева, поскольку слева от него один элемент. Рекурсивный split правого поддерева по 0 отделяет всё это поддерево вправо:
-\begin{center}
+\begin{diagramblock}
 \treepic{\node{$d:9$} child{node{$a:3$}} child{node{$b:7$} child[missing] child{node{$c:2$}}};}
 \quad$\xrightarrow{split(T,2)}$\quad
 \treepic{\node{$d:9$} child{node{$a:3$}} child[missing];}
 \quad,\quad
 \treepic{\node{$b:7$} child[missing] child{node{$c:2$}};}
-\end{center}
+\end{diagramblock}
 Получили $[a,d]$ и $[b,c]$. Для вставки на позицию 2 сливаем $[a,d]$, новый элемент и $[b,c]$. Для выделения интервала $[l,r)$ можно сначала выполнить split$(T,l)$, затем split правой части по $r-l$.
 \end{example}
-
-\textbf{Сложность.} Split посещает один путь дерева, merge --- части путей двух деревьев. Для непустых деревьев затраты соответственно $O(h+1)$ и $O(h_L+h_R+1)$, пустое дерево обрабатывается за $O(1)$. При равновероятной случайной перестановке приоритетов дерево совпадает по распределению с BST, построенным вставкой ключей в случайном порядке (по убыванию приоритетов). Из оценки ожидаемой высоты случайного BST получаем ожидаемое время split и merge $O(\log n)$, где $n$ --- общее число вершин. В худшем случае приоритеты могут образовать цепочку, затраты $\Theta(n)$. Хранятся $O(n)$ узлов.
 
 \question{Splay-дерево: операция splay, вставка и потенциал}{\lecturepdf{14}{12}, с.~20--50 и далее, \practice{14}{13}}
 
 \begin{definition}[Splay-дерево]
-Самонастраивающееся бинарное дерево поиска. После обращения к вершине (при вставке --- к новому ключу) она перемещается в корень операцией splay. Строгого ограничения высоты в каждый момент нет. Последняя успешно найденная или вставленная вершина становится корнем. При неуспешном поиске обычно выполняется splay последней посещённой вершины.
+Самонастраивающееся BST: операция splay поднимает найденную или вставленную вершину в корень. При неуспешном поиске обычно поднимают последнюю посещённую вершину. Строгого ограничения высоты нет.
 \end{definition}
 
 Пусть $x$ --- вершина, которую поднимаем, $p$ --- её родитель, $g$ --- дед.
 \begin{example}[Три вида локальных преобразований]
 \textbf{Zig.} Если $p$ --- корень, выполняем правый поворот вокруг $p$ при левом ребёнке $x$, левый поворот при правом ребёнке.
-\begin{center}
+\begin{diagramblock}
 \treepic{\node{$p$} child{node{$x$}} child[missing];}
 \quad$\longrightarrow$\quad
 \treepic{\node{$x$} child[missing] child{node{$p$}};}
-\end{center}
+\end{diagramblock}
 \textbf{Zig-zig.} Если оба ребра идут в одну сторону, сначала поворот вокруг $g$, затем вокруг $p$ в том же направлении.
-\begin{center}
+\begin{diagramblock}
 \treepic{\node{$g$} child{node{$p$} child{node{$x$}} child[missing]} child[missing];}
 \quad$\longrightarrow$\quad
 \treepic{\node{$p$} child{node{$x$}} child{node{$g$}};}
 \quad$\longrightarrow$\quad
 \treepic{\node{$x$} child[missing] child{node{$p$} child[missing] child{node{$g$}}};}
-\end{center}
+\end{diagramblock}
 \textbf{Zig-zag.} Если ребра в разные стороны, сначала поворот вокруг $p$, затем вокруг $g$ в противоположную сторону.
-\begin{center}
+\begin{diagramblock}
 \treepic{\node{$g$} child{node{$p$} child[missing] child{node{$x$}}} child[missing];}
 \quad$\longrightarrow$\quad
 \treepic{\node{$g$} child{node{$x$} child{node{$p$}} child[missing]} child[missing];}
 \quad$\longrightarrow$\quad
 \treepic{\node{$x$} child{node{$p$}} child{node{$g$}};}
-\end{center}
+\end{diagramblock}
 Зеркальные случаи выполняются симметрично. Все повороты сохраняют BST. Продолжаем, пока $x$ не станет корнем.
 \end{example}
 
@@ -478,13 +501,15 @@ $L$ & $R$ & $merge(L,5:9)$ & Итоговый merge
 \[
 \Phi(T)=\sum_{v\in T}\log_2 s(v)=\log_2\left(\prod_{v\in T}s(v)\right).
 \]
-У листа $s(v)=1$, поэтому ранг 0. На слайде 49 лекции 12 величина обозначена $\delta(v)$, при вычислении берётся размер поддерева вместе с корнем, иначе ранг листа был бы неопределён. Для цепочки $\Phi(T)=\log_2(n!)=\Theta(n\log n)$, так как размеры её поддеревьев равны $1,2,\ldots,n$. Амортизированная цена операции $\widehat c=c+\Phi(T_{\rm after})-\Phi(T_{\rm before})$, где $c$ --- её фактическая стоимость. Амортизированная стоимость splay имеет оценку $O(\log n)$, худший случай одной операции --- $\Theta(n)$.
+У листа $s(v)=1$, ранг $0$. В лекции 12 (слайд 49) это $\delta(v)$. Учитываем саму вершину, иначе ранг листа неопределён. Для цепочки $\Phi(T)=\log_2(n!)=\Theta(n\log n)$ (размеры $1,2,\ldots,n$).
+
+\textbf{Амортизированная стоимость:} $\widehat c=c+\Phi(T_{\rm after})-\Phi(T_{\rm before})$, где $c$ --- фактическая стоимость. Для splay амортизированно $O(\log n)$, одна операция в худшем случае $\Theta(n)$.
 \end{definition}
 
 \clearpage
 \begin{example}[Пошаговая вставка 2 и 12, вычисление изменения потенциала]
 Дано BST с корнем 10 и детьми 5, 15. Вставляем 2 обычной вставкой, выполняем zig-zig (оба ребра влево): правый поворот вокруг 10, затем вокруг 5.
-\begin{center}
+\begin{diagramblock}
 \begin{adjustbox}{max width=\linewidth}%
 \begin{tabular}{cccc}
 \treepic{\node{10} child{node{5}} child{node{15}};} &
@@ -494,9 +519,9 @@ $L$ & $R$ & $merge(L,5:9)$ & Итоговый merge
 Дано & Вставка 2 & Правый(10) & Правый(5)
 \end{tabular}
 \end{adjustbox}
-\end{center}
+\end{diagramblock}
 Теперь вставляем 12 как левого ребёнка 15. Вначале zig-zag (правый поворот 15, левый 10), затем zig-zig (левый поворот 2, левый 5).
-\begin{center}
+\begin{diagramblock}
 \begin{adjustbox}{max width=\linewidth}%
 \begin{tabular}{ccccc}
 \treepic{\node{2} child[missing] child{node{5} child[missing] child{node{10} child[missing] child{node{15} child{node{12}} child[missing]}}};} &
@@ -507,7 +532,7 @@ $L$ & $R$ & $merge(L,5:9)$ & Итоговый merge
 Вставка 12 & Правый(15) & Левый(10) & Левый(2) & Левый(5)
 \end{tabular}
 \end{adjustbox}
-\end{center}
+\end{diagramblock}
 \[
 \begin{array}{c|c|c}
 \text{состояние}&\text{размеры поддеревьев}&\Phi\\\hline
@@ -526,5 +551,10 @@ $L$ & $R$ & $merge(L,5:9)$ & Итоговый merge
 \[
 \sum_{i=1}^{m}\widehat c_i=\sum_{i=1}^{m}c_i+\Phi(T_m)-\Phi(T_0).
 \]
-\href{https://www.cs.cmu.edu/~sleator/papers/self-adjusting.pdf}{Лемма доступа} ограничивает амортизированную стоимость подъёма $x$ (число поворотов, минимум 1) величиной $3(\log_2 n-\log_2 s(x))+1$, где $s(x)$ --- размер поддерева перед подъёмом, $n$ --- число вершин при splay. При обычной вставке нового листа в дерево из $n$ вершин размеры поддеревьев его предков возрастают на 1. Их старые размеры попарно различны, поэтому прирост потенциала не превосходит $\sum_{s=1}^{n}\log_2((s+1)/s)=\log_2(n+1)$. Затем выполняется splay в дереве из $n+1$ вершин. Число поворотов равно глубине новой вершины. Поэтому стоимость спуска и подъёма можно оценить одним числом поворотов с постоянным множителем (масштабируя потенциал тем же множителем). Вставка занимает $O(\log n)$ амортизированно. Для серии из $m$ операций фактическая стоимость ограничена суммой амортизированных стоимостей плюс начальный потенциал, поскольку $\Phi(T_m)\geq0$.
+\href{https://www.cs.cmu.edu/~sleator/papers/self-adjusting.pdf}{Лемма доступа}: амортизированная цена splay (число поворотов, минимум 1) не более $3(\log_2 n-\log_2 s(x))+1$, где $s(x)$ --- размер поддерева до подъёма, $n$ --- число вершин.
+
+\textbf{Вставка.} При вставке листа в дерево из $n$ вершин размеры поддеревьев предков увеличиваются на 1. Старые размеры различны, поэтому прирост потенциала не больше
+$\sum_{s=1}^{n}\log_2((s+1)/s)=\log_2(n+1)$. Далее выполняем splay в дереве из $n+1$ вершин. Число поворотов равно глубине новой вершины, поэтому спуск и подъём учитываем с постоянным множителем (масштабируя потенциал). Вставка амортизированно $O(\log n)$.
+
+Так как $\Phi(T_m)\geq0$, фактическая цена серии операций не превышает суммы амортизированных цен плюс начальный потенциал.
 \end{remark}
