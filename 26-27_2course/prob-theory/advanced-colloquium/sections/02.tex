@@ -101,21 +101,50 @@
     \]
 \end{definition}
 
-\begin{Proof}[\topicmark{Неотрицательность и конечная аддитивность}Неотрицательность и конечная аддитивность]
-    Неотрицательность следует из монотонности $F$.
-    Пусть $(a;b]=\bigsqcup_{j=1}^{k}(a_j;b_j]$.
-    Упорядочим промежутки слева направо. Тогда
+\begin{theorem}[\topicmark{Неотрицательность и конечная аддитивность}Теорема о неотрицательности и конечной аддитивности]
+    Пусть $F\colon\R\to\R$ --- неубывающая функция.\par
+    Тогда функция множества, заданная на полукольце ограниченных полуинтервалов формулой
+    \[
+        \boxed{m((a;b])=F(b)-F(a),\qquad m(\varnothing)=0,}
+    \]
+    является неотрицательной и конечно-аддитивной.\par
+\end{theorem}
+
+\begin{Proof}[\topicmark{Доказательство}Доказательство]
+    \textbf{1. Неотрицательность.}
+    Поскольку $F$ не убывает, для любых $a<b$ имеем $F(a)\leq F(b)$. Поэтому
+    \[
+        m((a;b])=F(b)-F(a)\geq 0.
+    \]
+    Кроме того, $m(\varnothing)=0$ по определению.\par
+    \medskip
+    \textbf{2. Конечная аддитивность.}
+    Пусть полуинтервал $(a;b]$ разбит на конечное число попарно непересекающихся полуинтервалов
+    \[
+        (a;b]=\bigsqcup_{j=1}^{k}(a_j;b_j].
+    \]
+    Пустые части можно отбросить, поскольку их мера равна нулю.
+    Упорядочим непустые части слева направо. Тогда
     \[
         a_1=a,\qquad b_k=b,\qquad b_j=a_{j+1}\quad(1\leq j<k).
     \]
+    Действительно, при $b_j<a_{j+1}$ между соседними частями остался бы непокрытый промежуток, а при $b_j>a_{j+1}$ они бы пересекались.\par
+    По определению $m$ получаем
+    \[
+        \begin{aligned}
+        \sum_{j=1}^{k}m((a_j;b_j])
+        &=\sum_{j=1}^{k}\bigl(F(b_j)-F(a_j)\bigr)\\
+        &=F(b_k)-F(a_1)
+          +\sum_{j=1}^{k-1}\bigl(F(b_j)-F(a_{j+1})\bigr).
+        \end{aligned}
+    \]
+    Поскольку $b_j=a_{j+1}$, каждое слагаемое в последней сумме равно нулю.
     Следовательно,
     \[
-        \sum_{j=1}^{k}m((a_j;b_j])
-        =\sum_{j=1}^{k}\bigl(F(b_j)-F(a_j)\bigr)
-        =F(b)-F(a)=m((a;b]).
+        \boxed{\sum_{j=1}^{k}m((a_j;b_j])=F(b)-F(a)=m((a;b]).}
     \]
-    Для неограниченных промежутков вычисление аналогично,
-    с использованием $F(-\infty)$ и $F(+\infty)$.
+    Если $F$ ограничена, то пределы $F(-\infty)$ и $F(+\infty)$ конечны.
+    Для лучей и всей прямой рассуждение остаётся тем же, поскольку меняются только крайние значения $F$, а все промежуточные значения по-прежнему сокращаются. $\square$
 \end{Proof}
 
 \question{Счётная аддитивность. Пример конечно-аддитивной меры}
@@ -160,8 +189,35 @@
     Следовательно, $m$ не является $\sigma$-аддитивной.
 \end{example}
 
-\begin{Proof}[\topicmark{Проверка конечной аддитивности}Проверка конечной аддитивности\editorialmark]
-
+\begin{Proof}[\topicmark{Проверка конечной аддитивности}Почему выполняется конечная аддитивность?]
+    Разобьём множество на две непересекающиеся части:
+    \[
+        A=[0;1]\cap\mathbb Q,
+    \]
+    \[
+        A_1=\left[0;\frac13\right]\cap\mathbb Q,
+    \]
+    \[
+        A_2=\left(\frac13;1\right]\cap\mathbb Q.
+    \]
+    Тогда
+    \[
+        A=A_1\sqcup A_2.
+    \]
+    Посчитаем меры
+    \[
+        m(A)=1-0=1,
+    \]
+    \[
+        m(A_1)=\frac13-0=\frac13,
+    \]
+    \[
+        m(A_2)=1-\frac13=\frac23.
+    \]
+    Следовательно,
+    \[
+        \boxed{m(A)=m(A_1)+m(A_2)=1.}
+    \]
 \end{Proof}
 
 \question{Непрерывность меры сверху и снизу}
@@ -271,12 +327,148 @@
     откуда $\Pr(B)=\lim_{n\to\infty}\Pr(B_{n+1})$.
 \end{Proof}
 
-\begin{Proof}[\topicmark{Переход от 3 к 2}Переход от 3 к 2\editorialmark]
-
+\begin{Proof}[\topicmark{Переход от 3 к 2}Переход от 3 к 2]
+    \small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{3pt}
+    \textbf{Докажем, что из непрерывности сверху следует непрерывность снизу.}\par
+    Пусть
+    \[
+        A_1\subseteq A_2\subseteq\ldots
+    \]
+    и
+    \[
+        A=\bigcup_{i=1}^{\infty}A_i.
+    \]
+    Необходимо доказать, что
+    \[
+        \lim_{n\to\infty}\Pr(A_n)=\Pr(A).
+    \]
+    Рассмотрим дополнения
+    \[
+        B_n=\overline{A_n}=\Omega\setminus A_n.
+    \]
+    Поскольку
+    \[
+        A_n\subseteq A_{n+1},
+    \]
+    при переходе к дополнениям направление включения меняется
+    \[
+        \overline{A_n}\supseteq\overline{A_{n+1}}.
+    \]
+    Следовательно,
+    \[
+        B_1\supseteq B_2\supseteq\ldots
+    \]
+    По закону де Моргана
+    \[
+        \begin{aligned}
+        B
+        &=\bigcap_{i=1}^{\infty}B_i\\
+        &=\bigcap_{i=1}^{\infty}\overline{A_i}\\
+        &=\overline{\bigcup_{i=1}^{\infty}A_i}\\
+        &=\overline A.
+        \end{aligned}
+    \]
+    Таким образом,
+    \[
+        B_n\downarrow\overline A.
+    \]
+    По условию непрерывности сверху
+    \[
+        \lim_{n\to\infty}\Pr(B_n)=\Pr(\overline A).
+    \]
+    Подставляя $B_n=\overline{A_n}$, получаем
+    \[
+        \lim_{n\to\infty}\Pr(\overline{A_n})=\Pr(\overline A).
+    \]
+    Воспользуемся свойством вероятности противоположного события
+    \[
+        \Pr(\overline A)=1-\Pr(A).
+    \]
+    Тогда
+    \[
+        \lim_{n\to\infty}(1-\Pr(A_n))=1-\Pr(A).
+    \]
+    Следовательно,
+    \[
+        1-\lim_{n\to\infty}\Pr(A_n)=1-\Pr(A).
+    \]
+    Сокращая единицы, получаем
+    \[
+        \boxed{\lim_{n\to\infty}\Pr(A_n)=\Pr(A).}
+    \]
+    Непрерывность снизу доказана. $\square$
 \end{Proof}
 
-\begin{Proof}[\topicmark{Переход от 2 к 1}Переход от 2 к 1\editorialmark]
-
+\begin{Proof}[\topicmark{Переход от 2 к 1}Переход от 2 к 1]
+    \small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{3pt}
+    \textbf{Докажем, что из непрерывности снизу следует $\sigma$-аддитивность.}\par
+    Пусть $A_1,A_2,\ldots$ --- попарно несовместные события, то есть
+    \[
+        A_i\cap A_j=\varnothing,\qquad i\neq j.
+    \]
+    Необходимо доказать, что
+    \[
+        \Pr\left(\bigsqcup_{i=1}^{\infty}A_i\right)
+        =\sum_{i=1}^{\infty}\Pr(A_i).
+    \]
+    Введём последовательность частичных объединений
+    \[
+        B_n=\bigsqcup_{i=1}^{n}A_i.
+    \]
+    Распишем первые несколько элементов
+    \[
+        \begin{aligned}
+        B_1&=A_1,\\
+        B_2&=A_1\sqcup A_2,\\
+        B_3&=A_1\sqcup A_2\sqcup A_3,\\
+        &\vdots\\
+        B_n&=A_1\sqcup\ldots\sqcup A_n.
+        \end{aligned}
+    \]
+    Очевидно,
+    \[
+        B_{n+1}=B_n\sqcup A_{n+1}.
+    \]
+    Следовательно,
+    \[
+        B_n\subseteq B_{n+1}.
+    \]
+    При этом
+    \[
+        B=\bigcup_{n=1}^{\infty}B_n
+        =\bigsqcup_{i=1}^{\infty}A_i.
+    \]
+    Таким образом,
+    \[
+        B_n\uparrow B.
+    \]
+    По условию непрерывности снизу
+    \[
+        \Pr(B)=\lim_{n\to\infty}\Pr(B_n).
+    \]
+    По конечной аддитивности
+    \[
+        \Pr(B_n)
+        =\Pr\left(\bigsqcup_{i=1}^{n}A_i\right)
+        =\sum_{i=1}^{n}\Pr(A_i).
+    \]
+    Подставляя, получаем
+    \[
+        \begin{aligned}
+        \Pr\left(\bigsqcup_{i=1}^{\infty}A_i\right)
+        &=\Pr(B)=\lim_{n\to\infty}\Pr(B_n)\\
+        &=\lim_{n\to\infty}\sum_{i=1}^{n}\Pr(A_i)=\sum_{i=1}^{\infty}\Pr(A_i).
+        \end{aligned}
+    \]
+    Последнее равенство следует из определения суммы числового ряда как предела его частичных сумм.\par
+    Следовательно,
+    \[
+        \boxed{\Pr\left(\bigsqcup_{i=1}^{\infty}A_i\right)
+        =\sum_{i=1}^{\infty}\Pr(A_i).}
+    \]
+    $\sigma$-аддитивность доказана. $\square$
 \end{Proof}
 
 \question{Продолжение меры с полукольца на наименьшее кольцо}
@@ -296,53 +488,118 @@
     \[
         \gamma(B)=\sum_{i=1}^{n}m(A_i).
     \]
-    Тогда $\gamma$ определена корректно, является мерой на $R(S)$
-    и продолжает $m$:
-    \[
-        \gamma(B)=m(B)\qquad\forall B\in S.
-    \]
+    Тогда выполняются следующие четыре утверждения.
+    \begin{enumerate}[label=\Roman*.,leftmargin=2em]
+        \item \textbf{Корректность определения.} Значение $\gamma(B)$ не зависит от выбора представления. Если
+        \[
+            B=\bigsqcup_{i=1}^{n}A_i=\bigsqcup_{j=1}^{k}C_j,
+            \qquad A_i,C_j\in S,
+        \]
+        то
+        \[
+            \sum_{i=1}^{n}m(A_i)=\sum_{j=1}^{k}m(C_j).
+        \]
+        \item \textbf{Неотрицательность.} Для любого $B\in R(S)$ выполняется $\gamma(B)\geq 0$.
+        \item \textbf{Конечная аддитивность.} Для любых попарно непересекающихся множеств $B_1,\ldots,B_r\in R(S)$
+        \[
+            \gamma\left(\bigsqcup_{k=1}^{r}B_k\right)
+            =\sum_{k=1}^{r}\gamma(B_k).
+        \]
+        \item \textbf{Продолжение исходной меры.} Для любого $B\in S$ выполняется $\gamma(B)=m(B)$.
+    \end{enumerate}
 \end{theorem}
 
-\begin{Proof}[\topicmark{Независимость от представления}Независимость от представления]
-    Пусть
+\begin{Proof}[\topicmark{Корректность определения}I. Корректность определения]
+    Пусть одно множество имеет два представления
     \[
-        B=\bigsqcup_{i=1}^{n}A_i=\bigsqcup_{j=1}^{k}C_j,
+        B=\bigsqcup_{i=1}^{n}A_i
+        =\bigsqcup_{j=1}^{k}C_j,
         \qquad A_i,C_j\in S.
     \]
-    Положим $D_{ij}=A_i\cap C_j\in S$. Тогда
+    Положим
     \[
-        A_i=\bigsqcup_{j=1}^{k}D_{ij},\qquad
+        D_{ij}=A_i\cap C_j\in S,
+    \]
+    поскольку полукольцо замкнуто относительно пересечения.\par
+    Тогда
+    \[
+        A_i=A_i\cap B
+        =A_i\cap\left(\bigsqcup_{j=1}^{k}C_j\right)
+        =\bigsqcup_{j=1}^{k}D_{ij}.
+    \]
+    Аналогично
+    \[
         C_j=\bigsqcup_{i=1}^{n}D_{ij}.
     \]
-    По конечной аддитивности $m$ имеем
+    По конечной аддитивности $m$
     \[
         \begin{aligned}
-            \sum_{i=1}^{n}m(A_i)
-            &=\sum_{i=1}^{n}\sum_{j=1}^{k}m(D_{ij})\\
-            &=\sum_{j=1}^{k}\sum_{i=1}^{n}m(D_{ij})
-              =\sum_{j=1}^{k}m(C_j).
+        \sum_{i=1}^{n}m(A_i)
+        &=\sum_{i=1}^{n}\sum_{j=1}^{k}m(D_{ij})\\
+        &=\sum_{j=1}^{k}\sum_{i=1}^{n}m(D_{ij})\\
+        &=\sum_{j=1}^{k}m(C_j).
         \end{aligned}
     \]
-    Следовательно, значение $\gamma(B)$ не зависит от выбора разбиения.
+    Следовательно, $\gamma(B)$ не зависит от выбора представления. $\square$
 \end{Proof}
 
-\begin{Proof}[\topicmark{Аддитивность продолжения}Конечная аддитивность и продолжение исходной меры]
-    Неотрицательность $\gamma$ следует из неотрицательности $m$.
+\begin{Proof}[\topicmark{Неотрицательность}II. Неотрицательность]
     Пусть
     \[
-        B=\bigsqcup_{k=1}^{r}B_k,\qquad B_k\in R(S).
+        B=\bigsqcup_{i=1}^{n}A_i,\qquad A_i\in S.
     \]
-    Представим каждое $B_k$ в виде
+    Поскольку $m$ --- мера, $m(A_i)\geq0$ для всех $i$.\par
+    По определению $\gamma$
     \[
-        B_k=\bigsqcup_{j=1}^{n_k}E_{kj},\qquad E_{kj}\in S.
+        \boxed{\gamma(B)=\sum_{i=1}^{n}m(A_i)\geq0.}
     \]
-    Все множества $E_{kj}$ попарно не пересекаются, поэтому
+\end{Proof}
+
+\begin{Proof}[\topicmark{Конечная аддитивность}III. Конечная аддитивность]
+    Пусть $B_1,\ldots,B_r\in R(S)$ попарно не пересекаются и
     \[
-        \gamma(B)=\sum_{k=1}^{r}\sum_{j=1}^{n_k}m(E_{kj})
-                 =\sum_{k=1}^{r}\gamma(B_k).
+        B=\bigsqcup_{k=1}^{r}B_k.
     \]
-    Если $B\in S$, можно выбрать представление из одного множества;
-    тогда $\gamma(B)=m(B)$.
+    По теореме о наименьшем кольце каждое $B_k$ представимо в виде
+    \[
+        B_k=\bigsqcup_{j=1}^{n_k}E_{kj},
+        \qquad E_{kj}\in S.
+    \]
+    Тогда
+    \[
+        B=\bigsqcup_{k=1}^{r}
+        \bigsqcup_{j=1}^{n_k}E_{kj}.
+    \]
+    Поскольку все $E_{kj}$ попарно не пересекаются, по определению $\gamma$
+    \[
+        \begin{aligned}
+        \gamma(B)
+        &=\sum_{k=1}^{r}
+        \underbrace{\sum_{j=1}^{n_k}m(E_{kj})}_{\gamma(B_k)}\\
+        &=\sum_{k=1}^{r}\gamma(B_k).
+        \end{aligned}
+    \]
+    Следовательно,
+    \[
+        \boxed{
+        \gamma\left(\bigsqcup_{k=1}^{r}B_k\right)
+        =\sum_{k=1}^{r}\gamma(B_k).
+        }
+    \]
+\end{Proof}
+
+\begin{Proof}[\topicmark{Продолжение исходной меры}IV. Продолжение исходной меры]
+    Пусть $B\in S$.\par
+    Выберем представление из одного множества, положив $n=1$, $A_1=B$.\par
+    Тогда по определению $\gamma$
+    \[
+        \gamma(B)=\sum_{i=1}^{1}m(A_i)=m(B).
+    \]
+    Следовательно,
+    \[
+        \boxed{\gamma(B)=m(B)\qquad\forall B\in S.}
+    \]
+    Теорема доказана. $\square$
 \end{Proof}
 
 \question{Субаддитивность и супераддитивность}
@@ -375,8 +632,20 @@
     Любая мера на полукольце $S$ субаддитивна и супераддитивна.
 \end{theorem}
 
-\begin{lemma}[\topicmark{Замельчение}Замельчение\editorialmark]
-
+\begin{lemma}[\topicmark{Замельчение}Лемма о замельчении]
+    Пусть $S$ --- полукольцо множеств и
+    \[
+        A_1,\ldots,A_n\in S.
+    \]
+    Тогда существует конечное семейство попарно непересекающихся множеств
+    \[
+        C_1,\ldots,C_m\in S,
+    \]
+    такое, что каждое исходное множество представимо в виде дизъюнктного объединения некоторых из них:
+    \[
+        \boxed{A_i=\bigsqcup_{j\in I_i}C_j,\qquad
+        I_i\subseteq\{1,\ldots,m\}.}
+    \]
 \end{lemma}
 
 % lecture_14_additivity.tex, 34-73
@@ -398,13 +667,30 @@
 \end{Proof}
 
 \begin{Proof}[\topicmark{Вторая оценка}Супераддитивность]
-    По свойствам полукольца найдутся попарно непересекающиеся $D_k\in S$:
+    Пусть $B,B_1,\ldots,B_r\in S$, причём $B_j$ попарно не пересекаются и
+    $\bigsqcup_{j=1}^{r}B_j\subseteq B$.
+    По свойствам полукольца найдутся попарно непересекающиеся множества $D_k\in S$, для которых
     \[
         B\setminus\bigsqcup_{j=1}^{r}B_j
-        =\bigsqcup_{k=1}^{\ell}D_k,\qquad D_k\in S.
+        =\bigsqcup_{k=1}^{\ell}D_k.
     \]
-    По аддитивности $m(B)=\sum_{j=1}^{r}m(B_j)+\sum_{k=1}^{\ell}m(D_k)
-    \geq\sum_{j=1}^{r}m(B_j)$.
+    Вернём вычтенные множества обратно.
+    Поскольку каждое $D_k$ не пересекается ни с одним $B_j$, получаем дизъюнктное объединение
+    \[
+        \boxed{B=\left(\bigsqcup_{j=1}^{r}B_j\right)
+        \sqcup\left(\bigsqcup_{k=1}^{\ell}D_k\right).}
+    \]
+    По конечной аддитивности
+    \[
+        m(B)=\sum_{j=1}^{r}m(B_j)+\sum_{k=1}^{\ell}m(D_k).
+    \]
+    В силу неотрицательности меры $m(D_k)\geq 0$ для каждого $k$.
+    Следовательно,
+    \[
+        m(B)=\sum_{j=1}^{r}m(B_j)
+        +\underbrace{\sum_{k=1}^{\ell}m(D_k)}_{\geq 0}
+        \geq\sum_{j=1}^{r}m(B_j).
+    \]
 \end{Proof}
 
 \begin{theorem}[\topicmark{Обратное утверждение}Обратное утверждение]
@@ -493,24 +779,43 @@
         A=A_1'\sqcup\bigsqcup_{i=2}^{\infty}
                        \bigsqcup_{j=1}^{r_i}B_{ij}.
     \]
+    По $\sigma$-аддитивности
+    \[
+        m(A)=m(A_1')+\sum_{i=2}^{\infty}
+        \underbrace{\sum_{j=1}^{r_i}m(B_{ij})}_{\leq m(A_i')}.
+    \]
     По конечной супераддитивности
-    $\sum_{j=1}^{r_i}m(B_{ij})\leq m(A_i')$.
-    Поэтому по $\sigma$-аддитивности
     \[
         \begin{aligned}
-            m(A)
-            &=m(A_1')+\sum_{i=2}^{\infty}\sum_{j=1}^{r_i}m(B_{ij})\\
-            &\leq\sum_{i=1}^{\infty}m(A_i')
-             \leq\sum_{i=1}^{\infty}m(A_i).
+            m(A)&\leq m(A_1')+\sum_{i=2}^{\infty}m(A_i')\\
+                &=\sum_{i=1}^{\infty}m(A_i').
         \end{aligned}
+    \]
+    Но ещё на первом шаге мы доказали, что
+    \[
+        m(A_i')\leq m(A_i).
+    \]
+    Поэтому
+    \[
+        m(A)\leq\sum_{i=1}^{\infty}m(A_i')
+             \leq\sum_{i=1}^{\infty}m(A_i).
+    \]
+    Окончательно получаем
+    \[
+        \boxed{m(A)\leq\sum_{i=1}^{\infty}m(A_i).}\qquad\square
     \]
 \end{Proof}
 
 \question{Счётная аддитивность меры Лебега--Стилтьеса}
 
 % lecture_14_additivity.tex, 161-213
-Пусть $S$ --- полукольцо промежутков, введённое ранее, а
-$F\colon\R\to\R$ ограничена, не убывает и непрерывна справа.
+Рассмотрим полукольцо
+\[
+    S=\{\varnothing,\R\}\cup\{(a;b]\colon a<b\}
+      \cup\{(-\infty;b]\colon b\in\R\}
+      \cup\{(a;+\infty)\colon a\in\R\}.
+\]
+Пусть $F\colon\R\to\R$ ограничена, не убывает и непрерывна справа.
 Мера $m$ задаётся равенством $m((a;b])=F(b)-F(a)$
 с соответствующими предельными формулами для неограниченных промежутков.
 
@@ -537,20 +842,70 @@ $F\colon\R\to\R$ ограничена, не убывает и непрерывн
     \[
         [a';b]\subseteq\bigcup_{i\in I}(a_i;b_i').
     \]
-    Следовательно, $(a';b]\subseteq\bigcup_{i\in I}(a_i;b_i']$.
-    По конечной субаддитивности
+    Следовательно,
+    \[
+        \underbrace{(a';b]}_{\text{полуинтервал}}
+        \subseteq
+        \underbrace{[a';b]}_{\text{отрезок}}
+        \subseteq
+        \underbrace{\bigcup_{i\in I}(a_i;b_i')}_{\text{открытое покрытие}}
+        \subseteq
+        \underbrace{\bigcup_{i\in I}(a_i;b_i']}_{\text{покрытие полуинтервалами}}.
+    \]
+    По конечной субаддитивности получаем
+    \[
+        m((a';b])\leq\sum_{i\in I}m((a_i;b_i']).
+    \]
+    По определению меры Лебега--Стилтьеса
+    \[
+        \boxed{F(b)-F(a')\leq\sum_{i\in I}\bigl(F(b_i')-F(a_i)\bigr).}
+    \]
+\end{Proof}
+
+\begin{Proof}[Оценка погрешности]
+    Вспомним, что мы выбрали $b_i'$ так, чтобы
+    \[
+        F(b_i')-F(b_i)<\frac{\eps}{2^{i+1}}.
+    \]
+    Следовательно,
+    \[
+        F(b_i')<F(b_i)+\frac{\eps}{2^{i+1}}.
+    \]
+    Подставляя эту оценку, получаем
+    \[
+        F(b)-F(a')\leq\sum_{i\in I}
+        \left(F(b_i)-F(a_i)+\frac{\eps}{2^{i+1}}\right).
+    \]
+    Поскольку все слагаемые неотрицательны, а $I\subseteq\N$,
+    можем увеличить сумму, добавив остальные слагаемые.
     \[
         \begin{aligned}
-            F(b)-F(a')
-            &\leq\sum_{i\in I}\bigl(F(b_i')-F(a_i)\bigr)\\
-            &\leq\sum_{i=1}^{\infty}
-                 \left(F(b_i)-F(a_i)+\frac{\eps}{2^{i+1}}\right)\\
-            &=\sum_{i=1}^{\infty}m((a_i;b_i])+\frac\eps2.
+            F(b)-F(a')&\leq\sum_{i=1}^{\infty}
+                \left(F(b_i)-F(a_i)+\frac{\eps}{2^{i+1}}\right)\\
+            &=\sum_{i=1}^{\infty}\bigl(F(b_i)-F(a_i)\bigr)
+            +\underbrace{\sum_{i=1}^{\infty}\frac{\eps}{2^{i+1}}}_{=\frac{\eps}{2}}.
         \end{aligned}
     \]
-    Прибавляя $F(a')-F(a)<\eps/2$, получаем
+    Таким образом,
     \[
-        m((a;b])\leq\sum_{i=1}^{\infty}m((a_i;b_i])+\eps.
+        \boxed{F(b)-F(a')\leq\sum_{i=1}^{\infty}m((a_i;b_i])+\frac{\eps}{2}.}
+    \]
+    Чтобы вернуться к исходному полуинтервалу $(a;b]$, прибавим и вычтем $F(a')$.
+    \[
+        \begin{aligned}
+            F(b)-F(a)&=F(b)-F(a')+F(a')-F(a)\\
+            &=\underbrace{F(b)-F(a')}_{\displaystyle
+                \leq\sum_{i=1}^{\infty}m((a_i;b_i])+\frac{\eps}{2}}
+              +\underbrace{F(a')-F(a)}_{\displaystyle <\frac{\eps}{2}}.
+        \end{aligned}
+    \]
+    Следовательно,
+    \[
+        F(b)-F(a)\leq\sum_{i=1}^{\infty}m((a_i;b_i])+\frac{\eps}{2}+\frac{\eps}{2}.
+    \]
+    Получаем
+    \[
+        \boxed{m((a;b])\leq\sum_{i=1}^{\infty}m((a_i;b_i])+\eps.}
     \]
     Устремляя $\eps$ к нулю, получаем требуемое неравенство.
 \end{Proof}
@@ -564,8 +919,114 @@ $F\colon\R\to\R$ ограничена, не убывает и непрерывн
 
 \begin{theorem}[\topicmark{Счётная аддитивность продолжения}Счётная аддитивность продолжения]
 Пусть $m$ есть $\sigma$-аддитивная мера на полукольце $S$. Тогда её продолжение $\gamma$ на $R(S)$ из \gotoq{2e} также $\sigma$-аддитивно.
+    \[
+        \begin{array}{c@{\quad}c@{\quad}c}
+            S & \longrightarrow & R(S)\\
+            m & & \gamma\\
+            \text{конечно-аддитивна} & \Longrightarrow & \text{конечно-аддитивна}\\[6pt]
+            \sigma\text{-аддитивна} & \Longrightarrow & \sigma\text{-аддитивна}
+        \end{array}
+    \]
 \end{theorem}
 
-\begin{Proof}[\topicmark{Наследование счётной аддитивности}Наследование счётной аддитивности\editorialmark]
+\begin{Proof}[\topicmark{Наследование счётной аддитивности}Наследование счётной аддитивности]
+    \textbf{Что имеем?}\par
+    Из пункта \gotoq{2e} знаем, что для любого $B\in R(S)$
+    \[
+        B=\bigsqcup_{i=1}^{n}A_i,\qquad A_i\in S,
+    \]
+    причём
+    \[
+        \gamma(B)=\sum_{i=1}^{n}m(A_i).
+    \]
+    Дополнительно знаем, что $m$ является $\sigma$-аддитивной.
 
+    \textbf{Что хотим доказать?}\par
+    Пусть
+    \[
+        B=\bigsqcup_{k=1}^{\infty}B_k,\qquad B,B_k\in R(S).
+    \]
+    Необходимо доказать, что
+    \[
+        \boxed{\gamma(B)=\sum_{k=1}^{\infty}\gamma(B_k).}
+    \]
+\end{Proof}
+
+\begin{Proof}[Доказательство]
+    \textbf{Шаг 1. Разложим множества на элементы полукольца}\par
+    Поскольку $B\in R(S)$, существует представление
+    \[
+        B=\bigsqcup_{i=1}^{n}A_i,\qquad A_i\in S.
+    \]
+    Аналогично, поскольку $B_k\in R(S)$, для каждого $k$
+    \[
+        B_k=\bigsqcup_{j=1}^{n_k}C_{kj},\qquad C_{kj}\in S.
+    \]
+    Таким образом, получили два представления одного множества
+    \[
+        \boxed{B=\bigsqcup_{i=1}^{n}A_i
+        =\bigsqcup_{k=1}^{\infty}\bigsqcup_{j=1}^{n_k}C_{kj}.}
+    \]
+\end{Proof}
+
+\begin{Proof}[Шаг 2. Рассмотрим пересечения]
+    Положим
+    \[
+        D_{ikj}=A_i\cap C_{kj}.
+    \]
+    Поскольку полукольцо замкнуто относительно пересечения,
+    \[
+        D_{ikj}\in S.
+    \]
+    Для каждого фиксированного $i$ имеем
+    \[
+        \begin{aligned}
+            A_i&=A_i\cap B\\
+            &=A_i\cap\left(\bigsqcup_{k=1}^{\infty}\bigsqcup_{j=1}^{n_k}C_{kj}\right)\\
+            &=\bigsqcup_{k=1}^{\infty}\bigsqcup_{j=1}^{n_k}(A_i\cap C_{kj}).
+        \end{aligned}
+    \]
+    Следовательно,
+    \[
+        \boxed{A_i=\bigsqcup_{k=1}^{\infty}\bigsqcup_{j=1}^{n_k}D_{ikj}.}
+    \]
+    Аналогично,
+    \[
+        \boxed{C_{kj}=\bigsqcup_{i=1}^{n}D_{ikj}.}
+    \]
+\end{Proof}
+
+\begin{Proof}[Шаг 3. Применим аддитивность исходной меры]
+    Поскольку $m$ является $\sigma$-аддитивной на $S$,
+    \[
+        m(A_i)=\sum_{k=1}^{\infty}\sum_{j=1}^{n_k}m(D_{ikj}).
+    \]
+    По конечной аддитивности
+    \[
+        m(C_{kj})=\sum_{i=1}^{n}m(D_{ikj}).
+    \]
+\end{Proof}
+
+\begin{Proof}[Шаг 4. Соберём всё вместе]
+    По определению продолжения меры
+    \[
+        \begin{aligned}
+            \gamma(B)&=\sum_{i=1}^{n}m(A_i)\\
+            &=\sum_{i=1}^{n}\sum_{k=1}^{\infty}\sum_{j=1}^{n_k}m(D_{ikj}).
+        \end{aligned}
+    \]
+    Поскольку все слагаемые неотрицательны, можем поменять порядок суммирования.
+    \[
+        \begin{aligned}
+            \gamma(B)&=\sum_{k=1}^{\infty}\sum_{j=1}^{n_k}
+            \underbrace{\sum_{i=1}^{n}m(D_{ikj})}_{=m(C_{kj})}\\
+            &=\sum_{k=1}^{\infty}
+            \underbrace{\sum_{j=1}^{n_k}m(C_{kj})}_{=\gamma(B_k)}\\
+            &=\sum_{k=1}^{\infty}\gamma(B_k).
+        \end{aligned}
+    \]
+    Окончательно получаем
+    \[
+        \boxed{\gamma(B)=\sum_{k=1}^{\infty}\gamma(B_k).}\qquad\square
+    \]
 \end{Proof}

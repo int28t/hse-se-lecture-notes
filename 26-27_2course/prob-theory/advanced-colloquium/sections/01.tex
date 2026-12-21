@@ -800,40 +800,129 @@
     где $I$ --- не более чем счётное множество индексов.
 \end{theorem}
 
-\begin{Proof}[\topicmark{Доказательство}Доказательство]
-    Введём на $A$ отношение эквивалентности:
+\begin{Proof}[\topicmark{Доказательство}Шаг 1. Введём отношение эквивалентности]
+    Для любых $x,y\in A$ положим
     \[
-        x\sim y \quad\Longleftrightarrow\quad [x;y]\subset A.
+        \boxed{x\sim y\iff [x;y]\subseteq A.}
     \]
-    Здесь $[x;y]$ --- отрезок между $x$ и $y$.
+    Здесь $[x;y]$ --- отрезок между точками $x$ и $y$ независимо от порядка их выбора.
+    Проверим свойства отношения эквивалентности.
     \begin{enumerate}[label=\arabic*)]
-        \item Рефлексивность: $x\sim x$ для всех $x\in A$.
-        \item Симметричность: $x\sim y\implies y\sim x$.
-        \item Транзитивность:
-        $x\sim y$, $y\sim z\implies x\sim z$.
+        \item \textbf{Рефлексивность.} Для любого $x\in A$
+        \[
+            [x;x]=\{x\}\subseteq A\implies x\sim x.
+        \]
+        \item \textbf{Симметричность.} Поскольку $[x;y]=[y;x]$, получаем
+        \[
+            x\sim y\implies [x;y]\subseteq A\implies [y;x]\subseteq A\implies y\sim x.
+        \]
+        \item \textbf{Транзитивность.} Пусть $x\sim y$ и $y\sim z$. Тогда
+        \[
+            [x;z]\subseteq [x;y]\cup[y;z]\subseteq A\implies x\sim z.
+        \]
     \end{enumerate}
-    Разобьём $A$ на классы эквивалентности:
-    \[
-        A=\bigsqcup_{\alpha} A_\alpha.
-    \]
-    \textbf{1. $A_\alpha$ --- открытый интервал.}
-    По определению отношения $A_\alpha$ является промежутком.
-    Пусть, например, правый конец $b$ принадлежит $A_\alpha$.
-    Тогда $b\in A_\alpha\subset A$, поэтому
-    существует $U_\eps(b)\subset A$.
-    Все точки $(b;b+\eps)$ эквивалентны $b$.
-    При достаточно малом $\eps>0$:
-    \[
-        b-\frac{\eps}{2}\sim b+\frac{\eps}{2},
-    \]
-    что противоречит тому, что $b$ --- правый конец $A_\alpha$. Для левого конца рассуждение аналогично.
+    Таким образом, заданное отношение является отношением эквивалентности.
+    Оно разбивает множество $A$ на попарно непересекающиеся классы эквивалентности $A_\alpha$, где $\alpha\in I$.
+\end{Proof}
 
-    \textbf{2. Классов не более чем счётное число.}
-    В каждом $(a_\alpha;b_\alpha)$ выберем рациональное число:
+\begin{Proof}[Шаг 2. Докажем{,} что $A_\alpha$ является промежутком]
+    \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+    \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+    Возьмём произвольные $x,y\in A_\alpha$, причём $x<y$.\par
+    Поскольку $x$ и $y$ принадлежат одному классу эквивалентности, $x\sim y$, откуда $[x;y]\subseteq A$.\par
+    Возьмём произвольное $z\in[x;y]$. Тогда $[x;z]\subseteq[x;y]\subseteq A$.\par
+    Следовательно, $x\sim z$, поэтому $z\in A_\alpha$.\par
+    В силу произвольности $z$ получаем
     \[
-        q_\alpha\in\Q\cap(a_\alpha;b_\alpha).
+        \boxed{[x;y]\subseteq A_\alpha.}
     \]
-    Интервалы не пересекаются, поэтому выбранные числа различны.
+    Таким образом, вместе с любыми двумя точками $A_\alpha$ содержит все точки между ними.\par
+    По определению $A_\alpha$ является промежутком.
+\end{Proof}
+
+\begin{Proof}[Шаг 3. Докажем{,} что $A_\alpha$ является открытым интервалом]
+    \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+    \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+    Обозначим $a=\inf A_\alpha$, $b=\sup A_\alpha$.\par
+    Нам необходимо доказать, что конечные концы промежутка ему не принадлежат.\par
+    \textbf{Докажем от противного, что $b\notin A_\alpha$.}\par
+    Пусть $b$ конечен и предположим, что $b\in A_\alpha$.\par
+    Поскольку $A_\alpha\subseteq A$, получаем $b\in A$.\par
+    По условию множество $A$ открыто, следовательно,
+    \[
+        \exists\varepsilon>0\colon U_\varepsilon(b)
+        =(b-\varepsilon;b+\varepsilon)\subseteq A.
+    \]
+    Рассмотрим точку $y=b+\frac{\varepsilon}{2}$. Очевидно, $y>b$.\par
+    При этом
+    \[
+        \left[b;b+\frac{\varepsilon}{2}\right]
+        \subseteq(b-\varepsilon;b+\varepsilon)\subseteq A.
+    \]
+    По определению отношения эквивалентности
+    \[
+        b\sim b+\frac{\varepsilon}{2}.
+    \]
+    Поскольку $b\in A_\alpha$, все эквивалентные ему точки также принадлежат $A_\alpha$.\par
+    Следовательно,
+    \[
+        b+\frac{\varepsilon}{2}\in A_\alpha.
+    \]
+    Но по определению супремума
+    \[
+        b=\sup A_\alpha\implies\forall x\in A_\alpha\quad x\leq b.
+    \]
+    Получаем противоречие
+    \[
+        \begin{cases}
+            b+\dfrac{\varepsilon}{2}\in A_\alpha,\\[4pt]
+            b+\dfrac{\varepsilon}{2}>b.
+        \end{cases}
+    \]
+    Следовательно,
+    \[
+        \boxed{b\notin A_\alpha.}
+    \]
+    Аналогично для конечного $a=\inf A_\alpha$ получаем $a\notin A_\alpha$.\par
+    Таким образом, $A_\alpha$ является промежутком, не содержащим своих конечных концов, откуда
+    \[
+        \boxed{A_\alpha=(a_\alpha;b_\alpha).}
+    \]
+\end{Proof}
+
+\begin{Proof}[Шаг 4. Докажем{,} что классов не более чем счётное число]
+    Мы уже доказали, что
+    \[
+        A=\bigsqcup_{\alpha\in I}(a_\alpha;b_\alpha).
+    \]
+    В силу плотности рациональных чисел в $\mathbb R$ каждый непустой открытый интервал содержит хотя бы одно рациональное число.\par
+    Выберем в каждом интервале по одному рациональному числу
+    \[
+        q_\alpha\in\mathbb Q\cap(a_\alpha;b_\alpha).
+    \]
+    Поскольку различные классы эквивалентности не пересекаются,
+    \[
+        \alpha\neq\beta\implies A_\alpha\cap A_\beta=\varnothing.
+    \]
+    Следовательно,
+    \[
+        q_\alpha\neq q_\beta.
+    \]
+    Таким образом, каждому классу эквивалентности мы сопоставили своё уникальное рациональное число.\par
+    Получили инъекцию
+    \[
+        f\colon I\to\mathbb Q,\qquad f(\alpha)=q_\alpha.
+    \]
+    Поскольку множество рациональных чисел счётно,
+    \[
+        |I|\leq|\mathbb Q|=\aleph_0.
+    \]
+    Следовательно, классов эквивалентности не более чем счётное число.\par
+    Окончательно получаем
+    \[
+        \boxed{A=\bigsqcup_{\alpha\in I}(a_\alpha;b_\alpha),
+        \qquad |I|\leq\aleph_0.}\qquad\square
+    \]
 \end{Proof}
 
 \question{Борелевская \texorpdfstring{$\sigma$}{σ}-алгебра. Порождающие системы}
@@ -864,35 +953,240 @@
 \end{theorem}
 
 \begin{Proof}[\topicmark{Доказательство}Доказательство]
-    \textbf{$\mathcal{B}(\R)=\mathcal{B}_4$.}
-    Так как $(x;+\infty)$ открыто, то
-    \[
-        (-\infty;x]=\R\setminus(x;+\infty)\in\mathcal{B}(\R).
-    \]
-    Следовательно, $\mathcal{B}_4\subset\mathcal{B}(\R)$.
-
-    Обратно, $(y;x]\in\mathcal{B}_4$ для всех $x,y\in\R$, и
-    \[
-        (a_i;b_i)=\bigcup_{n=1}^{\infty}
-        \left(a_i;b_i-\frac1n\right]\in\mathcal{B}_4.
-    \]
-    Неограниченные интервалы исчерпываются ограниченными. Любое открытое множество --- конечное или счётное
-    объединение интервалов. Поэтому
-    $\mathcal{B}(\R)\subset\mathcal{B}_4$.
-
-    \textbf{$\mathcal{B}_2=\mathcal{B}_5$.}
-    Очевидно, $\mathcal{B}_5\subset\mathcal{B}_2$.
-    Для любого $(a;b)$ выберем
-    \[
-        a_n,b_n\in\Q,\qquad a_n\downarrow a,
-        \qquad b_n\uparrow b.
-    \]
-    Тогда
-    \[
-        (a;b)=\bigcup_{n=1}^{\infty}(a_n;b_n)\in\mathcal{B}_5.
-    \]
-    Следовательно, $\mathcal{B}_2\subset\mathcal{B}_5$.
+Напомним обозначения из конспекта.
+\[
+\mathcal B(\mathbb R)
+=\sigma(\{A\subseteq\mathbb R\mid A\text{ открыто}\}),
+\]
+\[
+\mathcal B_2
+=\sigma(\{(a;b)\mid a,b\in\mathbb R,\ a<b\}),
+\]
+\[
+\mathcal B_4
+=\sigma(\{(-\infty;x]\mid x\in\mathbb R\}),
+\]
+\[
+\mathcal B_5
+=\sigma(\{(a;b)\mid a,b\in\mathbb Q,\ a<b\}).
+\]
+Прежде чем начать доказательство, вспомним свойство наименьшей $\sigma$-алгебры, которое мы уже изучали.\par
+Если $\mathcal A$ --- $\sigma$-алгебра, то
+\[
+\boxed{\chi\subseteq\mathcal A
+\implies\sigma(\chi)\subseteq\mathcal A.}
+\]
+Именно этим свойством мы будем пользоваться при доказательстве каждого включения.
 \end{Proof}
+
+\begin{Proof}[I. Докажем{,} что $\mathcal B(\mathbb R){=}\mathcal B_4$]
+Для доказательства равенства необходимо доказать два включения.\par
+\medskip
+\textbf{1. Включение $\mathcal B_4\subseteq\mathcal B(\mathbb R)$}\par
+Возьмём произвольное $x\in\mathbb R$.\par
+Поскольку луч $(x;+\infty)$ является открытым множеством, по определению борелевской $\sigma$-алгебры
+\[
+(x;+\infty)\in\mathcal B(\mathbb R).
+\]
+Поскольку $\mathcal B(\mathbb R)$ --- $\sigma$-алгебра, она замкнута относительно дополнения.\par
+Следовательно,
+\[
+(-\infty;x]
+=\mathbb R\setminus(x;+\infty)
+\in\mathcal B(\mathbb R).
+\]
+В силу произвольности $x$ получаем
+\[
+\{(-\infty;x]\mid x\in\mathbb R\}
+\subseteq\mathcal B(\mathbb R).
+\]
+По свойству наименьшей $\sigma$-алгебры
+\[
+\sigma(\{(-\infty;x]\mid x\in\mathbb R\})
+\subseteq\mathcal B(\mathbb R).
+\]
+Следовательно,
+\[
+\boxed{\mathcal B_4\subseteq\mathcal B(\mathbb R).}
+\]
+\end{Proof}
+
+\begin{Proof}[2. Включение $\mathcal B(\mathbb R)\subseteq\mathcal B_4$]
+Нам необходимо доказать, что любое открытое множество принадлежит $\mathcal B_4$.\par
+\medskip
+\textbf{Шаг 1. Докажем, что любой полуинтервал принадлежит $\mathcal B_4$}\par
+Возьмём произвольные $a,b\in\mathbb R$, причём $a<b$.\par
+По определению $\mathcal B_4$
+\[
+(-\infty;a]\in\mathcal B_4,
+\qquad
+(-\infty;b]\in\mathcal B_4.
+\]
+Поскольку $\mathcal B_4$ --- $\sigma$-алгебра, она замкнута относительно разности.\par
+Следовательно,
+\[
+\boxed{
+(a;b]=(-\infty;b]\setminus(-\infty;a]
+\in\mathcal B_4.
+}
+\]
+\textbf{Шаг 2. Докажем, что любой ограниченный открытый интервал принадлежит $\mathcal B_4$}\par
+Представим открытый интервал в виде счётного объединения полуинтервалов
+\[
+(a;b)=\bigcup_{n=1}^{\infty}
+\left(a;b-\frac1n\right].
+\]
+Если $b-\frac1n\leq a$, соответствующее множество считаем пустым.\par
+Почему это равенство верно?\par
+Поскольку
+\[
+b-\frac1n\uparrow b,
+\]
+правый конец полуинтервала приближается к $b$ слева, но никогда его не достигает.\par
+Например,
+\[
+\begin{aligned}
+(1;3)
+&=(1;2]\cup(1;2{,}5]\\
+&\quad\cup(1;2{,}66\ldots]\cup\ldots
+\end{aligned}
+\]
+Каждая точка $x\in(1;3)$ рано или поздно попадёт в один из этих полуинтервалов, а сама точка $3$ не попадёт ни в один.\par
+По предыдущему шагу
+\[
+\left(a;b-\frac1n\right]\in\mathcal B_4
+\qquad\forall n\in\mathbb N.
+\]
+В силу замкнутости относительно счётных объединений
+\[
+\boxed{
+(a;b)=\bigcup_{n=1}^{\infty}
+\left(a;b-\frac1n\right]\in\mathcal B_4.
+}
+\]
+\end{Proof}
+
+\begin{Proof}[Шаг 3. Докажем{,} что неограниченные открытые интервалы принадлежат $\mathcal B_4$]
+Аналогично представим их в виде счётных объединений ограниченных открытых интервалов
+\[
+(a;+\infty)
+=\bigcup_{n=1}^{\infty}(a;a+n)
+\in\mathcal B_4,
+\]
+\[
+(-\infty;b)
+=\bigcup_{n=1}^{\infty}(b-n;b)
+\in\mathcal B_4,
+\]
+\[
+\mathbb R
+=\bigcup_{n=1}^{\infty}(-n;n)
+\in\mathcal B_4.
+\]
+\textbf{Шаг 4. Докажем, что любое открытое множество принадлежит $\mathcal B_4$}\par
+Возьмём произвольное открытое множество $A\subseteq\mathbb R$.\par
+По ранее доказанной теореме о структуре открытого множества на прямой
+\[
+A=\bigsqcup_{i\in I}(a_i;b_i),
+\]
+где $I$ --- не более чем счётное множество индексов.\par
+По предыдущим шагам
+\[
+(a_i;b_i)\in\mathcal B_4
+\qquad\forall i\in I.
+\]
+Поскольку $\mathcal B_4$ замкнута относительно счётных объединений,
+\[
+A=\bigsqcup_{i\in I}(a_i;b_i)\in\mathcal B_4.
+\]
+Таким образом, все открытые множества принадлежат $\mathcal B_4$.\par
+По свойству наименьшей $\sigma$-алгебры
+\[
+\boxed{\mathcal B(\mathbb R)\subseteq\mathcal B_4.}
+\]
+Из двух включений получаем
+\[
+\boxed{\mathcal B(\mathbb R)=\mathcal B_4.}
+\]
+\end{Proof}
+
+\begin{Proof}[II. Докажем{,} что $\mathcal B_2{=}\mathcal B_5$]
+\textbf{1. Включение $\mathcal B_5\subseteq\mathcal B_2$}\par
+Поскольку
+\[
+\mathbb Q\subseteq\mathbb R,
+\]
+каждый интервал с рациональными концами является интервалом с вещественными концами.\par
+Следовательно,
+\[
+\{(a;b)\mid a,b\in\mathbb Q,\ a<b\}
+\subseteq
+\{(a;b)\mid a,b\in\mathbb R,\ a<b\}.
+\]
+По свойству наименьшей $\sigma$-алгебры
+\[
+\boxed{\mathcal B_5\subseteq\mathcal B_2.}
+\]
+\end{Proof}
+
+\begin{Proof}[2. Включение $\mathcal B_2\subseteq\mathcal B_5$]
+Возьмём произвольный открытый интервал
+\[
+(a;b),\qquad a,b\in\mathbb R,\quad a<b.
+\]
+В силу плотности рациональных чисел в $\mathbb R$ существуют последовательности рациональных чисел
+\[
+a_n,b_n\in\mathbb Q,
+\]
+такие что
+\[
+a_n\downarrow a,\qquad b_n\uparrow b,
+\]
+причём
+\[
+a<a_n<b_n<b.
+\]
+То есть левый конец приближается к $a$ справа, а правый конец приближается к $b$ слева.\par
+Получаем возрастающую последовательность интервалов
+\[
+(a_1;b_1)\subseteq(a_2;b_2)
+\subseteq\ldots\subseteq(a;b).
+\]
+Следовательно,
+\[
+(a;b)=\bigcup_{n=1}^{\infty}(a_n;b_n).
+\]
+Поскольку $a_n,b_n\in\mathbb Q$, по определению $\mathcal B_5$
+\[
+(a_n;b_n)\in\mathcal B_5
+\qquad\forall n\in\mathbb N.
+\]
+В силу замкнутости относительно счётных объединений
+\[
+(a;b)=\bigcup_{n=1}^{\infty}(a_n;b_n)
+\in\mathcal B_5.
+\]
+Таким образом, все открытые интервалы с вещественными концами принадлежат $\mathcal B_5$.\par
+По свойству наименьшей $\sigma$-алгебры
+\[
+\boxed{\mathcal B_2\subseteq\mathcal B_5.}
+\]
+Из двух включений получаем
+\[
+\boxed{\mathcal B_2=\mathcal B_5.}
+\qquad\square
+\]
+\end{Proof}
+
+\textbf{Главная идея всего доказательства} --- чтобы доказать включение одной порождённой $\sigma$-алгебры в другую, достаточно показать, что все порождающие множества первой принадлежат второй.
+\[
+\boxed{
+\chi_1\subseteq\sigma(\chi_2)
+\implies
+\sigma(\chi_1)\subseteq\sigma(\chi_2).
+}
+\]
+Поэтому мы и выражаем одни множества через другие с помощью операций, относительно которых замкнута $\sigma$-алгебра.
 
 \begin{Proof}[\topicmark{Интервалы и отрезки}Интервалы и отрезки\editorialmark]
 
