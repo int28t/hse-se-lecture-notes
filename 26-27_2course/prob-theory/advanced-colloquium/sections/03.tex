@@ -34,23 +34,45 @@
     В частности, $\mu^*(\varnothing)=0$.
 \end{remark}
 
-\begin{theorem}[\topicmark{Совпадение с мерой на алгебре}Совпадение с мерой на алгебре]
-    Для любого $A\in R(S)$ справедливо равенство $\mu^*(A)=\gamma(A)$.
+\begin{theorem}[\topicmark{Совпадение внешней меры с мерой на алгебре}Совпадение внешней меры с мерой на алгебре]
+    Пусть $S$ --- полуалгебра подмножеств $\Omega$, $m$ --- конечная $\sigma$-аддитивная мера на $S$,
+    а $\gamma$ --- её продолжение на алгебру $R(S)$.
+    Тогда для любого $A\in R(S)$
+    \[
+        \boxed{\mu^*(A)=\gamma(A).}
+    \]
 \end{theorem}
 
 \begin{Proof}[\topicmark{Доказательство}Доказательство]
     Пусть $A=\bigsqcup_{i=1}^{n}A_i$, $A_i\in S$.
-    Это покрытие $A$, поэтому
+    Дополним это покрытие пустыми множествами. Инфимум не превосходит суммы мер
+    для каждого отдельного покрытия, поэтому
     \[
         \mu^*(A)\leq\sum_{i=1}^{n}m(A_i)=\gamma(A).
     \]
-    С другой стороны, для любого покрытия $A\subseteq\bigcup_{j=1}^{\infty}B_j$,
-    $B_j\in S$, по $\sigma$-субаддитивности $\gamma$
+    Для обратной оценки возьмём произвольное покрытие
+    $A\subseteq\bigcup_{j=1}^{\infty}B_j$, где $B_j\in S$.
+    Множества $B_j$ могут пересекаться.
+
+    По условию $m$ является $\sigma$-аддитивной, поэтому её продолжение $\gamma$
+    на $R(S)$ также $\sigma$-аддитивно (п.~2h.5).
+    По критерию из п.~2g.5 для меры это равносильно $\sigma$-субаддитивности.
+    Применим её к выбранному покрытию и учтём, что $\gamma(B_j)=m(B_j)$, так как $B_j\in S$.
     \[
         \gamma(A)\leq\sum_{j=1}^{\infty}\gamma(B_j)
         =\sum_{j=1}^{\infty}m(B_j).
     \]
-    Переходя к инфимуму по покрытиям, получаем $\gamma(A)\leq\mu^*(A)$.
+    Сумма справа зависит от покрытия и может быть строго больше $\mu^*(A)$.
+    Число $\gamma(A)$ от покрытия не зависит и не превосходит \textbf{каждой} такой суммы.
+    Значит, $\gamma(A)$ --- нижняя грань множества этих сумм.
+    Инфимум --- наибольшая нижняя грань, поэтому
+    \[
+        \gamma(A)\leq
+        \inf\left\{\sum_{j=1}^{\infty}m(B_j)\colon
+        A\subseteq\bigcup_{j=1}^{\infty}B_j,\quad B_j\in S\right\}
+        =\mu^*(A).
+    \]
+    Из двух неравенств получаем $\mu^*(A)=\gamma(A)$.\hfill$\square$
 \end{Proof}
 
 \question{Свойства внешней меры}
@@ -85,22 +107,38 @@
 \end{theorem}
 
 \begin{Proof}[\topicmark{Доказательство}Доказательство]
-    Если сумма справа бесконечна, утверждение очевидно.
-    Пусть она конечна. Зафиксируем $\eps>0$. По определению инфимума
-    для каждого $i$ выберем покрытие
+    Если
     \[
-        A_i\subseteq\bigcup_{j=1}^{\infty}B_{ij},\qquad B_{ij}\in S,
-        \qquad
-        \sum_{j=1}^{\infty}m(B_{ij})<\mu^*(A_i)+\frac{\eps}{2^i}.
+        \sum_{i=1}^{\infty}\mu^*(A_i)=+\infty,
     \]
-    Счётное семейство всех $B_{ij}$ покрывает $A$. Поэтому
+    то требуемое неравенство выполняется автоматически, поскольку
+    \[
+        \mu^*(A)\leq m(\Omega)<+\infty.
+    \]
+    Далее считаем, что сумма справа конечна. Зафиксируем $\eps>0$.
+    Для каждого $i$ по определению инфимума выберем покрытие
+    $A_i\subseteq\bigcup_{j=1}^{\infty}B_{ij}$, где $B_{ij}\in S$, так, чтобы
+    \[
+        \mu^*(A_i)\leq\sum_{j=1}^{\infty}m(B_{ij})
+        <\mu^*(A_i)+\frac{\eps}{2^i}.
+    \]
+    Все эти покрытия вместе образуют счётное покрытие $A$, поскольку
+    \[
+        A\subseteq\bigcup_{i=1}^{\infty}A_i
+        \subseteq\bigcup_{i=1}^{\infty}\bigcup_{j=1}^{\infty}B_{ij}.
+    \]
+    По определению инфимума для $A$ получаем
+    \[
+        \mu^*(A)\leq\sum_{i=1}^{\infty}\left(\sum_{j=1}^{\infty}m(B_{ij})\right).
+    \]
+    Подставим верхнюю оценку для каждой внутренней суммы:
     \[
         \begin{aligned}
             \mu^*(A)
-            &\leq\sum_{i=1}^{\infty}\sum_{j=1}^{\infty}m(B_{ij})\\
-            &\leq\sum_{i=1}^{\infty}\mu^*(A_i)
-                 +\sum_{i=1}^{\infty}\frac{\eps}{2^i}
-             =\sum_{i=1}^{\infty}\mu^*(A_i)+\eps.
+            &\leq\sum_{i=1}^{\infty}\left(\mu^*(A_i)+\frac{\eps}{2^i}\right)\\
+            &=\sum_{i=1}^{\infty}\mu^*(A_i)
+                 +\eps\sum_{i=1}^{\infty}\frac{1}{2^i}\\
+            &=\sum_{i=1}^{\infty}\mu^*(A_i)+\eps.
         \end{aligned}
     \]
     Устремляя $\eps$ к нулю, получаем требуемое неравенство.
@@ -140,6 +178,11 @@
         \mu^*(A\mathbin{\triangle}A_\eps)<\eps.
     \]
     Обозначим систему всех таких множеств через $M$.
+    \[
+        M=\left\{A\subseteq\Omega\;\middle|\;
+        \forall\eps>0\ \exists A_\eps\in R(S):\quad
+        \mu^*(A\mathbin{\triangle}A_\eps)<\eps\right\}.
+    \]
 \end{definition}
 
 \begin{theorem}[\topicmark{Теорема}Теорема]
@@ -179,7 +222,30 @@
                       +\mu^*(B\mathbin{\triangle}B_{\eps/2})<\eps.
         \end{aligned}
     \]
-    Следовательно, $A\cap B\in M$.
+    Таким образом, для любого $\varepsilon>0$ мы нашли множество
+    \[
+        C_\varepsilon=A_{\varepsilon/2}\cap B_{\varepsilon/2}\in R(S),
+    \]
+    такое, что
+    \[
+        \mu^*\big((A\cap B)\mathbin{\triangle} C_\varepsilon\big)
+        <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+        =\varepsilon.
+    \]
+    Вспомним определение измеримости по Лебегу:
+    \[
+        C\in M
+        \iff
+        \forall\varepsilon>0\quad
+        \exists C_\varepsilon\in R(S):
+        \quad\mu^*(C\mathbin{\triangle} C_\varepsilon)<\varepsilon.
+    \]
+    Полагая $C=A\cap B$, видим, что все условия определения измеримости выполнены.
+
+    Следовательно,
+    \[
+        \boxed{A\cap B\in M.}\qquad\square
+    \]
 \end{Proof}
 
 \begin{Proof}[\topicmark{Симметрическая разность}Замкнутость относительно симметрической разности]
@@ -220,6 +286,29 @@
 \]
 \end{definition}
 
+\begin{remark}[\topicmark{Комментарий}Комментарий]
+    За последние несколько пунктов мы проделали следующий путь:
+    \[
+        \begin{gathered}
+            m\colon S\to[0,+\infty)\\
+            \downarrow\quad\text{продолжение на алгебру}\\
+            \gamma\colon R(S)\to[0,+\infty)\\
+            \downarrow\quad\text{построение внешней меры}\\
+            \mu^*\colon 2^\Omega\to[0,+\infty)\\
+            \downarrow\quad\text{ограничение на измеримые множества}\\
+            \boxed{\mu\colon M\to[0,+\infty)}
+        \end{gathered}
+    \]
+    При этом все построенные функции согласованы между собой:
+    \[
+        \begin{aligned}
+            A\in S &\implies m(A)=\gamma(A)=\mu^*(A)=\mu(A),\\
+            A\in R(S) &\implies \gamma(A)=\mu^*(A)=\mu(A),\\
+            A\in M &\implies \mu^*(A)=\mu(A).
+        \end{aligned}
+    \]
+\end{remark}
+
 \begin{theorem}[\topicmark{Аддитивность}Аддитивность]
 Пусть $A,B\in M$, $A\cap B=\varnothing$. Тогда
 \[
@@ -228,46 +317,278 @@
 \end{theorem}
 
 \begin{Proof}[\topicmark{Доказательство}Доказательство]
-Положим $C=A\sqcup B$. Так как $M$ есть алгебра, $C\in M$. Из субаддитивности внешней меры следует
+\textbf{Шаг 1. Докажем неравенство $\leqslant$.}
+
+Положим $C=A\sqcup B$. Поскольку $M$ --- алгебра, $C\in M$.
+
+По субаддитивности внешней меры
 \[
- \mu(C)=\mu^*(C)\leq\mu^*(A)+\mu^*(B)=\mu(A)+\mu(B).
-\]
-Докажем обратное неравенство. Возьмём $\eps>0$. По определению измеримости существуют $A_\eps,B_\eps\in R(S)$, для которых
-\[
- \mu^*(A\triangle A_\eps)<\eps,\qquad
- \mu^*(B\triangle B_\eps)<\eps.
-\]
-Так как $C\triangle(A_\eps\cup B_\eps)\subseteq
-(A\triangle A_\eps)\cup(B\triangle B_\eps)$, получаем
-\[
- \mu^*\bigl(C\triangle(A_\eps\cup B_\eps)\bigr)<2\eps.
-\]
-По оценке из \gotoq{3b} и совпадению $\mu^*$ с $\gamma$ на $R(S)$
-\[
-\begin{aligned}
- \mu(C)&\geq\mu^*(A_\eps\cup B_\eps)-2\eps\\
- &=\gamma(A_\eps)+\gamma(B_\eps)-\gamma(A_\eps\cap B_\eps)-2\eps\\
- &\geq\mu^*(A)+\mu^*(B)-4\eps-\gamma(A_\eps\cap B_\eps).
-\end{aligned}
+    \mu(C)=\mu^*(C)\leqslant\mu^*(A)+\mu^*(B)
+    =\mu(A)+\mu(B).
 \]
 \end{Proof}
 
-\begin{Proof}[\topicmark{Окончание доказательства}Окончание доказательства\editorialmark]
+\begin{Proof}[Шаг 2. Приблизим $A$ и $B$ элементами $R(S)$.]
+Зафиксируем $\varepsilon>0$. По определению измеримости существуют $A_\varepsilon,B_\varepsilon\in R(S)$, такие что
+\[
+    \mu^*(A\mathbin{\triangle} A_\varepsilon)<\varepsilon,
+    \qquad
+    \mu^*(B\mathbin{\triangle} B_\varepsilon)<\varepsilon.
+\]
+Положим $C_\varepsilon=A_\varepsilon\cup B_\varepsilon\in R(S)$.
 
+Поскольку
+\[
+    C\mathbin{\triangle} C_\varepsilon\subseteq
+    (A\mathbin{\triangle} A_\varepsilon)\cup(B\mathbin{\triangle} B_\varepsilon),
+\]
+по субаддитивности
+\[
+    \mu^*(C\mathbin{\triangle} C_\varepsilon)
+    <\varepsilon+\varepsilon=2\varepsilon.
+\]
+\end{Proof}
+
+\begin{Proof}[Шаг 3. Оценим разности мер.]
+По оценке из пункта \gotoq{3b}
+\[
+    |\mu^*(X)-\mu^*(Y)|\leqslant\mu^*(X\mathbin{\triangle} Y).
+\]
+Учитывая совпадение $\mu^*$ с $\gamma$ на $R(S)$, получаем
+\[
+    \begin{aligned}
+        |\mu(A)-\gamma(A_\varepsilon)|&<\varepsilon,\\
+        |\mu(B)-\gamma(B_\varepsilon)|&<\varepsilon,\\
+        |\mu(C)-\gamma(C_\varepsilon)|&<2\varepsilon.
+    \end{aligned}
+\]
+Раскрывая модули, берём необходимые нам оценки:
+\[
+    \boxed{
+    \begin{aligned}
+        \gamma(A_\varepsilon)&\geqslant\mu(A)-\varepsilon,\\
+        \gamma(B_\varepsilon)&\geqslant\mu(B)-\varepsilon,\\
+        \mu(C)&\geqslant\gamma(C_\varepsilon)-2\varepsilon.
+    \end{aligned}
+    }
+\]
+\end{Proof}
+
+\begin{Proof}[Шаг 4. Оценим пересечение приближающих множеств.]
+Хотя $A\cap B=\varnothing$, приближающие множества могут пересекаться.
+
+Однако любая точка из $A_\varepsilon\cap B_\varepsilon$ не принадлежит хотя бы одному из множеств $A,B$. Поэтому
+\[
+    A_\varepsilon\cap B_\varepsilon
+    \subseteq(A\mathbin{\triangle} A_\varepsilon)
+    \cup(B\mathbin{\triangle} B_\varepsilon).
+\]
+Следовательно,
+\[
+    \begin{aligned}
+        \gamma(A_\varepsilon\cap B_\varepsilon)
+        &=\mu^*(A_\varepsilon\cap B_\varepsilon)\\
+        &\leqslant\mu^*(A\mathbin{\triangle} A_\varepsilon)
+        +\mu^*(B\mathbin{\triangle} B_\varepsilon)\\
+        &<2\varepsilon.
+    \end{aligned}
+\]
+\end{Proof}
+
+\begin{Proof}[Шаг 5. Докажем обратное неравенство.]
+По аддитивности $\gamma$ применим формулу включений-исключений и подставим полученные оценки:
+\[
+    \begin{aligned}
+        \mu(C)
+        &\geqslant\gamma(C_\varepsilon)-2\varepsilon\\
+        &=\gamma(A_\varepsilon)+\gamma(B_\varepsilon)
+        -\gamma(A_\varepsilon\cap B_\varepsilon)-2\varepsilon\\
+        &\geqslant(\mu(A)-\varepsilon)+(\mu(B)-\varepsilon)
+        -2\varepsilon-2\varepsilon\\
+        &=\mu(A)+\mu(B)-6\varepsilon.
+    \end{aligned}
+\]
+В силу произвольности $\varepsilon>0$, устремляя $\varepsilon\to0$, получаем
+\[
+    \mu(C)\geqslant\mu(A)+\mu(B).
+\]
+\end{Proof}
+
+\begin{Proof}[Шаг 6. Объединим оба неравенства.]
+\[
+    \begin{cases}
+        \mu(C)\leqslant\mu(A)+\mu(B),\\
+        \mu(C)\geqslant\mu(A)+\mu(B).
+    \end{cases}
+\]
+Следовательно,
+\[
+    \boxed{\mu(A\sqcup B)=\mu(A)+\mu(B).}\qquad\square
+\]
 \end{Proof}
 
 \question{Измеримые множества. Счётная аддитивность меры Лебега}
 
-\begin{theorem}[\topicmark{Теорема}Теорема\editorialmark]
-
+\begin{theorem}[\topicmark{Теорема}Теорема]
+Система $M$ всех измеримых по Лебегу множеств является $\sigma$-алгеброй,
+а мера Лебега $\mu$ на ней является $\sigma$-аддитивной.
+\begin{enumerate}
+    \item Для любых $A_1,A_2,\ldots\in M$
+    \[
+        \boxed{\bigcup_{n=1}^{\infty}A_n\in M.}
+    \]
+    \item Для любых попарно непересекающихся $A_1,A_2,\ldots\in M$
+    \[
+        \boxed{\mu\left(\bigsqcup_{n=1}^{\infty}A_n\right)
+        =\sum_{n=1}^{\infty}\mu(A_n).}
+    \]
+\end{enumerate}
 \end{theorem}
 
-\begin{Proof}[\topicmark{Счётные объединения}Счётные объединения\editorialmark]
+\begingroup
+\tcbset{myboxstyle/.append style={breakable}}
+\begin{Proof}[\topicmark{Счётные объединения}Счётные объединения]
+Поскольку в пункте \gotoq{3c} мы уже доказали, что $M$ является алгеброй, достаточно доказать её замкнутость относительно счётных объединений.
 
+Пусть $A_1,A_2,\ldots\in M$. Обозначим
+\[
+    A=\bigcup_{n=1}^{\infty}A_n.
+\]
+Нам необходимо доказать, что $A\in M$.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 1. Перейдём к попарно непересекающимся множествам.}
+
+Положим
+\[
+    \begin{aligned}
+        B_1&=A_1,\\
+        B_2&=A_2\setminus A_1,\\
+        B_3&=A_3\setminus(A_1\cup A_2),\\
+        &\ \vdots\\
+        B_n&=A_n\setminus\bigcup_{k=1}^{n-1}A_k.
+    \end{aligned}
+\]
+Поскольку $M$ является алгеброй, все $B_n\in M$.
+
+По построению множества $B_n$ попарно не пересекаются и
+\[
+    A=\bigcup_{n=1}^{\infty}A_n
+    =\bigsqcup_{n=1}^{\infty}B_n.
+\]
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 2. Докажем сходимость ряда мер.}
+
+По конечной аддитивности $\mu$, доказанной в пункте \gotoq{3d}, для любого $N\in\mathbb N$
+\[
+    \sum_{n=1}^{N}\mu(B_n)
+    =\mu\left(\bigsqcup_{n=1}^{N}B_n\right)
+    \leqslant\mu(\Omega)<+\infty.
+\]
+Частичные суммы ряда не убывают и ограничены сверху, следовательно, ряд сходится:
+\[
+    \sum_{n=1}^{\infty}\mu(B_n)<+\infty.
+\]
+Поэтому для любого $\varepsilon>0$ существует такое $N$, что
+\[
+    \boxed{\sum_{n=N+1}^{\infty}\mu(B_n)<\frac{\varepsilon}{2}.}
+\]
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 3. Приблизим счётное объединение конечным.}
+
+Положим
+\[
+    C_N=\bigsqcup_{n=1}^{N}B_n\in M.
+\]
+Поскольку $C_N\subseteq A$,
+\[
+    A\mathbin{\triangle} C_N
+    =A\setminus C_N
+    =\bigsqcup_{n=N+1}^{\infty}B_n.
+\]
+По $\sigma$-субаддитивности внешней меры
+\[
+    \begin{aligned}
+        \mu^*(A\mathbin{\triangle} C_N)
+        &\leqslant\sum_{n=N+1}^{\infty}\mu^*(B_n)\\
+        &=\sum_{n=N+1}^{\infty}\mu(B_n)\\
+        &<\frac{\varepsilon}{2}.
+    \end{aligned}
+\]
+Здесь мы используем именно $\sigma$-субаддитивность $\mu^*$, поскольку $\sigma$-аддитивность $\mu$ нам ещё предстоит доказать.
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 4. Воспользуемся определением измеримости.}
+
+Поскольку $C_N\in M$, по определению измеримости существует такое $C_\varepsilon\in R(S)$, что
+\[
+    \mu^*(C_N\mathbin{\triangle} C_\varepsilon)
+    <\frac{\varepsilon}{2}.
+\]
+Учитывая включение
+\[
+    A\mathbin{\triangle} C_\varepsilon
+    \subseteq
+    (A\mathbin{\triangle} C_N)\cup(C_N\mathbin{\triangle} C_\varepsilon),
+\]
+по субаддитивности получаем
+\[
+    \begin{aligned}
+        \mu^*(A\mathbin{\triangle} C_\varepsilon)
+        &\leqslant\mu^*(A\mathbin{\triangle} C_N)
+        +\mu^*(C_N\mathbin{\triangle} C_\varepsilon)\\
+        &<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+        =\varepsilon.
+    \end{aligned}
+\]
+Таким образом, для любого $\varepsilon>0$ мы нашли множество $C_\varepsilon\in R(S)$, такое что
+\[
+    \mu^*(A\mathbin{\triangle} C_\varepsilon)<\varepsilon.
+\]
+По определению измеримости $A\in M$.
+
+Следовательно,
+\[
+    \boxed{M\text{ является }\sigma\text{-алгеброй.}}\qquad\square
+\]
+\end{minipage}
 \end{Proof}
+\endgroup
 
-\begin{Proof}[\topicmark{Счётная аддитивность}Счётная аддитивность\editorialmark]
+\begin{Proof}[\topicmark{Счётная аддитивность}Счётная аддитивность]
+В пункте \gotoq{3d} мы доказали, что $\mu$ является конечно-аддитивной мерой на $M$.
+Покажем, что она также является $\sigma$-субаддитивной.
 
+Пусть $A,A_1,A_2,\ldots\in M$, причём
+\[
+    A\subseteq\bigcup_{n=1}^{\infty}A_n.
+\]
+По определению меры Лебега и $\sigma$-субаддитивности внешней меры (пункт \gotoq{3b}) получаем
+\[
+    \begin{aligned}
+        \mu(A)&=\mu^*(A)\\
+        &\leqslant\sum_{n=1}^{\infty}\mu^*(A_n)\\
+        &=\sum_{n=1}^{\infty}\mu(A_n).
+    \end{aligned}
+\]
+Следовательно, $\mu$ является $\sigma$-субаддитивной.
+
+Вспомним \textbf{критерий счётной аддитивности меры из пункта \gotoq{2g}}.
+Для конечно-аддитивной меры справедлива равносильность
+\[
+    \boxed{\sigma\text{-аддитивность}\iff\sigma\text{-субаддитивность}.}
+\]
+Поскольку $\mu$ является конечно-аддитивной и $\sigma$-субаддитивной,
+по данному критерию она является $\sigma$-аддитивной.
+
+Таким образом, для любых попарно непересекающихся множеств $A_1,A_2,\ldots\in M$
+\[
+    \boxed{\mu\left(\bigsqcup_{n=1}^{\infty}A_n\right)
+    =\sum_{n=1}^{\infty}\mu(A_n).}\qquad\square
+\]
 \end{Proof}
 
 \question{Меры Бореля, Лебега--Стилтьеса и Лебега. Множество Витали}
@@ -286,29 +607,9 @@
 Лебегово продолжение этой меры называется \textbf{мерой Лебега--Стилтьеса}. Её ограничение на $\mathcal B(\R)$ есть борелевская мера.
 \end{definition}
 
-\begin{definition}[\topicmark{Полнота меры}Полнота меры]
-Мера $\mu$ на $\sigma$-алгебре $\mathcal A$ называется \textbf{полной}, если
-\[
- A\in\mathcal A,\quad \mu(A)=0,\quad B\subseteq A
- \quad\Longrightarrow\quad B\in\mathcal A.
-\]
-\end{definition}
-
-\begin{Proof}[\topicmark{Полнота лебегова продолжения}Полнота лебегова продолжения]
-Если $A\in M$, $\mu(A)=0$ и $B\subseteq A$, то
-\[
- \mu^*(B\triangle\varnothing)=\mu^*(B)\leq\mu^*(A)=\mu(A)=0.
-\]
-Так как $\varnothing\in R(S)$, по определению измеримости $B\in M$.
-\end{Proof}
-
 \begin{definition}[\topicmark{Классическая мера Лебега}Классическая мера Лебега]
 На полукольце промежутков отрезка $[0;1]$ положим $m(I)$ равной длине промежутка $I$. Лебегово продолжение этой меры есть \textbf{классическая мера Лебега} $\lambda$ на $[0;1]$.
 \end{definition}
-
-\begin{remark}[\topicmark{Инвариантность длины}Инвариантность длины\editorialmark]
-
-\end{remark}
 
 \begin{theorem}[\topicmark{Множество Витали}Множество Витали]
 Существует множество $V\subseteq[0;1]$, неизмеримое по классической мере Лебега.
@@ -345,17 +646,123 @@
 \clearpage
 \question{Теорема Каратеодори. Следствия}
 
-\begin{theorem}[\topicmark{Теорема Каратеодори}Теорема Каратеодори\editorialmark]
+\begin{theorem}[\topicmark{Теорема Каратеодори}Теорема Каратеодори]
+Пусть $S$ --- полуалгебра подмножеств $\Omega$, а $m$ --- конечная $\sigma$-аддитивная мера на $S$.
 
+Тогда существует единственная $\sigma$-аддитивная мера
+\[
+    \nu\colon\sigma(S)\to[0,+\infty),
+\]
+являющаяся продолжением $m$, то есть
+\[
+    \boxed{\forall A\in S\quad \nu(A)=m(A).}
+\]
 \end{theorem}
 
-\begin{Proof}[\topicmark{Существование}Существование\editorialmark]
+\begin{Proof}[\topicmark{Существование}Доказательство существования]
+В пункте \gotoq{3e} мы доказали, что система измеримых по Лебегу множеств $M$ является $\sigma$-алгеброй, а мера $\mu$ на ней является $\sigma$-аддитивной.
 
+Поскольку
+\[
+    S\subseteq M,
+\]
+а $\sigma(S)$ --- наименьшая $\sigma$-алгебра, содержащая $S$, имеем
+\[
+    \sigma(S)\subseteq M.
+\]
+Ограничим меру Лебега на $\sigma(S)$:
+\[
+    \boxed{\nu=\mu|_{\sigma(S)}.}
+\]
+Полученная мера является $\sigma$-аддитивной.
+
+При этом для любого $A\in S$
+\[
+    \nu(A)=\mu(A)=\mu^*(A)=\gamma(A)=m(A).
+\]
+Следовательно, продолжение существует. $\square$
 \end{Proof}
 
-\begin{Proof}[\topicmark{Единственность}Единственность\editorialmark]
+\begingroup
+\tcbset{myboxstyle/.append style={breakable}}
+\begin{Proof}[\topicmark{Единственность}Доказательство единственности]
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 1. Рассмотрим произвольное продолжение.}
 
+Пусть $\nu$ --- произвольная $\sigma$-аддитивная мера на $\sigma(S)$, продолжающая $m$.
+
+Докажем, что
+\[
+    \nu(A)=\mu(A)
+    \qquad\forall A\in\sigma(S).
+\]
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 2. Докажем неравенство $\nu(A)\leqslant\mu(A)$.}
+
+Рассмотрим произвольное покрытие
+\[
+    A\subseteq\bigcup_{i=1}^{\infty}A_i,
+    \qquad A_i\in S.
+\]
+По $\sigma$-субаддитивности $\nu$
+\[
+    \nu(A)\leqslant
+    \sum_{i=1}^{\infty}\nu(A_i)
+    =\sum_{i=1}^{\infty}m(A_i).
+\]
+Поскольку неравенство выполняется для любого покрытия, переходя к инфимуму, получаем
+\[
+    \nu(A)\leqslant\mu^*(A)=\mu(A).
+\]
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 3. Докажем обратное неравенство.}
+
+Поскольку $\sigma(S)$ является $\sigma$-алгеброй,
+\[
+    \overline A=\Omega\setminus A\in\sigma(S).
+\]
+Применим полученное неравенство к дополнению:
+\[
+    \nu(\overline A)\leqslant\mu(\overline A).
+\]
+По аддитивности
+\[
+    \nu(\Omega)-\nu(A)
+    \leqslant
+    \mu(\Omega)-\mu(A).
+\]
+Но поскольку обе меры продолжают $m$, а $\Omega\in S$,
+\[
+    \nu(\Omega)=\mu(\Omega)=m(\Omega)<+\infty.
+\]
+Следовательно,
+\[
+    -\nu(A)\leqslant-\mu(A),
+\]
+откуда
+\[
+    \nu(A)\geqslant\mu(A).
+\]
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Шаг 4. Объединим неравенства.}
+
+\[
+    \begin{cases}
+        \nu(A)\leqslant\mu(A),\\
+        \nu(A)\geqslant\mu(A).
+    \end{cases}
+\]
+Следовательно,
+\[
+    \boxed{\nu(A)=\mu(A)\quad\forall A\in\sigma(S).}
+    \qquad\square
+\]
+\end{minipage}
 \end{Proof}
+\endgroup
 
 % Основной коллоквиум, вопросы о распределении и функции распределения
 
