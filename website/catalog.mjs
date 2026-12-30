@@ -1,5 +1,7 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
+  lstatSync,
   readFileSync,
   writeFileSync,
   mkdirSync,
@@ -15,7 +17,8 @@ const files = new Set(
     .split("\0")
     .filter((f) => /\.pdf$/i.test(f)),
 );
-files.delete("26-27_2course/prob-theory/colloquium/figures/party-let-p.pdf");
+const keyFor = (path) =>
+  createHash("sha256").update(path).digest("hex").slice(0, 16);
 const subjects = [],
   docs = [];
 let subject;
@@ -62,8 +65,12 @@ add(
   "seminars/probability-theory-seminars_26-27.pdf",
 );
 for (const f of [...files].sort())
-  if (f.startsWith(subject.folder + "seminars/conditions/")) {
-    const n = Number(f.match(/(\d+)\.pdf$/)[1]);
+  if (
+    f.startsWith(subject.folder + "seminars/conditions/sem_") &&
+    /\/sem_\d+\.pdf$/i.test(f)
+  ) {
+    const n = Number(f.match(/(\d+)\.pdf$/i)[1]);
+    if (docs.some((d) => d.id === "tv-sheet-" + n)) continue;
     add(
       lessons,
       "sheet-" + n,
@@ -178,15 +185,16 @@ for (const f of [...files].sort((a, b) =>
 ))
   if (f.startsWith(subject.folder + "seminar materials/")) {
     const base = f.split("/").pop().slice(0, -4);
-    const key = base.startsWith("М")
-      ? "svd"
-      : base
-          .toLowerCase()
-          .replace(/[^a-z0-9+_].*/, "")
-          .replace("+", "plus");
+    const key =
+      base === "Медведь - SVD и полярное"
+        ? "svd"
+        : base
+            .toLowerCase()
+            .replace(/[^a-z0-9+_].*/, "")
+            .replace("+", "plus");
     add(
       lessons,
-      key,
+      key && !docs.some((d) => d.id === "algebra-" + key) ? key : keyFor(f),
       base
         .replace(/^alg(\d+)/i, "Листок $1")
         .replace("_ext", " (расширенный)")
@@ -300,10 +308,40 @@ add(
   "Формулы по макроэкономике",
   "cheatsheet/macro-formulas.pdf",
 );
-if (files.size)
-  throw Error(
-    "Добавьте в каталог или исключите явно: " + [...files].join(", "),
+// Unlisted notes get stable URLs derived from their repository paths.
+const readable = (value) => value.replace(/[_-]+/g, " ").trim();
+for (const path of files) {
+  const match = /^(\d\d-\d\d_(\d+)course\/([^/]+)\/)(.+)\.pdf$/i.exec(path);
+  if (!match || /\/(figures|files|assets|images|build|out)\//i.test(path))
+    continue;
+  const [, folder, year, dir, stem] = match;
+  subject = subjects.find((s) => s.folder === folder);
+  if (!subject) {
+    const name = readable(dir);
+    subject = {
+      id: "course-" + keyFor(folder),
+      year: Number(year),
+      folder,
+      name,
+      title: name,
+      aliases: "",
+    };
+    subjects.push(subject);
+  }
+  const parts = stem.split("/");
+  const name = parts.pop();
+  const title =
+    /^(main|intro|index)$/i.test(name) && parts.length
+      ? parts.join(" / ")
+      : name;
+  add(
+    "Другие материалы",
+    "pdf-" + keyFor(path),
+    readable(title),
+    path.slice(folder.length),
   );
+  console.log("Автоматически добавлен", path);
+}
 
 mkdirSync("public/pdf", { recursive: true });
 for (const f of readdirSync("public/pdf"))
@@ -327,6 +365,7 @@ for (const pkg of [
 }
 for (const doc of docs) {
   const src = "../" + doc.path;
+  if (!lstatSync(src).isFile()) throw Error("Ожидался обычный PDF: " + src);
   copyFileSync(src, "public/pdf/" + doc.id + ".pdf");
   const task = getDocument({
     data: new Uint8Array(readFileSync(src)),
@@ -348,7 +387,13 @@ for (const doc of docs) {
             ? dest[0]
             : await pdf.getPageIndex(dest[0]));
         const y = dest[1].name === "XYZ" ? dest[3] : null;
-        doc.outline.push({ title: item.title.trim(), page, depth, y });
+        // These LaTeX bookmarks omit math symbols visible on the printed page.
+        let title = item.title.trim();
+        if (doc.id === "tv-lectures")
+          title = title
+            .replace("Свойства -алгебры", "Свойства σ-алгебры")
+            .replace("-кольца и -кольца", "σ-кольца и δ-кольца");
+        doc.outline.push({ title, page, depth, y });
       }
       await visit(item.items, depth + 1);
     }

@@ -50,22 +50,24 @@ type Panel = keyof typeof panels;
 function Courses({ id, close }: { id: string; close?: () => void }) {
   return (
     <nav>
-      {[2, 1].map((y) => (
-        <section key={y}>
-          <h3>{y} курс</h3>
-          {subjects
-            .filter((s) => s.year === y)
-            .map((s) => (
-              <a
-                href={"#/subject/" + s.id}
-                aria-current={s.id === id ? "page" : undefined}
-                onClick={close}
-              >
-                {s.name}
-              </a>
-            ))}
-        </section>
-      ))}
+      {[...new Set(subjects.map((s) => s.year))]
+        .sort((a, b) => b - a)
+        .map((y) => (
+          <section key={y}>
+            <h3>{y} курс</h3>
+            {subjects
+              .filter((s) => s.year === y)
+              .map((s) => (
+                <a
+                  href={"#/subject/" + s.id}
+                  aria-current={s.id === id ? "page" : undefined}
+                  onClick={close}
+                >
+                  {s.name}
+                </a>
+              ))}
+          </section>
+        ))}
     </nav>
   );
 }
@@ -238,10 +240,7 @@ function Catalog({
                         <summary>
                           <Icon icon={ChevronDown} />
                           {bundle}
-                          <small>
-                            {bundleDocs.length}{" "}
-                            {bundleDocs.length === 3 ? "файла" : "листков"}
-                          </small>
+                          <small>{bundleDocs.length} PDF</small>
                         </summary>
                         {bundleDocs.map(row)}
                       </details>

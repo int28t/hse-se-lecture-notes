@@ -88,6 +88,7 @@ const art: Record<string, any> = {
   ),
 };
 export function Art({ id }: { id: string }) {
+  if (!Object.hasOwn(art, id)) return null;
   return (
     <svg
       aria-hidden="true"
