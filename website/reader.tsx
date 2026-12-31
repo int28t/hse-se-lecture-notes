@@ -1,3 +1,4 @@
+import { Solutions } from "./solutions";
 import { OpenNotes } from "./notes";
 import { Highlights } from "./highlights";
 import { tg } from "./telegram";
@@ -454,6 +455,7 @@ export function Reader({
               }}
             />
           </div>
+          <Solutions doc={doc} pos={pos} frame={frame} focus={focus} />
           {finding && (
             <div class="find">
               <input

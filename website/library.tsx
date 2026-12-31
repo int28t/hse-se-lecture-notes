@@ -23,6 +23,10 @@ export type Doc = {
   changed: number;
   added: boolean;
   outline: Topic[];
+  solutions: {
+    title: string;
+    parts: { page: number; top: number; bottom: number }[];
+  }[];
 };
 export type Position = { id: string; page: number; y?: number; time?: number };
 export const docs: Doc[] = data.docs,
@@ -85,6 +89,7 @@ export function Button({
 }
 export type Grade = "new" | "review" | "known";
 type Settings = {
+  hideSolutions: Record<string, boolean>;
   seen: Record<string, string>;
   grades: Record<string, Grade>;
   marks: Position[];
@@ -94,6 +99,7 @@ type Settings = {
   theme: "light" | "paper" | "dark";
 };
 export const prefs: Settings = {
+  hideSolutions: {},
   seen: {},
   grades: {},
   marks: [],

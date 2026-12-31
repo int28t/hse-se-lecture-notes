@@ -1,3 +1,4 @@
+import { supported, solutionPage, solutionRegions } from "./index-solutions.mjs";
 import { gzipSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -367,8 +368,9 @@ for (const pkg of [
 }
 // Group text by page and bookmark so a match opens the right exercise.
 const sections = [];
-async function indexPage(doc, page) {
+async function indexPage(doc, page, layouts) {
   const { items } = await page.getTextContent();
+  if (supported.has(doc.id)) layouts.push(solutionPage(page, items));
   const anchors = doc.outline
     .filter((t) => t.page === page.pageNumber && t.y != null)
     .sort((a, b) => b.y - a.y);
@@ -444,8 +446,10 @@ for (const doc of docs) {
     }
   }
   await visit(await pdf.getOutline());
+  const layouts = [];
   for (let n = 1; n <= doc.pages; n++)
-    await indexPage(doc, await pdf.getPage(n));
+    await indexPage(doc, await pdf.getPage(n), layouts);
+  doc.solutions = layouts.length ? solutionRegions(doc, layouts) : [];
   await task.destroy();
 }
 const bytes = gzipSync(JSON.stringify(sections));

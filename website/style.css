@@ -1096,3 +1096,73 @@ span .newDot,
     margin: 0 7px;
   }
 }
+
+.solutionBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+  font-size: 16px;
+  color: var(--blue);
+  background: var(--desk);
+}
+.solutionBar button,
+.solutionBar a {
+  gap: 6px;
+  min-height: 40px;
+}
+.solutionBar svg {
+  width: 17px;
+}
+.viewport .solutionCover {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 6;
+  min-height: 0;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--blue);
+  font:
+    16px "PT Sans",
+    sans-serif;
+  border: 0;
+}
+.solutionCover::before {
+  content: "";
+  position: absolute;
+  inset: 3px 6%;
+  background: var(--tint);
+  border-radius: 6px;
+}
+.solutionCover :is(button, a) {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  color: var(--blue);
+}
+.solutionCover a {
+  color: var(--muted);
+}
+.solutionCover :is(button, a):hover {
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  .solutionBar {
+    gap: 10px;
+    font-size: 15px;
+  }
+  .solutionBar button[aria-label] {
+    width: 32px;
+    justify-content: center;
+  }
+  .viewport .solutionCover {
+    font-size: 14px;
+  }
+}
