@@ -1,5 +1,11 @@
 import { render } from "preact";
-import { useLayoutEffect, useEffect, useRef, useState } from "preact/hooks";
+import {
+  useMemo,
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+} from "preact/hooks";
 import {
   Bookmark,
   Search,
@@ -9,6 +15,8 @@ import {
   FileText,
   Layers,
   Moon,
+  BookOpen,
+  SunMoon,
   Sun,
   X,
   History,
@@ -27,10 +35,10 @@ import {
   marked,
   toggle,
   topic,
-  search,
   repo,
   type Doc,
 } from "./library";
+import { search, loadText, snippet } from "./search";
 import { Reader } from "./reader";
 import "@fontsource/pt-serif/cyrillic-400.css";
 import "@fontsource/pt-serif/latin-400.css";
@@ -41,6 +49,7 @@ import "@fontsource/pt-sans/latin-700.css";
 import "./style.css";
 
 const panels = {
+  theme: "Тема чтения",
   courses: "Предметы",
   find: "Поиск по всем предметам",
   marks: "Закладки",
@@ -73,44 +82,137 @@ function Courses({ id, close }: { id: string; close?: () => void }) {
 }
 function SearchResults() {
   const [q, set] = useState("");
-  const list = search(q);
+  const [course, setCourse] = useState("");
+  const [group, setGroup] = useState("");
+  const [limit, more] = useState(30);
+  const [body, loaded] = useState<Awaited<ReturnType<typeof loadText>>>();
+  const [failed, fail] = useState(false);
+  const results = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    loadText()
+      .then(loaded)
+      .catch(() => fail(true));
+  }, []);
+  useLayoutEffect(() => {
+    more(30);
+    results.current?.scrollTo(0, 0);
+  }, [q, course, group]);
+  const { hits, words, suggestion } = useMemo(
+    () => search(q, body ?? [], course, group),
+    [q, body, course, group],
+  );
+  const highlight = (text: string, clip = false) =>
+    snippet(text, words, clip).map((part, i) =>
+      i % 2 ? <mark>{part}</mark> : part,
+    );
+  const groups = [
+    ...new Set(
+      docs.filter((d) => !course || d.subject === course).map((d) => d.group),
+    ),
+  ];
   return (
     <>
       <input
         class="query"
         type="search"
+        maxLength={180}
         autofocus
-        placeholder="Предмет, конспект или тема"
+        placeholder="Название, тема или фраза из PDF"
         aria-label="Запрос"
         value={q}
         onInput={(e) => set(e.currentTarget.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && list.length) {
-            const t = list[0];
-            location.hash = read({ ...t, id: t.d.id });
-          }
+          if (e.key === "Enter" && !e.isComposing)
+            results.current?.querySelector("a")?.click();
         }}
       />
-      <div class="results">
-        {!q.trim() ? (
-          <p>Например, «тервер» или «нормальное распределение»</p>
-        ) : list.length ? (
-          list.map((t) => (
-            <a href={read({ ...t, id: t.d.id })}>
-              {t.label}
-              <small>
-                {subject(t.d.subject).name} ·{" "}
-                {t.heading ? t.d.title : t.d.group} · стр. {t.page}
-              </small>
-            </a>
-          ))
+      <div class="filters">
+        <select
+          aria-label="Предмет"
+          value={course}
+          onChange={(e) => {
+            setCourse(e.currentTarget.value);
+            setGroup("");
+          }}
+        >
+          <option value="">Все предметы</option>
+          {subjects.map((s) => (
+            <option value={s.id}>{s.name}</option>
+          ))}
+        </select>
+        <select
+          aria-label="Раздел"
+          value={group}
+          onChange={(e) => setGroup(e.currentTarget.value)}
+        >
+          <option value="">Все разделы</option>
+          {groups.map((g) => (
+            <option>{g}</option>
+          ))}
+        </select>
+      </div>
+      <div class="results" ref={results}>
+        {failed ? (
+          <p role="status">
+            Поиск по тексту недоступен. Ищем по названиям и оглавлениям.
+          </p>
         ) : (
-          <p>Совпадений нет. Попробуйте другое название.</p>
+          !body && <p role="status">Загружаем индекс PDF…</p>
+        )}
+        {!q.trim() ? (
+          <p>Например, «Байес», «ЦПТ» или «нормальное распределение»</p>
+        ) : hits.length ? (
+          <>
+            {hits.slice(0, limit).map((t) => (
+              <div class="hit">
+                <a href={read({ ...t, id: t.d.id })}>
+                  {highlight(t.label)}
+                  <small>
+                    {subject(t.d.subject).name} ·{" "}
+                    {t.label === t.d.title ? t.d.group : t.d.title} · стр.{" "}
+                    {t.page}
+                  </small>
+                  {t.text && (
+                    <span class="excerpt">{highlight(t.text, true)}</span>
+                  )}
+                </a>
+                {t.alternate && (
+                  <a
+                    class="edition"
+                    href={read({ ...t.alternate, id: t.alternate.d.id })}
+                  >
+                    {t.alternate.d.title} · стр. {t.alternate.page}
+                  </a>
+                )}
+              </div>
+            ))}
+            {hits.length > limit && (
+              <button class="more" onClick={() => more(limit + 30)}>
+                Показать ещё · {hits.length - limit}
+              </button>
+            )}
+          </>
+        ) : (
+          (body || failed) && (
+            <p>
+              Совпадений нет.{" "}
+              {suggestion && (
+                <button class="more" onClick={() => set(suggestion)}>
+                  Искать «{suggestion}»
+                </button>
+              )}
+            </p>
+          )
         )}
       </div>
     </>
   );
 }
+const themes = [
+  ["light", "Светлая", Sun],
+  ["paper", "Бумага", BookOpen],
+  ["dark", "Ночная", Moon],
+] as const;
 const scrollPositions = new Map<string, number>();
 const openGroups = new Set<string>();
 history.scrollRestoration = "manual";
@@ -183,13 +285,9 @@ function Catalog({
             onClick={() => open("recent")}
           />
           <Button
-            label={prefs.dark ? "Светлая тема" : "Тёмная тема"}
-            icon={prefs.dark ? Sun : Moon}
-            onClick={() => {
-              prefs.dark = !prefs.dark;
-              save();
-              update();
-            }}
+            label="Тема чтения"
+            icon={SunMoon}
+            onClick={() => open("theme")}
           />
         </div>
       </header>
@@ -289,7 +387,7 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    document.documentElement.dataset.theme = prefs.dark ? "dark" : "light";
+    document.documentElement.dataset.theme = prefs.theme;
     prefs.course = s.id;
     save();
     document.title =
@@ -306,6 +404,7 @@ function App() {
       {doc ? (
         <Reader
           key={doc.id}
+          chooseTheme={() => open("theme")}
           doc={doc}
           page={Math.max(1, Math.min(doc.pages, Math.floor(Number(p)) || 1))}
           y={y && Number.isFinite(+y) ? Number(y) : undefined}
@@ -329,7 +428,25 @@ function App() {
               <h2>{panels[panel]}</h2>
               <Button label="Закрыть" icon={X} onClick={() => open(null)} />
             </div>
-            {panel === "courses" ? (
+            {panel === "theme" ? (
+              <div class="themes">
+                {themes.map(([value, label, icon]) => (
+                  <button
+                    data-theme={value}
+                    aria-pressed={prefs.theme === value}
+                    onClick={() => {
+                      prefs.theme = value;
+                      save();
+                      update();
+                      open(null);
+                    }}
+                  >
+                    <Icon icon={icon} />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : panel === "courses" ? (
               <Courses id={s.id} />
             ) : panel === "find" ? (
               <SearchResults />

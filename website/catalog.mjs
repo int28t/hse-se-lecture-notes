@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -363,6 +364,37 @@ for (const pkg of [
     "public/" + pkg.split("/").pop() + "-license.txt",
   );
 }
+// Group text by page and bookmark so a match opens the right exercise.
+const sections = [];
+async function indexPage(doc, page) {
+  const { items } = await page.getTextContent();
+  const anchors = doc.outline
+    .filter((t) => t.page === page.pageNumber && t.y != null)
+    .sort((a, b) => b.y - a.y);
+  let next = 0,
+    anchor = null,
+    text = "";
+  function flush() {
+    const clean = text
+      .replace(/(\p{L})-\n(?=\p{Ll})/gu, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (clean) sections.push([doc.id, page.pageNumber, anchor, clean]);
+    text = "";
+  }
+  for (const item of items) {
+    if (!("str" in item)) continue;
+    const y = item.transform[5];
+    if (item.str.trim() && next < anchors.length && y <= anchors[next].y) {
+      flush();
+      while (next < anchors.length && y <= anchors[next].y)
+        anchor = anchors[next++].y;
+    }
+    text += item.str + (item.hasEOL ? "\n" : "");
+  }
+  flush();
+  page.cleanup();
+}
 for (const doc of docs) {
   const src = "../" + doc.path;
   if (!lstatSync(src).isFile()) throw Error("Ожидался обычный PDF: " + src);
@@ -399,9 +431,17 @@ for (const doc of docs) {
     }
   }
   await visit(await pdf.getOutline());
+  for (let n = 1; n <= doc.pages; n++)
+    await indexPage(doc, await pdf.getPage(n));
   await task.destroy();
 }
-writeFileSync("catalog.json", JSON.stringify({ subjects, docs }));
+const bytes = gzipSync(JSON.stringify(sections));
+const searchFile = "search-" + keyFor(bytes) + ".bin";
+for (const name of readdirSync("public"))
+  if (/^search-[a-f0-9]{16}\.bin$/.test(name) && name !== searchFile)
+    unlinkSync("public/" + name);
+writeFileSync("public/" + searchFile, bytes);
+writeFileSync("catalog.json", JSON.stringify({ subjects, docs, searchFile }));
 console.log(
   docs.length +
     " PDF, " +

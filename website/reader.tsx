@@ -1,6 +1,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "preact/hooks";
 import {
   ArrowLeft,
+  SunMoon,
   Search,
   Bookmark,
   Link,
@@ -37,11 +38,13 @@ export function Reader({
   page,
   y,
   update,
+  chooseTheme,
 }: {
   doc: Doc;
   page: number;
   y?: number;
   update: () => void;
+  chooseTheme: () => void;
 }) {
   const frame = useRef<HTMLDivElement>(null);
   const viewer = useRef<PDFViewer | null>(null),
@@ -269,6 +272,7 @@ export function Reader({
         <strong>{s.name}</strong>
         <span> / &nbsp; {doc.title}</span>
         <div class="spacer" />
+        <Button label="Тема чтения" icon={SunMoon} onClick={chooseTheme} />
         <Button
           label="Найти в документе"
           icon={Search}

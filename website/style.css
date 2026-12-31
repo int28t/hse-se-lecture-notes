@@ -585,3 +585,106 @@ body:has(dialog[open]) {
     font-size: 14px;
   }
 }
+
+[data-theme="paper"] {
+  --paper: #faf2df;
+  --ink: #3e3529;
+  --muted: #71634d;
+  --blue: #805021;
+  --tint: #f0e2c6;
+  --line: #e2d3b9;
+  --desk: #eae0cb;
+}
+html[data-theme="paper"] .pdfViewer .canvasWrapper {
+  filter: sepia(22%) brightness(96%);
+}
+html[data-theme="dark"] .pdfViewer .canvasWrapper {
+  filter: invert(1) hue-rotate(180deg) contrast(82%) brightness(103%);
+}
+html[data-theme="dark"] .viewport .page {
+  background-color: #181818;
+}
+html[data-theme="paper"] .viewport .page {
+  background-color: var(--paper);
+}
+.themes,
+.filters {
+  display: flex;
+  gap: 10px;
+}
+.themes button {
+  flex: 1;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 16px 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.themes [data-theme="light"] {
+  background: white;
+  color: #182438;
+}
+.themes [data-theme="dark"] {
+  background: #161e2a;
+  color: #edf2fa;
+}
+.themes [aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.filters {
+  margin: 10px 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.filters select {
+  flex: 1;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px;
+}
+.excerpt {
+  display: block;
+  margin-top: 5px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.hit {
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.results .hit a {
+  border: none;
+}
+.results .edition {
+  color: var(--blue);
+  font-size: 15px;
+  padding-top: 4px;
+}
+.hit mark {
+  background: #ffe5a0;
+  color: #332708;
+  border-radius: 2px;
+}
+.more {
+  color: var(--blue);
+  margin: auto;
+}
+@media (max-width: 395px) {
+  .readerTop .icon {
+    width: 38px;
+  }
+  .themes {
+    font-size: 16px;
+  }
+}

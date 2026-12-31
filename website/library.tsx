@@ -81,17 +81,19 @@ type Settings = {
   marks: Position[];
   recent: Position[];
   course: string;
-  dark: boolean;
+  theme: "light" | "paper" | "dark";
 };
 export const prefs: Settings = {
   marks: [],
   recent: [],
   course: "tv",
-  dark: false,
+  theme: "light",
 };
 const key = "hse-notes-v1";
 try {
-  Object.assign(prefs, JSON.parse(localStorage.getItem(key) || "{}"));
+  const { dark, ...stored } = JSON.parse(localStorage.getItem(key) || "{}");
+  Object.assign(prefs, stored);
+  if (!stored.theme && dark) prefs.theme = "dark";
 } catch {}
 export function save() {
   try {
@@ -113,49 +115,4 @@ export function toggle(p: Position) {
     ? prefs.marks.filter((x) => x.id !== p.id || x.page !== p.page)
     : [p, ...prefs.marks];
   save();
-}
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .replaceAll("ё", "е")
-    .replace(/[^а-яa-z0-9+]+/g, " ")
-    .trim();
-const index = docs.flatMap((d) => {
-  const s = subject(d.subject);
-  const base = norm(
-    [s.name, s.title, s.aliases, d.group, d.bundle, d.title].join(" "),
-  );
-  return [
-    { label: d.title, page: 1, y: undefined as number | undefined },
-    ...d.outline.map((t) => ({
-      label: t.title,
-      page: t.page,
-      y: t.y ?? undefined,
-    })),
-  ].map((t, i) => ({
-    ...t,
-    d,
-    full: i ? base + " " + norm(t.label) : base,
-    name: norm(t.label),
-    heading: i > 0,
-  }));
-});
-export function search(q: string) {
-  const query = norm(q),
-    words = query.split(" ");
-  if (!query) return [];
-  return index
-    .filter((t) => words.every((w) => t.full.includes(w)))
-    .map((t) => ({
-      ...t,
-      score:
-        (t.name === query
-          ? 10
-          : t.name.includes(query)
-            ? 6
-            : words.some((w) => t.name.includes(w))
-              ? 2
-              : 0) + (t.heading ? 0 : 3),
-    }))
-    .sort((a, b) => b.score - a.score);
 }
