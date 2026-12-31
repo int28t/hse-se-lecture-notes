@@ -1,9 +1,12 @@
+import { OpenNotes, type Note } from "./notes";
+import { Notebook } from "./notebook";
 import { tg, launch, backButton } from "./telegram";
 import { startSync, legacy, importLegacy } from "./cloud";
 import { Offline } from "./offline";
 import { render } from "preact";
 import {
   useMemo,
+  useCallback,
   useLayoutEffect,
   useEffect,
   useRef,
@@ -25,6 +28,7 @@ import {
   History,
   Clock,
   HardDrive,
+  NotebookPen,
 } from "lucide";
 import { Art } from "./art";
 import {
@@ -42,6 +46,7 @@ import {
   topic,
   repo,
   type Doc,
+  type Position,
 } from "./library";
 import { search, loadText, snippet } from "./search";
 import { Study, questions } from "./study";
@@ -55,6 +60,7 @@ import "@fontsource/pt-sans/latin-700.css";
 import "./style.css";
 
 const panels = {
+  notes: "Мои заметки",
   offline: "Без интернета",
   news: "Что нового",
   theme: "Тема чтения",
@@ -365,6 +371,10 @@ function Catalog({
               <Icon icon={Clock} />
               Что нового{latest.some(unread) && <i class="newDot" />}
             </button>
+            <button onClick={() => open("notes")}>
+              <Icon icon={NotebookPen} />
+              Заметки
+            </button>
             <button onClick={() => open("offline")}>
               <Icon icon={HardDrive} />
               Офлайн
@@ -428,6 +438,13 @@ function App() {
   const [offerImport, offer] = useState(!!legacy);
   const [hash, setHash] = useState(location.hash);
   const [panel, open] = useState<Panel | null>(null);
+  const [noteArgs, configure] = useState<{ pos?: Position; initial?: Note }>(
+    {},
+  );
+  const openNotes = useCallback((pos?: Position, initial?: Note) => {
+    configure({ pos, initial });
+    open("notes");
+  }, []);
   const [rev, bump] = useState(0),
     update = () => bump(rev + 1);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -500,26 +517,28 @@ function App() {
   }, [panel]);
   return (
     <>
-      {study && doc ? (
-        <Study
-          key={doc.id}
-          doc={doc}
-          number={Number(p) || 0}
-          update={update}
-          chooseTheme={() => open("theme")}
-        />
-      ) : doc ? (
-        <Reader
-          key={doc.id}
-          chooseTheme={() => open("theme")}
-          doc={doc}
-          page={Math.max(1, Math.min(doc.pages, Math.floor(Number(p)) || 1))}
-          y={y && Number.isFinite(+y) ? Number(y) : undefined}
-          update={update}
-        />
-      ) : (
-        <Catalog id={s.id} key={s.id} open={open} update={update} />
-      )}
+      <OpenNotes.Provider value={openNotes}>
+        {study && doc ? (
+          <Study
+            key={doc.id}
+            doc={doc}
+            number={Number(p) || 0}
+            update={update}
+            chooseTheme={() => open("theme")}
+          />
+        ) : doc ? (
+          <Reader
+            key={doc.id}
+            chooseTheme={() => open("theme")}
+            doc={doc}
+            page={Math.max(1, Math.min(doc.pages, Math.floor(Number(p)) || 1))}
+            y={y && Number.isFinite(+y) ? Number(y) : undefined}
+            update={update}
+          />
+        ) : (
+          <Catalog id={s.id} key={s.id} open={open} update={update} />
+        )}
+      </OpenNotes.Provider>
       <dialog
         ref={dialog}
         aria-label={panel ? panels[panel] : ""}
@@ -535,7 +554,9 @@ function App() {
               <h2>{panels[panel]}</h2>
               <Button label="Закрыть" icon={X} onClick={() => open(null)} />
             </div>
-            {panel === "offline" ? (
+            {panel === "notes" ? (
+              <Notebook {...(doc ? noteArgs : {})} close={() => open(null)} />
+            ) : panel === "offline" ? (
               <Offline course={s.id} />
             ) : panel === "news" ? (
               <News />

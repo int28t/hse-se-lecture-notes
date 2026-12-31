@@ -923,3 +923,176 @@ span .newDot,
   height: 18px;
   accent-color: var(--blue);
 }
+
+.yellow {
+  --marker: #ffcc2e;
+}
+.mint {
+  --marker: #32cf94;
+}
+.sky {
+  --marker: #56b6ff;
+}
+.rose {
+  --marker: #fd829e;
+}
+.noteInk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.38;
+}
+.noteInk i {
+  position: absolute;
+  background: var(--marker);
+  border-radius: 2px;
+}
+.noteTools,
+.noteActions {
+  display: flex;
+  align-items: center;
+  color: var(--blue);
+}
+.noteTools {
+  position: fixed;
+  z-index: 12;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 3px 12px 3px 4px;
+  box-shadow: 0 4px 20px #17263b30;
+  font-size: 16px;
+}
+.noteTools small {
+  position: absolute;
+  top: 100%;
+  background: var(--paper);
+  padding: 8px;
+}
+.swatch {
+  display: block;
+  width: 21px;
+  height: 21px;
+  background: var(--marker);
+  border-radius: 50%;
+  margin: 0 9px;
+}
+[aria-pressed="true"] .swatch,
+.swatch:hover {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.noteActions {
+  font-size: 16px;
+  justify-content: space-between;
+}
+.noteActions small {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.noteActions label {
+  cursor: pointer;
+  position: relative;
+}
+.noteActions input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.noteEditor textarea,
+.noteEditor select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--desk);
+  border: 0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 12px;
+  width: 100%;
+  margin: 12px 0;
+}
+.noteEditor textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.noteEditor blockquote,
+.entry blockquote {
+  margin: 10px 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--marker);
+  font:
+    17px/1.45 "PT Serif",
+    serif;
+  overflow-wrap: anywhere;
+  max-height: 22dvh;
+  overflow: auto;
+}
+.noteSave {
+  background: var(--blue);
+  color: var(--paper);
+  margin-left: auto;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+.noteActions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.entry {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.entry p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.results .entry a {
+  color: var(--blue);
+  border: none;
+  font-size: 16px;
+  padding: 8px 0;
+}
+.notebook .results {
+  max-height: 42dvh;
+}
+.notebook > small {
+  display: block;
+  font-size: 15px;
+}
+@media (max-width: 480px) {
+  .catalogTools {
+    gap: 12px;
+    font-size: 15px;
+  }
+  .catalogTools button {
+    gap: 5px;
+  }
+  .catalogTools svg {
+    width: 17px;
+  }
+  .readerTop .icon {
+    width: 37px;
+  }
+  .readerTop strong {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .readerTop .icon {
+    width: 34px;
+  }
+  .catalogTools svg {
+    display: none;
+  }
+  .noteActions {
+    font-size: 15px;
+  }
+  .swatch {
+    margin: 0 7px;
+  }
+}

@@ -1,8 +1,17 @@
+import { OpenNotes } from "./notes";
+import { Highlights } from "./highlights";
 import { tg } from "./telegram";
 import { Related } from "./related";
-import { useLayoutEffect, useEffect, useRef, useState } from "preact/hooks";
+import {
+  useContext,
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+} from "preact/hooks";
 import {
   ArrowLeft,
+  NotebookPen,
   SunMoon,
   Search,
   Bookmark,
@@ -52,6 +61,7 @@ export function Reader({
   chooseTheme: () => void;
   ticket?: number;
 }) {
+  const openNotes = useContext(OpenNotes);
   const frame = useRef<HTMLDivElement>(null);
   const viewer = useRef<PDFViewer | null>(null),
     bus = useRef<EventBus | null>(null);
@@ -312,6 +322,11 @@ export function Reader({
         <strong>{ticket ? "Вопрос " + ticket : s.name}</strong>
         <span> / &nbsp; {doc.title}</span>
         <div class="spacer" />
+        <Button
+          label="Мои заметки"
+          icon={NotebookPen}
+          onClick={() => openNotes(pos)}
+        />
         <Button label="Тема чтения" icon={SunMoon} onClick={chooseTheme} />
         <Button
           label="Найти в документе"
@@ -473,6 +488,7 @@ export function Reader({
             <div class="viewport" ref={frame} tabIndex={0}>
               <div class="pdfViewer" />
             </div>
+            {ready && <Highlights doc={doc} frame={frame} viewer={viewer} />}
             {(!ready || error) && (
               <p class="status">
                 {error ? "Не удалось показать документ. " : "Загрузка… "}
