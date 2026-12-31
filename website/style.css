@@ -352,6 +352,9 @@ body:has(dialog[open]) {
   white-space: nowrap;
 }
 .outline small {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   font-size: 15px;
 }
 .canvasArea {
