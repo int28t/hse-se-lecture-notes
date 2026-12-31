@@ -16,6 +16,10 @@ export type Doc = {
   bundle: string;
   pages: number;
   path: string;
+  version: string;
+  size: number;
+  changed: number;
+  added: boolean;
   outline: Topic[];
 };
 export type Position = { id: string; page: number; y?: number; time?: number };
@@ -79,6 +83,7 @@ export function Button({
 }
 export type Grade = "new" | "review" | "known";
 type Settings = {
+  seen: Record<string, string>;
   grades: Record<string, Grade>;
   marks: Position[];
   recent: Position[];
@@ -86,6 +91,7 @@ type Settings = {
   theme: "light" | "paper" | "dark";
 };
 export const prefs: Settings = {
+  seen: {},
   grades: {},
   marks: [],
   recent: [],

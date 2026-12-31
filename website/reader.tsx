@@ -24,6 +24,8 @@ import {
   pdf,
   read,
   remember,
+  prefs,
+  save,
   toggle,
   marked,
   topic,
@@ -142,6 +144,8 @@ export function Reader({
       eventBus.on("pagesinit", () => {
         fit();
         setReady(true);
+        prefs.seen[doc.id] = doc.version;
+        save();
         resize = new ResizeObserver(() => {
           if (["auto", "page-width"].includes(view.currentScaleValue)) fit();
           view.update();

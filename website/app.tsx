@@ -20,6 +20,7 @@ import {
   Sun,
   X,
   History,
+  Clock,
 } from "lucide";
 import { Art } from "./art";
 import {
@@ -50,6 +51,7 @@ import "@fontsource/pt-sans/latin-700.css";
 import "./style.css";
 
 const panels = {
+  news: "Что нового",
   theme: "Тема чтения",
   courses: "Предметы",
   find: "Поиск по всем предметам",
@@ -214,6 +216,43 @@ const themes = [
   ["paper", "Бумага", BookOpen],
   ["dark", "Ночная", Moon],
 ] as const;
+const latest = docs
+  .filter((d) => d.changed)
+  .sort((a, b) => b.changed - a.changed)
+  .slice(0, 12);
+function unread(d: Doc) {
+  return prefs.seen[d.id] !== d.version && latest.includes(d);
+}
+function NewDot({ doc }: { doc: Doc }) {
+  return unread(doc) ? (
+    <i class="newDot" aria-label="Новая версия" title="Новая версия" />
+  ) : null;
+}
+function News() {
+  const date = new Intl.DateTimeFormat("ru", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Moscow",
+  });
+  return (
+    <div class="results">
+      {latest.map((d) => (
+        <a href={read({ id: d.id, page: 1 })}>
+          <small>
+            {date.format(d.changed * 1000)} ·{" "}
+            {d.added ? "Добавлено" : "Обновлено"}
+          </small>
+          {d.title}
+          <NewDot doc={d} />
+          <small>
+            {subject(d.subject).name} · {d.group}
+          </small>
+        </a>
+      ))}
+    </div>
+  );
+}
 const scrollPositions = new Map<string, number>();
 const openGroups = new Set<string>();
 history.scrollRestoration = "manual";
@@ -244,7 +283,10 @@ function Catalog({
         <div class="row">
           <a href={read(pos)}>
             <Icon icon={FileText} />
-            <span>{doc.title}</span>
+            <span>
+              {doc.title}
+              <NewDot doc={doc} />
+            </span>
             <small>{doc.pages} стр.</small>
           </a>
           <Button
@@ -312,6 +354,12 @@ function Catalog({
           <div class="heading">
             <h1>{s.title}</h1>
             <Art id={s.id} />
+          </div>
+          <div class="catalogTools">
+            <button onClick={() => open("news")}>
+              <Icon icon={Clock} />
+              Что нового{latest.some(unread) && <i class="newDot" />}
+            </button>
           </div>
           {last && d && (
             <a href={read(last)} class="resume">
@@ -448,7 +496,9 @@ function App() {
               <h2>{panels[panel]}</h2>
               <Button label="Закрыть" icon={X} onClick={() => open(null)} />
             </div>
-            {panel === "theme" ? (
+            {panel === "news" ? (
+              <News />
+            ) : panel === "theme" ? (
               <div class="themes">
                 {themes.map(([value, label, icon]) => (
                   <button

@@ -399,8 +399,20 @@ for (const doc of docs) {
   const src = "../" + doc.path;
   if (!lstatSync(src).isFile()) throw Error("Ожидался обычный PDF: " + src);
   copyFileSync(src, "public/pdf/" + doc.id + ".pdf");
+  const data = readFileSync(src);
+  doc.version = keyFor(data);
+  doc.size = data.length;
+  const [stamp, status] = execFileSync(
+    "git",
+    ["log", "-1", "--format=%ct", "--name-status", "--no-renames", "--", src],
+    { encoding: "utf8" },
+  )
+    .trim()
+    .split(/\s+/);
+  doc.changed = Number(stamp);
+  doc.added = status === "A";
   const task = getDocument({
-    data: new Uint8Array(readFileSync(src)),
+    data: new Uint8Array(data),
     verbosity: 0,
   });
   const pdf = await task.promise;

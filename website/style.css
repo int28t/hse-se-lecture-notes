@@ -859,3 +859,23 @@ html[data-theme="paper"] .viewport .page {
 .outline {
   scroll-padding-top: 56px;
 }
+.catalogTools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  color: var(--blue);
+}
+.newDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  vertical-align: middle;
+}
+span .newDot,
+.results .newDot {
+  margin-left: 8px;
+}
