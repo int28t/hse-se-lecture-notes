@@ -39,12 +39,14 @@ export function Reader({
   y,
   update,
   chooseTheme,
+  ticket,
 }: {
   doc: Doc;
   page: number;
   y?: number;
   update: () => void;
   chooseTheme: () => void;
+  ticket?: number;
 }) {
   const frame = useRef<HTMLDivElement>(null);
   const viewer = useRef<PDFViewer | null>(null),
@@ -53,7 +55,7 @@ export function Reader({
   const [scale, setScale] = useState(100),
     [ready, setReady] = useState(false),
     [error, setError] = useState(false);
-  const [toc, showToc] = useState(innerWidth > 850),
+  const [toc, showToc] = useState(!ticket && innerWidth > 850),
     [focus, setFocus] = useState(false);
   const [finding, showFind] = useState(false),
     [count, setCount] = useState("");
@@ -75,6 +77,10 @@ export function Reader({
     if (innerWidth <= 850) showToc(false);
   }
   useEffect(() => {
+    if (ticket) {
+      if (ready) jump(page, y);
+      return;
+    }
     const navigate = () => {
       const [, mode, id, n, top] = location.hash.split("/");
       if (
@@ -160,6 +166,7 @@ export function Reader({
             y: l.pageNumber === n ? Math.round(l.top) : undefined,
           };
           setPos(last);
+          if (ticket) return;
           clearTimeout(timer);
           timer = window.setTimeout(() => {
             if (!last || !location.hash.startsWith("#/read/" + doc.id + "/"))
@@ -221,7 +228,7 @@ export function Reader({
       controller.abort();
       resize?.disconnect();
       clearTimeout(timer);
-      if (last) remember(last);
+      if (last && !ticket) remember(last);
       viewer.current?.setDocument(null);
       void task?.destroy();
     };
@@ -266,10 +273,14 @@ export function Reader({
   return (
     <div class={"reader " + (focus ? "focus" : "")}>
       <header class="readerTop">
-        <a class="icon" aria-label="К предмету" href={"#/subject/" + s.id}>
+        <a
+          class="icon"
+          aria-label={ticket ? "К вопросам" : "К предмету"}
+          href={ticket ? "#/study/" + doc.id : "#/subject/" + s.id}
+        >
           <Icon icon={ArrowLeft} />
         </a>
-        <strong>{s.name}</strong>
+        <strong>{ticket ? "Вопрос " + ticket : s.name}</strong>
         <span> / &nbsp; {doc.title}</span>
         <div class="spacer" />
         <Button label="Тема чтения" icon={SunMoon} onClick={chooseTheme} />

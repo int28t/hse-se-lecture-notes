@@ -688,3 +688,150 @@ html[data-theme="paper"] .viewport .page {
     font-size: 16px;
   }
 }
+
+.prepare,
+.draw,
+.study .bar a {
+  color: var(--blue);
+}
+.catalog a.prepare {
+  font-size: 16px;
+  padding-left: 34px;
+  border-bottom: 1px solid var(--line);
+}
+.row:has(+ .prepare) {
+  border: 0;
+}
+.study {
+  width: min(92%, 780px);
+  margin: 18px auto 60px;
+}
+.study h1 {
+  margin: 36px 0 24px;
+}
+.meter,
+.grades,
+.question,
+.question small {
+  display: flex;
+  align-items: center;
+}
+.meter {
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.meter progress {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  accent-color: var(--blue);
+}
+.study select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+}
+.question {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  gap: 16px;
+}
+.question small {
+  white-space: nowrap;
+  gap: 6px;
+}
+.question small:not([data-grade="new"]) {
+  color: var(--blue);
+}
+.ticket {
+  text-align: center;
+  margin: 14dvh auto 0;
+}
+.ticket h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  margin: 18px 0 36px;
+}
+.ticket button {
+  margin: auto;
+}
+.showAnswer {
+  background: var(--blue);
+  color: var(--paper);
+  border-radius: 7px;
+  padding: 10px 24px;
+}
+.ticket .draw {
+  margin-top: 10px;
+}
+.grades {
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.grades button {
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 6px;
+}
+.grades button[aria-pressed="true"],
+.grades button:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.ticket .grades {
+  margin-top: 36px;
+}
+.answer {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.answer .reader {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 550px) {
+  .study,
+  .grades {
+    font-size: 16px;
+  }
+  .grades {
+    gap: 2px;
+  }
+  .grades button {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .grades svg,
+  .question svg {
+    width: 16px;
+  }
+  .question {
+    align-items: start;
+    gap: 8px;
+    flex-direction: column;
+  }
+  .question small {
+    font-size: 14px;
+  }
+  .draw {
+    gap: 4px;
+  }
+  .study select {
+    padding: 7px 3px;
+  }
+  .study .bar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .grades svg {
+    display: none;
+  }
+}

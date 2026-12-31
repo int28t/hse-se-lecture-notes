@@ -77,13 +77,16 @@ export function Button({
     </button>
   );
 }
+export type Grade = "new" | "review" | "known";
 type Settings = {
+  grades: Record<string, Grade>;
   marks: Position[];
   recent: Position[];
   course: string;
   theme: "light" | "paper" | "dark";
 };
 export const prefs: Settings = {
+  grades: {},
   marks: [],
   recent: [],
   course: "tv",

@@ -39,6 +39,7 @@ import {
   type Doc,
 } from "./library";
 import { search, loadText, snippet } from "./search";
+import { Study, questions } from "./study";
 import { Reader } from "./reader";
 import "@fontsource/pt-serif/cyrillic-400.css";
 import "@fontsource/pt-serif/latin-400.css";
@@ -239,25 +240,33 @@ function Catalog({
   function row(doc: Doc) {
     const pos = { id: doc.id, page: 1 };
     return (
-      <div key={doc.id} class="row">
-        <a href={read(pos)}>
-          <Icon icon={FileText} />
-          <span>{doc.title}</span>
-          <small>{doc.pages} стр.</small>
-        </a>
-        <Button
-          icon={Bookmark}
-          label={
-            (marked(pos) ? "Убрать из закладок" : "В закладки") +
-            " — " +
-            doc.title
-          }
-          active={marked(pos)}
-          onClick={() => {
-            toggle(pos);
-            update();
-          }}
-        />
+      <div key={doc.id}>
+        <div class="row">
+          <a href={read(pos)}>
+            <Icon icon={FileText} />
+            <span>{doc.title}</span>
+            <small>{doc.pages} стр.</small>
+          </a>
+          <Button
+            icon={Bookmark}
+            label={
+              (marked(pos) ? "Убрать из закладок" : "В закладки") +
+              " — " +
+              doc.title
+            }
+            active={marked(pos)}
+            onClick={() => {
+              toggle(pos);
+              update();
+            }}
+          />
+        </div>
+        {questions(doc).length > 0 && (
+          <a class="prepare" href={"#/study/" + doc.id}>
+            <Icon icon={BookOpen} />
+            Готовиться к коллоквиуму
+          </a>
+        )}
       </div>
     );
   }
@@ -365,7 +374,10 @@ function App() {
     update = () => bump(rev + 1);
   const dialog = useRef<HTMLDialogElement>(null);
   const [, mode, id, p, y] = hash.split("/");
-  const doc = mode === "read" ? docById(id) : undefined;
+  const candidate = docById(id);
+  const study =
+    mode === "study" && candidate && questions(candidate).length > 0;
+  const doc = mode === "read" || study ? candidate : undefined;
   const s = subject(doc?.subject ?? (mode === "subject" ? id : prefs.course));
   useEffect(() => {
     const route = () => {
@@ -401,7 +413,15 @@ function App() {
   }, [panel]);
   return (
     <>
-      {doc ? (
+      {study && doc ? (
+        <Study
+          key={doc.id}
+          doc={doc}
+          number={Number(p) || 0}
+          update={update}
+          chooseTheme={() => open("theme")}
+        />
+      ) : doc ? (
         <Reader
           key={doc.id}
           chooseTheme={() => open("theme")}
