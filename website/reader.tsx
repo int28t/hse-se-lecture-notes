@@ -1,3 +1,4 @@
+import { tg } from "./telegram";
 import { Related } from "./related";
 import { useLayoutEffect, useEffect, useRef, useState } from "preact/hooks";
 import {
@@ -109,7 +110,9 @@ export function Reader({
     const container = frame.current!;
     let task: import("pdfjs-dist").PDFDocumentLoadingTask | undefined;
     let resize: ResizeObserver | undefined;
-    let last: Position | undefined, timer: number;
+    let last: Position | undefined,
+      timer: number,
+      pending = false;
     async function start() {
       const core = await import("pdfjs-dist");
       core.GlobalWorkerOptions.workerSrc = worker;
@@ -174,9 +177,11 @@ export function Reader({
           setPos(last);
           if (ticket) return;
           clearTimeout(timer);
+          pending = true;
           timer = window.setTimeout(() => {
             if (!last || !location.hash.startsWith("#/read/" + doc.id + "/"))
               return;
+            pending = false;
             remember(last);
             history.replaceState(null, "", read(last));
           }, 160);
@@ -234,7 +239,7 @@ export function Reader({
       controller.abort();
       resize?.disconnect();
       clearTimeout(timer);
-      if (last && !ticket) remember(last);
+      if (last && pending && !ticket) remember(last);
       viewer.current?.setDocument(null);
       void task?.destroy();
     };
@@ -258,8 +263,26 @@ export function Reader({
     });
   }
   const s = subject(doc.subject);
+  useEffect(() => {
+    const back = (e: Event) => {
+      if (finding) showFind(false);
+      else if (focus) setFocus(false);
+      else if (toc && related) showRelated(false);
+      else if (toc && innerWidth <= 850) showToc(false);
+      else return;
+      e.preventDefault();
+    };
+    addEventListener("notes-back", back);
+    return () => removeEventListener("notes-back", back);
+  }, [finding, focus, toc, related]);
   async function share() {
-    const url = new URL(read(pos), location.href).href;
+    const url = tg
+      ? "https://t.me/hse_se_notes_bot?startapp=" +
+        pos.id +
+        "_" +
+        pos.page +
+        (pos.y == null ? "" : "_" + Math.round(pos.y))
+      : new URL(read(pos), document.baseURI).href;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);

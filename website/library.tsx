@@ -1,3 +1,5 @@
+import { tg, haptic } from "./telegram";
+import { record } from "./cloud";
 import { createElement } from "preact";
 import type { IconNode } from "lucide";
 import data from "./catalog.json";
@@ -88,6 +90,7 @@ type Settings = {
   marks: Position[];
   recent: Position[];
   course: string;
+  followTelegram?: boolean;
   theme: "light" | "paper" | "dark";
 };
 export const prefs: Settings = {
@@ -98,7 +101,9 @@ export const prefs: Settings = {
   course: "tv",
   theme: "light",
 };
-const key = "hse-notes-v1";
+const key = tg
+  ? "hse-notes-tg-" + (tg.initDataUnsafe.user?.id ?? "guest")
+  : "hse-notes-v1";
 try {
   const { dark, ...stored } = JSON.parse(localStorage.getItem(key) || "{}");
   Object.assign(prefs, stored);
@@ -110,6 +115,14 @@ export function save() {
   } catch {}
 }
 export function remember(p: Position) {
+  const previous = prefs.recent.find((x) => x.id === p.id);
+  if (
+    previous === prefs.recent[0] &&
+    previous?.page === p.page &&
+    previous.y === p.y
+  )
+    return;
+  record(p.id, "pos", [p.page, p.y ?? null]);
   prefs.recent = [
     { ...p, time: Date.now() },
     ...prefs.recent.filter((x) => x.id !== p.id),
@@ -120,6 +133,8 @@ export function marked(p: Position) {
   return prefs.marks.some((x) => x.id === p.id && x.page === p.page);
 }
 export function toggle(p: Position) {
+  haptic();
+  record(p.id, "m" + p.page, marked(p) ? null : (p.y ?? -1));
   prefs.marks = marked(p)
     ? prefs.marks.filter((x) => x.id !== p.id || x.page !== p.page)
     : [p, ...prefs.marks];

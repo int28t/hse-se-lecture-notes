@@ -1,3 +1,5 @@
+import { record } from "./cloud";
+import { haptic } from "./telegram";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ArrowLeft, Check, Circle, RotateCcw, Shuffle, SunMoon } from "lucide";
 import {
@@ -56,6 +58,8 @@ export function Study({
   }, [number]);
   const pool = visible.filter((t) => t !== ticket);
   function mark(value: Grade) {
+    haptic();
+    record(doc.id, "g" + title(ticket), value);
     prefs.grades[key(ticket)] = value;
     save();
     update();

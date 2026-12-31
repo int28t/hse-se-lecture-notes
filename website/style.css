@@ -911,3 +911,15 @@ span .newDot,
 .offline .saved a {
   font-size: 17px;
 }
+.tgTheme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+.tgTheme input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}

@@ -1,3 +1,5 @@
+import { tg, launch, backButton } from "./telegram";
+import { startSync, legacy, importLegacy } from "./cloud";
 import { Offline } from "./offline";
 import { render } from "preact";
 import {
@@ -423,6 +425,7 @@ function Catalog({
   );
 }
 function App() {
+  const [offerImport, offer] = useState(!!legacy);
   const [hash, setHash] = useState(location.hash);
   const [panel, open] = useState<Panel | null>(null);
   const [rev, bump] = useState(0),
@@ -434,6 +437,34 @@ function App() {
     mode === "study" && candidate && questions(candidate).length > 0;
   const doc = mode === "read" || study ? candidate : undefined;
   const s = subject(doc?.subject ?? (mode === "subject" ? id : prefs.course));
+  useEffect(() => {
+    const change = () => bump((n) => n + 1);
+    tg?.onEvent("themeChanged", change);
+    tg?.ready();
+    const stop = startSync(change);
+    return () => {
+      stop?.();
+      tg?.offEvent("themeChanged", change);
+    };
+  }, []);
+  useEffect(
+    () =>
+      backButton(
+        panel || doc
+          ? () => {
+              if (panel) {
+                open(null);
+                return;
+              }
+              if (!dispatchEvent(new Event("notes-back", { cancelable: true })))
+                return;
+              location.hash =
+                study && p ? "#/study/" + id : "#/subject/" + s.id;
+            }
+          : undefined,
+      ),
+    [panel, doc, hash],
+  );
   useEffect(() => {
     const route = () => {
       open(null);
@@ -454,7 +485,8 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    document.documentElement.dataset.theme = prefs.theme;
+    document.documentElement.dataset.theme =
+      tg && prefs.followTelegram !== false ? tg.colorScheme : prefs.theme;
     prefs.course = s.id;
     save();
     document.title =
@@ -508,29 +540,67 @@ function App() {
             ) : panel === "news" ? (
               <News />
             ) : panel === "theme" ? (
-              <div class="themes">
-                {themes.map(([value, label, icon]) => (
-                  <button
-                    data-theme={value}
-                    aria-pressed={prefs.theme === value}
-                    onClick={() => {
-                      prefs.theme = value;
-                      save();
-                      update();
-                      open(null);
-                    }}
-                  >
-                    <Icon icon={icon} />
-                    {label}
-                  </button>
-                ))}
-              </div>
+              <>
+                {tg && (
+                  <label class="tgTheme">
+                    <input
+                      type="checkbox"
+                      checked={prefs.followTelegram !== false}
+                      onChange={(e) => {
+                        prefs.followTelegram = e.currentTarget.checked;
+                        save();
+                        update();
+                      }}
+                    />
+                    Как в Telegram
+                  </label>
+                )}
+                <div class="themes">
+                  {themes.map(([value, label, icon]) => (
+                    <button
+                      data-theme={value}
+                      aria-pressed={
+                        (!tg || prefs.followTelegram === false) &&
+                        prefs.theme === value
+                      }
+                      onClick={() => {
+                        if (tg) prefs.followTelegram = false;
+                        prefs.theme = value;
+                        save();
+                        update();
+                        open(null);
+                      }}
+                    >
+                      <Icon icon={icon} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </>
             ) : panel === "courses" ? (
               <Courses id={s.id} />
             ) : panel === "find" ? (
               <SearchResults />
             ) : (
               <div class="results">
+                {panel === "marks" && offerImport && (
+                  <section class="legacy">
+                    <small>
+                      На устройстве есть прежние закладки, история или оценки.
+                      Перенести их в облако этого аккаунта Telegram?
+                    </small>
+                    <button
+                      class="more"
+                      onClick={() => {
+                        importLegacy();
+                        offer(false);
+                        update();
+                      }}
+                    >
+                      Перенести в Telegram
+                    </button>
+                  </section>
+                )}
                 {(panel === "marks" ? prefs.marks : prefs.recent).map((pos) => {
                   const d = docById(pos.id);
                   return (
@@ -572,5 +642,21 @@ function App() {
       </dialog>
     </>
   );
+}
+if (launch) {
+  const match = /^([a-zA-Z0-9_-]+?)_(\d+)(?:_(-?\d+))?$/.exec(launch);
+  const doc = match && docById(match[1]);
+  if (match && doc && +match[2] >= 1 && +match[2] <= doc.pages) {
+    const y = Number(match[3]);
+    history.replaceState(
+      null,
+      "",
+      read({
+        id: doc.id,
+        page: +match[2],
+        y: Number.isSafeInteger(y) && Math.abs(y) < 100000 ? y : undefined,
+      }),
+    );
+  }
 }
 render(<App />, document.getElementById("app")!);
