@@ -5,7 +5,7 @@
   "scripts": {
     "catalog": "node catalog.mjs",
     "dev": "npm run catalog && vite",
-    "build": "npm run catalog && tsc --noEmit && vite build",
+    "build": "npm run catalog && tsc --noEmit && vite build && node build-worker.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

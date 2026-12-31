@@ -879,3 +879,35 @@ span .newDot,
 .results .newDot {
   margin-left: 8px;
 }
+.switches {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  font-size: 16px;
+}
+.switches button {
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+.switches button:last-child {
+  white-space: nowrap;
+}
+.switches [aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.offline > small {
+  display: block;
+  font-size: 15px;
+  margin: 10px 0;
+}
+.offline .results {
+  max-height: 44dvh;
+}
+.offline button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.offline .saved a {
+  font-size: 17px;
+}

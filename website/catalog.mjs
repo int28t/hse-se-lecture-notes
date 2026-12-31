@@ -345,6 +345,7 @@ for (const path of files) {
 }
 
 mkdirSync("public/pdf", { recursive: true });
+copyFileSync("manifest.webmanifest", "public/manifest.webmanifest");
 for (const f of readdirSync("public/pdf"))
   if (f.endsWith(".pdf") && !docs.some((d) => d.id + ".pdf" === f))
     unlinkSync("public/pdf/" + f);

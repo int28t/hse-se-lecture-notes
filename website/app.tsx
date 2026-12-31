@@ -1,3 +1,4 @@
+import { Offline } from "./offline";
 import { render } from "preact";
 import {
   useMemo,
@@ -21,6 +22,7 @@ import {
   X,
   History,
   Clock,
+  HardDrive,
 } from "lucide";
 import { Art } from "./art";
 import {
@@ -51,6 +53,7 @@ import "@fontsource/pt-sans/latin-700.css";
 import "./style.css";
 
 const panels = {
+  offline: "Без интернета",
   news: "Что нового",
   theme: "Тема чтения",
   courses: "Предметы",
@@ -360,6 +363,10 @@ function Catalog({
               <Icon icon={Clock} />
               Что нового{latest.some(unread) && <i class="newDot" />}
             </button>
+            <button onClick={() => open("offline")}>
+              <Icon icon={HardDrive} />
+              Офлайн
+            </button>
           </div>
           {last && d && (
             <a href={read(last)} class="resume">
@@ -496,7 +503,9 @@ function App() {
               <h2>{panels[panel]}</h2>
               <Button label="Закрыть" icon={X} onClick={() => open(null)} />
             </div>
-            {panel === "news" ? (
+            {panel === "offline" ? (
+              <Offline course={s.id} />
+            ) : panel === "news" ? (
               <News />
             ) : panel === "theme" ? (
               <div class="themes">

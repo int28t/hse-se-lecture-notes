@@ -28,7 +28,7 @@ export const docs: Doc[] = data.docs,
 export const subject = (id: string) =>
   subjects.find((s) => s.id === id) ?? subjects[0];
 export const docById = (id: string) => docs.find((d) => d.id === id);
-export const pdf = (doc: Doc) => "./pdf/" + doc.id + ".pdf";
+export const pdf = (doc: Doc) => "./pdf/" + doc.id + ".pdf?v=" + doc.version;
 export const read = ({ id, page, y }: Position) =>
   "#/read/" + id + "/" + page + (y != null ? "/" + y : "");
 export const repo = "https://github.com/int28t/hse-se-lecture-notes";
