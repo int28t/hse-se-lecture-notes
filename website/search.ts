@@ -22,7 +22,7 @@ type Entry = {
   text?: string;
 };
 // Group matching sections only, keeping direct links to both editions.
-const editions = new Map([
+export const editions = new Map([
   ["tv-winter", "tv-advanced"],
   ["finance-all", "finance-lectures"],
 ]);

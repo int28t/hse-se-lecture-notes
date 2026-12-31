@@ -835,3 +835,27 @@ html[data-theme="paper"] .viewport .page {
     display: none;
   }
 }
+
+.outline > .relatedToggle {
+  background: var(--tint);
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.related.results {
+  max-height: none;
+  overflow-wrap: anywhere;
+}
+.related.results a {
+  font-size: 17px;
+}
+.related.results small {
+  margin-top: 4px;
+}
+.outline > .relatedToggle {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.outline {
+  scroll-padding-top: 56px;
+}

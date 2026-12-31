@@ -1,3 +1,4 @@
+import { Related } from "./related";
 import { useLayoutEffect, useEffect, useRef, useState } from "preact/hooks";
 import {
   ArrowLeft,
@@ -60,6 +61,7 @@ export function Reader({
   const [finding, showFind] = useState(false),
     [count, setCount] = useState("");
   const [copied, setCopied] = useState(false);
+  const [related, showRelated] = useState(false);
   const current = topic(doc, pos.page, pos.y);
   const active = useRef<HTMLButtonElement>(null);
   const fit = () => {
@@ -98,7 +100,7 @@ export function Reader({
   }, [ready]);
   useEffect(() => {
     active.current?.scrollIntoView({ block: "nearest" });
-  }, [current, toc, focus]);
+  }, [current, toc, focus, related]);
   useLayoutEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
@@ -323,29 +325,41 @@ export function Reader({
             />
             <aside class="outline">
               <div class="bar">
-                <h2>Оглавление</h2>
+                <h2>{related && current ? "По теме" : "Оглавление"}</h2>
                 <Button
                   label="Скрыть оглавление"
                   icon={X}
                   onClick={() => showToc(false)}
                 />
               </div>
-              {chapters.map((t) => {
-                const on = current
-                  ? t === current
-                  : !doc.outline.length && pos.page === t.page;
-                return (
-                  <button
-                    ref={on ? active : undefined}
-                    aria-current={on ? "location" : undefined}
-                    style={{ paddingLeft: 10 + 12 * t.depth }}
-                    onClick={() => jump(t.page, t.y)}
-                  >
-                    {t.title}
-                    <small>{t.page}</small>
-                  </button>
-                );
-              })}
+              {current && !ticket && (
+                <button
+                  class="relatedToggle"
+                  onClick={() => showRelated(!related)}
+                >
+                  {related ? "К оглавлению" : "По теме в других конспектах"}
+                </button>
+              )}
+              {related && current ? (
+                <Related doc={doc} current={current} />
+              ) : (
+                chapters.map((t) => {
+                  const on = current
+                    ? t === current
+                    : !doc.outline.length && pos.page === t.page;
+                  return (
+                    <button
+                      ref={on ? active : undefined}
+                      aria-current={on ? "location" : undefined}
+                      style={{ paddingLeft: 10 + 12 * t.depth }}
+                      onClick={() => jump(t.page, t.y)}
+                    >
+                      {t.title}
+                      <small>{t.page}</small>
+                    </button>
+                  );
+                })
+              )}
             </aside>
           </>
         )}
